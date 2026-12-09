@@ -1,0 +1,8 @@
+.price-sort{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--on-night-soft);flex-wrap:wrap}
+.price-sort select{max-width:100%;min-width:0;min-height:44px;padding:8px 12px;background:var(--night);color:var(--on-night);border:1px solid var(--night-line);border-radius:3px;font-size:14px}
+.favorites-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.favorites-tools .favorites-filters{border:0;padding:0}
+.band-head .price-sort{justify-content:center;margin-top:16px;color:var(--c-ink)}
+.facade-sort{display:flex;justify-content:flex-end;padding-block:8px 20px}
+.facade-sort .price-sort{color:var(--on-stone)}
+@media(max-width:560px){.price-sort{width:100%}.price-sort select{flex:1}.facade-sort{padding-top:10px}.band-head .price-sort{justify-content:flex-start}.band-head .price-sort select{font-size:13px}}

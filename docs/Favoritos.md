@@ -31,6 +31,8 @@ La web lee Google Sheets publicado. Editar únicamente una copia descargada en E
 
 ## Precio y reglas
 
+Los selectores «Precio: de menor a mayor» y «Precio: de mayor a menor» están disponibles en Favoritos, el catálogo completo y las colecciones con varios productos. Cada selector conserva su propio estado; «Selección Anthalis» recupera el orden editorial. En la vista inicial de colecciones, se ordena por el precio mínimo confirmado de cada colección. Las ofertas activas se tienen en cuenta y los productos o colecciones por cotizar se mantienen al final en ambos sentidos. No requiere columnas adicionales en la hoja.
+
 - `precio` sigue siendo el precio normal. Si en_oferta=SI y precio_oferta es mayor que cero y menor que precio, se aplica la rebaja.
 - Solo se aplica con precio_tipo=CONFIRMADO y consultar_precio=NO. El precio normal se muestra tachado en las tarjetas del catálogo y favoritos.
 - El precio efectivo también se usa en el pedido, mensaje de WhatsApp, orden de menor precio y resúmenes de colecciones.

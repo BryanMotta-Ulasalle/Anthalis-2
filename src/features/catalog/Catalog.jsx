@@ -2,9 +2,10 @@ import {useMemo,useState} from 'react'
 import Icon from '../../components/Icon.jsx'
 import ProductImage from '../../components/ProductImage.jsx'
 import {collectionStyle,collectionTexture} from '../../config/collections.js'
-import {bySelection,byPrice,stockLabel} from './summary.js'
+import {priceComparator,stockLabel} from './summary.js'
 import ProductPrice from '../../components/ProductPrice.jsx'
 import {hasOffer} from '../../utils/pricing.js'
+import PriceSort from '../../components/PriceSort.jsx'
 import {tallaText} from './Facade.jsx'
 
 export function Piece({p, order, Heading = 'h4', style, texture, lead}) {
@@ -32,7 +33,7 @@ export default function Catalog({products, categories, order, selected, setSelec
   const needle = query.trim().toLocaleLowerCase('es')
   const filtered = useMemo(() => products
     .filter(p => (active === 'todos' || p.categoria === active) && (p.nombre + ' ' + p.descripcion + ' ' + p.talla).toLocaleLowerCase('es').includes(needle))
-    .sort(sort === 'precio' ? byPrice : bySelection), [products, active, needle, sort])
+    .sort(priceComparator(sort)), [products, active, needle, sort])
   const grouped = sort === 'seleccion' && !needle
   const bands = categories.map((c, i) => ({c, i, items: filtered.filter(p => p.categoria === c.id)})).filter(b => b.items.length)
   const reset = () => { setQuery(''); setSelected('todos') }
@@ -50,24 +51,13 @@ export default function Catalog({products, categories, order, selected, setSelec
         </div>
         <div className="tools-row">
           <label className="search"><Icon name="search" size={18}/><span className="sr-only">Buscar arreglos</span><input value={query} onChange={e => setQuery(e.target.value)} type="search" maxLength={80} placeholder="Rosas, girasoles, lirios…"/></label>
-          <label className="sort">Ordenar<select value={sort} onChange={e => setSort(e.target.value)}><option value="seleccion">Selección Anthalis</option><option value="precio">Menor precio</option></select></label>
+          <PriceSort value={sort} onChange={setSort} label="Ordenar catálogo por precio"/>
         </div>
         <p className="tools-count" aria-live="polite">{filtered.length === 1 ? '1 arreglo' : filtered.length + ' arreglos'}</p>
       </div>
     </div>
 
-    {grouped ? bands.map(({c, i, items}) => {
-      const meta = tallaText([...new Set(items.map(p => p.talla))]) + ' · Color personalizable · ' + (items.length === 1 ? '1 arreglo' : items.length + ' arreglos')
-      return <section key={c.id} className="band" style={collectionStyle(c.id, i)} aria-labelledby={'band-' + c.id}>
-        <div className="band-field" data-texture={collectionTexture(c.id, i) || undefined} data-single={items.length === 1 || undefined}>
-          <header className="band-head">
-            <h3 id={'band-' + c.id} className="band-name">{c.nombre}</h3>
-            <p>{meta}</p>
-          </header>
-          <ul className="pieces">{items.map((p, n) => <Piece key={p.id} p={p} order={order} lead={n === 0 && items.length > 2}/>)}</ul>
-        </div>
-      </section>
-    })
+    {grouped ? bands.map(({c, i, items}) => <CollectionBand key={c.id} c={c} i={i} items={items} order={order}/>)
     : filtered.length > 0 && <div className="wrap"><ul className="pieces pieces-flat">{filtered.map(p => {
         const i = categories.findIndex(c => c.id === p.categoria)
         return <Piece key={p.id} p={p} order={order} Heading="h3" style={collectionStyle(p.categoria, i)} texture={collectionTexture(p.categoria, i)}/>
@@ -79,5 +69,19 @@ export default function Catalog({products, categories, order, selected, setSelec
       <button type="button" className="btn btn-stone" onClick={reset}>Ver todos los arreglos</button>
     </div>}
     <p className="wrap photo-caption">Imágenes de referencia. El arreglo final, sus colores y flores se confirman según la disponibilidad de temporada.</p>
+  </section>
+}
+
+function CollectionBand({c,i,items,order}) {
+  const [sort,setSort]=useState('seleccion')
+  const sorted=[...items].sort(priceComparator(sort))
+  const meta=tallaText([...new Set(items.map(p=>p.talla))])+' · Color personalizable · '+items.length+(items.length===1?' arreglo':' arreglos')
+  return <section className="band" style={collectionStyle(c.id,i)} aria-labelledby={'band-'+c.id}>
+    <div className="band-field" data-texture={collectionTexture(c.id,i)||undefined} data-single={items.length===1||undefined}>
+      <header className="band-head"><h3 id={'band-'+c.id} className="band-name">{c.nombre}</h3><p>{meta}</p>
+        {items.length>1 && <PriceSort value={sort} onChange={setSort} label={'Ordenar '+c.nombre+' por precio'}/>}
+      </header>
+      <ul className="pieces">{sorted.map((p,n)=><Piece key={p.id} p={p} order={order} lead={sort==='seleccion'&&n===0&&items.length>2}/>)}</ul>
+    </div>
   </section>
 }

@@ -1,3 +1,5 @@
+import {useState} from 'react'
+import PriceSort from '../../components/PriceSort.jsx'
 import Icon from '../../components/Icon.jsx'
 import ProductImage from '../../components/ProductImage.jsx'
 import {collectionStyle,collectionTexture} from '../../config/collections.js'
@@ -8,8 +10,14 @@ export const tallaText = tallas => tallas.map(t => /confirmar/i.test(t) ? 'Talla
 
 // Portada de sillar: una hornacina por colección, con su arreglo principal.
 export default function Facade({categories, products, order, onOpen}) {
+  const [sort,setSort]=useState('seleccion')
   const niches = categories.map((c, i) => ({c, i, ...summarize(c, products, order.quantities)})).filter(n => n.lead)
+  if (sort !== 'seleccion') niches.sort((a,b)=>{
+    if (a.fromCents===null || b.fromCents===null) return Number(a.fromCents===null)-Number(b.fromCents===null) || a.i-b.i
+    return (sort==='precio'?a.fromCents-b.fromCents:b.fromCents-a.fromCents) || a.i-b.i
+  })
   return <div className="facade">
+    <div className="wrap facade-sort"><PriceSort value={sort} onChange={setSort} label="Ordenar colecciones por su precio desde"/></div>
     <ul className="facade-row" aria-label="Colecciones">
       {niches.map(({c, i, lead, tallas, from, inOrder, items}) =>
         <li key={c.id} className="niche" style={collectionStyle(c.id, i)} data-texture={collectionTexture(c.id, i) || undefined} data-lit={inOrder > 0 || undefined}>
