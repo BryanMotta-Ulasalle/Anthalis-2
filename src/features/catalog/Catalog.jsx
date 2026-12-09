@@ -35,7 +35,7 @@ export default function Catalog({products, categories, order, selected, setSelec
     .filter(p => (active === 'todos' || p.categoria === active) && (p.nombre + ' ' + p.descripcion + ' ' + p.talla).toLocaleLowerCase('es').includes(needle))
     .sort(priceComparator(sort)), [products, active, needle, sort])
   const grouped = sort === 'seleccion' && !needle
-  const bands = categories.map((c, i) => ({c, i, items: filtered.filter(p => p.categoria === c.id)})).filter(b => b.items.length)
+  const bands = categories.map((c, i) => ({c, i, items: filtered.filter(p => p.categoria === c.id)})).filter(b => b.items.length).sort((a,b)=>a.c.nombre.localeCompare(b.c.nombre,'es'))
   const reset = () => { setQuery(''); setSelected('todos') }
 
   return <section id="coleccion" className="catalog" aria-labelledby="catalogo-title">

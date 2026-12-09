@@ -9,7 +9,7 @@ export default function Favorites({products,order}) {
   const [active,setActive]=useState('mas_vendido')
   const [sort,setSort]=useState('seleccion')
   const items=favoriteProducts(products,active)
-  if (sort !== 'seleccion') items.sort(priceComparator(sort))
+  items.sort(priceComparator(sort))
   return <section id="favoritos" className="favorites" aria-labelledby="favorites-title">
     <div className="wrap">
       <div className="favorites-heading"><h2 id="favorites-title">Los favoritos <span className="script">de nuestros clientes</span></h2><a href="#coleccion" className="text-link">Ver todo el catálogo →</a></div>

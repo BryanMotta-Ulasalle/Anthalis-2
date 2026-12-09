@@ -27,9 +27,9 @@ test('ofertas desactivadas o inválidas conservan el precio normal; cotizables n
     const p={...product,...patch};assert.equal(hasOffer(p),false);assert.equal(salePriceCents(p),10000)
   }
 })
-test('favoritos admite varios filtros, orden independiente y excluye ocultos y no disponibles',()=>{
+test('favoritos admite varios filtros, orden alfabético y excluye ocultos y no disponibles',()=>{
   const products=[product,{...product,id:'otro',orden_favoritos:'2'},{...product,id:'oculto',visible:'NO'},{...product,id:'sin-stock',disponible:'NO'},{...product,id:'sin-oferta',en_oferta:'NO',mas_vendido:'NO',novedad:'NO'}]
-  for(const filter of ['mas_vendido','novedad','en_oferta']) assert.deepEqual(favoriteProducts(products,filter).map(p=>p.id),[product.id,'otro'])
+  for(const filter of ['mas_vendido','novedad','en_oferta']) assert.deepEqual(favoriteProducts(products,filter).map(p=>p.id),['otro',product.id])
   assert.equal(favoriteProducts([{...product,precio_oferta:'200'}],'en_oferta').length,0)
 })
 test('CSV anterior, ampliado y parcialmente completado son compatibles',()=>{
@@ -41,4 +41,17 @@ test('CSV anterior, ampliado y parcialmente completado son compatibles',()=>{
   assert.equal(newRow.mas_vendido,'SI');assert.equal(newRow.novedad,'NO');assert.equal(newRow.precio_oferta,'40')
   assert.equal(validateSection('productos',[{...product,precio_oferta:'incorrecto'}])[0].precio_oferta,'incorrecto')
   assert.throws(()=>parseSection('productos',csv({...base,mas_venddio:'SI'})),/Cabeceras/)
+})
+
+test('orden alfabético, popularidad y últimas no dependen de columnas de orden',()=>{
+  const items=[{...product,id:'z',nombre:'Zinnia',orden:1,orden_favoritos:1,mas_vendido:'NO',novedad:'NO'}, {...product,id:'a',nombre:'Ámbar 10',orden:99,orden_favoritos:99,mas_vendido:'SI',novedad:'NO',fecha_ingreso:'2026-12-01'}, {...product,id:'b',nombre:'Ámbar 2',mas_vendido:'NO',novedad:'SI',fecha_ingreso:'2026-12-09'}]
+  assert.deepEqual([...items].sort(priceComparator('seleccion')).map(p=>p.id),['b','a','z'])
+  assert.deepEqual([...items].sort(priceComparator('popularidad')).map(p=>p.id),['a','b','z'])
+  assert.deepEqual([...items].sort(priceComparator('ultimas')).map(p=>p.id),['b','a','z'])
+  assert.deepEqual([...items.map(({fecha_ingreso,...p})=>p)].sort(priceComparator('ultimas')).map(p=>p.id),['b','a','z'])
+})
+test('productos admite CSV sin orden y con fecha_ingreso opcional',()=>{
+  const {orden,...base}=backup.productos[0]
+  const csv=row=>Object.keys(row).join(',')+'\n'+Object.values(row).join(',')
+  assert.equal(parseSection('productos',csv({...base,fecha_ingreso:'2026-12-09'}))[0].fecha_ingreso,'2026-12-09')
 })

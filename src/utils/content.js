@@ -26,7 +26,7 @@ export function priceCents(value) {
   const [whole, decimal = ''] = text.split(/[.,]/)
   return Number(whole) * 100 + Number(decimal.padEnd(2, '0'))
 }
-const favoriteDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:''}
+const favoriteDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:''}
 const yesNo = value => ['SI', 'NO'].includes(value)
 const idValid = value => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 64
 export function validLink(value, host) {
@@ -50,7 +50,7 @@ export function validateSection(section, rows) {
       if (value.length > limit) throw Error('Texto demasiado largo')
       if (['visible', 'destacado', 'consultar_precio'].includes(field) && !yesNo(value)) throw Error('Usa SI o NO')
     }
-    if ('orden' in row && !/^\d{1,4}$/.test(row.orden)) throw Error('Orden inválido')
+    if (section !== 'productos' && 'orden' in row && !/^\d{1,4}$/.test(row.orden)) throw Error('Orden inválido')
     if ('nombre' in row && !row.nombre) throw Error('Falta nombre')
     if (section === 'productos') {
       if (!['SI','NO','PENDIENTE'].includes(row.disponible)) throw Error('Disponibilidad inválida')
@@ -79,10 +79,10 @@ export function validateSection(section, rows) {
 }
 export function parseSection(section, text) {
   const [headers, ...records] = parseCsv(text)
-  const expected = Object.keys(backup[section][0])
+  const expected = Object.keys(backup[section][0]).filter(key=>section!=='productos'||key!=='orden')
   if (!headers) throw Error('Cabeceras incorrectas')
   const names = headers.map(header => header.trim())
-  const optional = section === 'productos' ? Object.keys(favoriteDefaults) : []
+  const optional = section === 'productos' ? [...Object.keys(favoriteDefaults),'orden'] : []
   if (new Set(names).size !== names.length || expected.some(name => !names.includes(name)) || names.some(name => !expected.includes(name) && !optional.includes(name))) throw Error('Cabeceras incorrectas')
   return validateSection(section, records.map(cells => {
     if (cells.length !== headers.length) throw Error('Fila incompleta')
@@ -95,7 +95,7 @@ export async function loadSection(section, { url = sources[section], storage = (
   let current = { rows: backup[section], source: 'demo', updatedAt: null, stale: false }
   if (!url) return current
   if (!validLink(url)) return { ...current, source: 'backup', stale: true }
-  const cacheKey = 'anthalis:' + (section === 'productos' ? 'v2:' : 'v1:') + section + ':' + url
+  const cacheKey = 'anthalis:' + (section === 'productos' ? 'v3:' : 'v1:') + section + ':' + url
   try {
     const cache = JSON.parse(storage().getItem(cacheKey))
     if (cache?.version === 1 && Number.isFinite(cache.updatedAt) && cache.updatedAt > 0 && cache.updatedAt <= now()) {
