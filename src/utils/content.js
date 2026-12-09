@@ -26,6 +26,7 @@ export function priceCents(value) {
   const [whole, decimal = ''] = text.split(/[.,]/)
   return Number(whole) * 100 + Number(decimal.padEnd(2, '0'))
 }
+const favoriteDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:''}
 const yesNo = value => ['SI', 'NO'].includes(value)
 const idValid = value => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 64
 export function validLink(value, host) {
@@ -34,10 +35,13 @@ export function validLink(value, host) {
 }
 export function validateSection(section, rows) {
   if (!Object.hasOwn(backup, section) || !Array.isArray(rows) || rows.length > 500 || (!rows.length && ['negocio', 'portada', 'informacion'].includes(section))) throw Error('Sección inválida')
-  const headers = Object.keys(backup[section][0])
+  const headers = [...Object.keys(backup[section][0]), ...(section === 'productos' ? Object.keys(favoriteDefaults) : [])]
   const ids = new Set()
   const cleaned = rows.map(raw => {
-    const row = Object.fromEntries(headers.map(header => [header, String(raw[header] ?? '').trim()]))
+    const row = Object.fromEntries(headers.map(header => [header, String(raw[header] ?? (section === 'productos' ? favoriteDefaults[header] : '') ?? '').trim()]))
+    if (section === 'productos') {
+      for (const key of ['mas_vendido','novedad','en_oferta']) row[key] = row[key].toUpperCase() === 'SI' ? 'SI' : 'NO'
+    }
     const key = row.id ?? row.clave
     if (!(row.id !== undefined ? idValid(key) : /^[a-z]+(?:_[a-z]+)*$/.test(key)) || ids.has(key)) throw Error('Identificador inválido o duplicado')
     ids.add(key)
@@ -76,10 +80,13 @@ export function validateSection(section, rows) {
 export function parseSection(section, text) {
   const [headers, ...records] = parseCsv(text)
   const expected = Object.keys(backup[section][0])
-  if (!headers || headers.length !== expected.length || headers.some((header, index) => header.trim() !== expected[index])) throw Error('Cabeceras incorrectas')
+  if (!headers) throw Error('Cabeceras incorrectas')
+  const names = headers.map(header => header.trim())
+  const optional = section === 'productos' ? Object.keys(favoriteDefaults) : []
+  if (new Set(names).size !== names.length || expected.some(name => !names.includes(name)) || names.some(name => !expected.includes(name) && !optional.includes(name))) throw Error('Cabeceras incorrectas')
   return validateSection(section, records.map(cells => {
     if (cells.length !== headers.length) throw Error('Fila incompleta')
-    return Object.fromEntries(expected.map((header, index) => [header, cells[index]]))
+    return Object.fromEntries(names.map((header, index) => [header, cells[index]]))
   }))
 }
 
@@ -88,7 +95,7 @@ export async function loadSection(section, { url = sources[section], storage = (
   let current = { rows: backup[section], source: 'demo', updatedAt: null, stale: false }
   if (!url) return current
   if (!validLink(url)) return { ...current, source: 'backup', stale: true }
-  const cacheKey = 'anthalis:v1:' + section + ':' + url
+  const cacheKey = 'anthalis:' + (section === 'productos' ? 'v2:' : 'v1:') + section + ':' + url
   try {
     const cache = JSON.parse(storage().getItem(cacheKey))
     if (cache?.version === 1 && Number.isFinite(cache.updatedAt) && cache.updatedAt > 0 && cache.updatedAt <= now()) {

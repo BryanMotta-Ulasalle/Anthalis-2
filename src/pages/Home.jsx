@@ -1,7 +1,10 @@
 import {useState} from 'react'
 import Icon from '../components/Icon.jsx'
 import Facade from '../features/catalog/Facade.jsx'
+import Favorites from '../features/catalog/Favorites.jsx'
 import Catalog from '../features/catalog/Catalog.jsx'
+import BouquetBuilder from '../features/bouquet/BouquetBuilder.jsx'
+import {bouquetConfig} from '../config/bouquet.js'
 import {mapsUrl} from '../config/site.js'
 
 export default function Home({hero, info, questions, categories, products, order, stale}) {
@@ -43,7 +46,11 @@ export default function Home({hero, info, questions, categories, products, order
 
     {stale && <p className="wrap notice" role="status">Mostramos contenido guardado. Confirma precios y disponibilidad al coordinar.</p>}
 
+    <Favorites products={products} order={order}/>
+
     <Catalog products={products} categories={categories} order={order} selected={selected} setSelected={setSelected}/>
+
+    {bouquetConfig.enabled && <BouquetBuilder/>}
 
     <section id="como-pedir" className="steps-section" aria-labelledby="pasos-title">
       <div className="wrap">

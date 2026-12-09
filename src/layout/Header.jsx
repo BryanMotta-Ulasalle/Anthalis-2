@@ -1,5 +1,6 @@
 import {useState} from 'react'
 import Icon from '../components/Icon.jsx'
+import {bouquetConfig} from '../config/bouquet.js'
 
 // Símbolo y nombre recortados del logo original; no se redibuja la identidad.
 export function Brand({name = 'Anthalis', descriptor = 'Florería en Arequipa'}) {
@@ -20,7 +21,9 @@ export default function Header({business, count, openOrder}) {
     <div className="wrap header-inner">
       <Brand name={business.nombre} descriptor={business.descriptor}/>
       <nav id="menu" className="nav" data-open={open || undefined} aria-label="Principal">
+        <a href="#favoritos" onClick={close}>Favoritos</a>
         <a href="#coleccion" onClick={close}>Colecciones</a>
+        {bouquetConfig.enabled && <a href="#crea-tu-ramo" onClick={close}>Crea tu ramo</a>}
         <a href="#como-pedir" onClick={close}>Cómo pedir</a>
         <a href="#preguntas" onClick={close}>Preguntas</a>
       </nav>

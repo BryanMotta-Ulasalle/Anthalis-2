@@ -82,7 +82,7 @@ Funciones confirmadas que deben conservarse:
 Restricciones técnicas fijadas por el usuario:
 
 - Mantener **React y Vite**. Sin backend.
-- **Mantener la estructura de Google Sheets** (pestañas, cabeceras y claves).
+- **Conservar las pestañas, cabeceras y claves existentes de Google Sheets.** El usuario autorizó añadir cinco columnas a productos para Favoritos: `mas_vendido`, `novedad`, `en_oferta`, `precio_oferta` y `orden_favoritos`. La web sigue admitiendo la hoja anterior mientras se añaden.
 - **Conservar la lógica de pedidos por WhatsApp.**
 - **Productos y precios reales:** la hoja publicada manda. A fecha 22/11/2026 los
   21 productos figuran como `precio_tipo=CONFIRMADO` y `disponible=SI`, con precios

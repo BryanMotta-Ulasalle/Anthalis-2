@@ -1,0 +1,64 @@
+/* Crea tu ramo: noche, tablilla de sillar y controles del sistema existente. */
+.bouquet-section{padding-block:80px;border-top:1px solid var(--night-line)}
+.bouquet-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+.bouquet-heading h2{font-family:var(--f-carve);font-weight:400;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(26px,6.4vw,46px);line-height:1.12}
+.bouquet-heading .script{display:block;color:var(--gold);font-size:1.75em;line-height:1}
+.bouquet-heading p{color:var(--on-night-soft);font-size:15px}
+.bouquet-proposal{padding:16px 20px;border-left:2px solid var(--gold);background:var(--night-2);font-size:13px;line-height:1.7;margin-bottom:28px;color:var(--on-night-soft)}
+.bouquet-proposal strong{color:var(--gold-hi);font-weight:600}
+.bouquet-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:36px}
+.bouquet-fields{min-width:0;background-color:var(--sillar);background-image:var(--grain),linear-gradient(to top,#e3cfa6,var(--sillar) 55%,#cdc6ba);color:var(--on-stone);padding:32px;color-scheme:light;border-radius:4px;box-shadow:inset 0 2px var(--sillar-hi)}
+.bouquet-fields fieldset{border:0;border-bottom:1px solid #9f9584;margin:0 0 28px;padding:0 0 28px;min-width:0}
+.bouquet-fields fieldset:last-child{margin-bottom:0;border:0;padding-bottom:0}
+.bouquet-fields legend{font-family:var(--f-carve);font-size:21px;margin-bottom:14px;padding:0;line-height:1.4}
+.bouquet-fields legend>span{font-family:var(--f-text);font-size:12px;color:var(--gold-deep);margin-right:10px;font-weight:650}
+.bouquet-help{font-size:13px;color:var(--on-stone-soft);line-height:1.6;margin-bottom:16px}
+.bouquet-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bouquet-size{position:relative;cursor:pointer}
+.bouquet-size-content{display:flex;flex-direction:column;align-items:center;padding:8px 4px 16px;border:1px solid #9f9584;background:#ece7df;min-height:218px;border-radius:60px 60px 3px 3px}
+.bouquet-size svg{width:100%;max-width:120px;height:120px}
+.bouquet-size-content b{font-size:21px;font-family:var(--f-carve);font-weight:400;color:var(--gold-deep)}
+.bouquet-size-content strong{font-size:12px;font-weight:600;margin-top:5px}
+.bouquet-size-content small{font-size:11px;color:var(--on-stone-soft);margin-top:4px}
+.bouquet-size input,.bouquet-categories input{position:absolute;width:1px;height:1px;opacity:0}
+.bouquet-size input:checked+span,.bouquet-categories input:checked+span{border-color:var(--gold-deep);box-shadow:inset 0 0 0 2px var(--gold-deep);background:#f4e6c8}
+.bouquet-size input:focus-visible+span,.bouquet-categories input:focus-visible+span{outline:2px solid var(--gold-deep);outline-offset:4px}
+.bouquet-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bouquet-categories label{position:relative;cursor:pointer}
+.bouquet-categories label>span{display:block;padding:16px 12px;border:1px solid #9f9584;height:100%;background:#ece7df;border-radius:3px}
+.bouquet-categories strong{display:block;font-size:14px;margin-bottom:8px;font-weight:600}
+.bouquet-categories small{display:block;font-size:12px;color:var(--on-stone-soft);line-height:1.5}
+.bouquet-budget-label{font-size:13px;display:block;margin-bottom:8px}
+.bouquet-budget{display:flex;align-items:center;gap:12px;border:1px solid #9f9584;max-width:320px;margin-bottom:10px;color:var(--gold-deep);background:#f7f4ef;padding:8px 16px;font-size:23px;border-radius:3px}
+.bouquet-budget input{width:100%;min-width:0;border:0;background:transparent;color:var(--on-stone);font-size:30px;min-height:48px;font-variant-numeric:tabular-nums}
+.bouquet-colors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;margin-bottom:24px}
+.bouquet-colors label{display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;min-height:44px;position:relative}
+.bouquet-colors input{position:absolute;opacity:0;width:1px;height:1px}
+.bouquet-swatch{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid #0003;display:grid;place-items:center;color:#171813;text-shadow:0 0 3px white,0 0 3px white;font-weight:700}
+.bouquet-colors input:checked+.bouquet-swatch{outline:2px solid var(--gold-deep);outline-offset:3px}
+.bouquet-colors input:focus-visible+.bouquet-swatch{outline:3px solid var(--gold-deep);outline-offset:4px}
+.bouquet-colors input:disabled~span{opacity:.45}
+.bouquet-palettes{display:flex;flex-wrap:wrap;gap:8px}
+.bouquet-palettes button{display:flex;align-items:center;gap:4px;min-height:44px;padding:8px 12px;border:1px solid #9f9584;font-size:12px;border-radius:3px}
+.bouquet-palettes button[aria-pressed=true]{border-color:var(--gold-deep);background:#f4e6c8;box-shadow:inset 0 0 0 1px var(--gold-deep)}
+.bouquet-palettes i{width:12px;height:12px;border-radius:50%;border:1px solid #0002}
+.bouquet-palettes i:last-of-type{margin-right:6px}
+.bouquet-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bouquet-form-grid label,.bouquet-fields fieldset>label:not(.bouquet-budget-label){font-size:13px;display:block;margin-bottom:18px}
+.bouquet-fields label small{font-size:12px;color:var(--on-stone-soft)}
+.bouquet-fields input[type=date],.bouquet-fields select,.bouquet-fields textarea{display:block;width:100%;min-width:0;max-width:100%;min-height:48px;border:1px solid #9f9584;border-radius:3px;background:#f7f4ef;padding:11px 12px;margin-top:8px;font-size:16px;color:var(--on-stone)}
+.bouquet-fields textarea{resize:vertical}.bouquet-fields :focus-visible{outline-color:var(--gold-deep)}
+.bouquet-photo-note{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--on-stone-soft);padding-top:6px}.bouquet-photo-note svg{flex:none}
+.bouquet-summary{position:sticky;top:104px;background:var(--night-2);color:var(--on-night);padding:28px;min-width:0;border:1px solid var(--night-line);border-top:2px solid var(--gold-deep)}
+.bouquet-kicker{font-size:11px;letter-spacing:.08em;color:var(--gold)}
+.bouquet-summary h3{font-family:var(--f-carve);font-size:28px;font-weight:400;line-height:1.2;margin:18px 0 24px}
+.bouquet-summary dl>div{padding:12px 0;border-bottom:1px solid var(--night-line)}
+.bouquet-summary dt{font-size:12px;color:var(--on-night-soft);margin-bottom:4px}.bouquet-summary dd{font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.bouquet-total{padding-top:24px}.bouquet-total span{display:block;font-size:12px;color:var(--gold-hi)}.bouquet-total strong{display:block;font-size:36px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:6px}
+.bouquet-conditions{font-size:13px;color:var(--on-night-soft);line-height:1.7;margin:16px 0 24px}
+.bouquet-summary .btn{gap:10px;padding:12px;font-size:14px}
+.bouquet-review{border-top:1px solid var(--night-line);margin-top:24px;padding-top:20px}
+.bouquet-review label{font-size:13px}.bouquet-review textarea{display:block;width:100%;margin:12px 0 18px;background:#f7f4ef;color:var(--on-stone);border:1px solid #9f9584;padding:12px;font-size:14px;line-height:1.6;resize:vertical;border-radius:3px;color-scheme:light}.bouquet-review p{font-size:12px;color:var(--on-night-soft);margin-top:14px}
+@media(max-width:1100px){.bouquet-layout{gap:24px;grid-template-columns:minmax(0,1fr) 300px}.bouquet-summary{padding:24px}.bouquet-fields{padding:24px}.bouquet-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.bouquet-sizes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){.bouquet-layout{grid-template-columns:minmax(0,1fr)}.bouquet-summary{position:static}.bouquet-sizes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.bouquet-section{padding-block:64px}.bouquet-heading{display:block}.bouquet-heading p{margin-top:20px}.bouquet-proposal{font-size:12px;padding:14px 16px}.bouquet-fields{padding:22px 16px}.bouquet-sizes{grid-template-columns:repeat(2,minmax(0,1fr))}.bouquet-size-content{min-height:200px}.bouquet-size svg{height:105px}.bouquet-categories{grid-template-columns:1fr}.bouquet-categories label>span{padding:15px 16px}.bouquet-categories strong{margin-bottom:5px}.bouquet-summary{padding:24px}.bouquet-form-grid{grid-template-columns:1fr;gap:0}.bouquet-fields legend{font-size:20px}}

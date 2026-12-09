@@ -2,19 +2,22 @@ import {useMemo,useState} from 'react'
 import Icon from '../../components/Icon.jsx'
 import ProductImage from '../../components/ProductImage.jsx'
 import {collectionStyle,collectionTexture} from '../../config/collections.js'
-import {bySelection,byPrice,priceLabel,stockLabel} from './summary.js'
+import {bySelection,byPrice,stockLabel} from './summary.js'
+import ProductPrice from '../../components/ProductPrice.jsx'
+import {hasOffer} from '../../utils/pricing.js'
 import {tallaText} from './Facade.jsx'
 
-function Piece({p, order, Heading = 'h4', style, texture, lead}) {
+export function Piece({p, order, Heading = 'h4', style, texture, lead}) {
   const q = order.quantities[p.id] || 0
   return <li className={'piece' + (style ? ' piece-tinted' : '') + (lead ? ' piece-lead' : '')} style={style} data-texture={texture || undefined} data-lit={q > 0 || undefined}>
     <div className="piece-frame">
       <ProductImage image={p.imagen} alt={p.nombre + ', arreglo floral de Anthalis'} loading="lazy" width="600" height="600"/>
+      {hasOffer(p) && <span className="offer-badge">¡Oferta!</span>}
     </div>
     <Heading className="piece-name">{p.nombre}</Heading>
     <p className="piece-desc">{p.descripcion}</p>
     <div className="piece-foot">
-      <p className="piece-price">{priceLabel(p)}</p>
+      <p className="piece-price"><ProductPrice product={p}/></p>
       <p className="piece-stock">{tallaText([p.talla])} · {stockLabel(p)}</p>
       <button type="button" className="piece-add" onClick={() => order.change(p.id, 1)} disabled={p.disponible === 'NO' || q >= 99} aria-label={'Agregar ' + p.nombre + ' al pedido'}>
         <Icon name="plus" size={17}/>{q > 0 ? 'Añadir otro' : 'Añadir al pedido'}{q > 0 && <b aria-label={q + ' en tu pedido'}>{q}</b>}

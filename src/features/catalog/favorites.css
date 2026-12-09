@@ -1,0 +1,22 @@
+.favorites{padding-block:72px;border-bottom:1px solid var(--night-line)}
+.favorites-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+.favorites-heading h2{font-family:var(--f-carve);font-size:clamp(26px,5vw,44px);font-weight:400;text-transform:uppercase;letter-spacing:.05em;line-height:1.2}
+.favorites-heading .script{display:block;color:var(--gold);font-size:1.5em;line-height:1.15}
+.favorites-heading .text-link{font-size:14px;flex-shrink:0}
+.favorites-filters{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--night-line);padding-bottom:14px}
+.favorites-filters button{min-height:48px;padding:10px 18px;font-size:14px;border:1px solid var(--night-line);border-radius:3px;color:var(--on-night-soft)}
+.favorites-filters button[aria-pressed=true]{color:var(--gold-hi);background:var(--night-2);border-color:var(--gold)}
+.favorites-filters button:hover{color:var(--gold-hi)}
+.favorites-count{font-size:12px;color:var(--on-night-soft);margin:16px 0 24px}
+.favorites-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+.favorites-grid .piece{min-width:0;display:flex;flex-direction:column}
+.favorites-grid .piece-foot{margin-top:auto;padding-top:12px}
+.favorites-grid .piece-frame{background:#f6ede4}
+.favorites-grid .piece-frame img{aspect-ratio:1;object-fit:contain}
+.favorites-empty{padding:32px 0;color:var(--on-night-soft)}
+.piece-frame{position:relative}
+.offer-badge{position:absolute;left:10px;top:10px;background:var(--night);color:var(--gold-hi);border:1px solid var(--gold);padding:6px 10px;font-size:12px;font-weight:600}
+.piece-price del{font-size:.78em;opacity:.7;margin-right:5px;font-weight:400}
+@media(min-width:760px){.favorites-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}}
+@media(min-width:1100px){.favorites-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.favorites{padding-block:56px}.favorites-heading{display:block}.favorites-heading .text-link{margin-top:16px}.favorites-filters{gap:5px}.favorites-filters button{padding:10px 12px}.favorites-grid .piece-add{font-size:13px}.favorites-grid .piece-desc{font-size:13px}}

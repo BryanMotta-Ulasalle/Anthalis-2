@@ -1,0 +1,17 @@
+import {useState} from 'react'
+import {favoriteFilters,favoriteProducts} from './favorites.js'
+import {Piece} from './Catalog.jsx'
+import './favorites.css'
+
+export default function Favorites({products,order}) {
+  const [active,setActive]=useState('mas_vendido')
+  const items=favoriteProducts(products,active)
+  return <section id="favoritos" className="favorites" aria-labelledby="favorites-title">
+    <div className="wrap">
+      <div className="favorites-heading"><h2 id="favorites-title">Los favoritos <span className="script">de nuestros clientes</span></h2><a href="#coleccion" className="text-link">Ver todo el catálogo →</a></div>
+      <div className="favorites-filters" role="group" aria-label="Filtrar favoritos">{favoriteFilters.map(f=><button key={f.id} type="button" aria-pressed={active===f.id} onClick={()=>setActive(f.id)}>{f.label}</button>)}</div>
+      <p className="favorites-count" role="status">{items.length===1?'1 arreglo':`${items.length} arreglos`} · {favoriteFilters.find(f=>f.id===active).label}</p>
+      {items.length ? <ul className="pieces favorites-grid">{items.map(p=><Piece key={p.id} p={p} order={order} Heading="h3"/>)}</ul> : <div className="favorites-empty"><p>{active==='en_oferta'?'Por ahora no hay ofertas publicadas.':active==='novedad'?'Pronto compartiremos más novedades.':'Estamos preparando nuestra selección de favoritos.'}</p><a href="#coleccion" className="text-link">Explorar los arreglos</a></div>}
+    </div>
+  </section>
+}
