@@ -17,6 +17,9 @@
 .piece-frame{position:relative}
 .offer-badge{position:absolute;left:10px;top:10px;background:var(--night);color:var(--gold-hi);border:1px solid var(--gold);padding:6px 10px;font-size:12px;font-weight:600}
 .piece-price del{font-size:.78em;opacity:.7;margin-right:5px;font-weight:400}
+.piece-foot{min-width:0}
+.piece-price{white-space:normal}
+.piece-price>span:not(.sr-only),.piece-price del{display:inline-block;white-space:nowrap}
 @media(min-width:760px){.favorites-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}}
 @media(min-width:1100px){.favorites-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:560px){.favorites{padding-block:56px}.favorites-heading{display:block}.favorites-heading .text-link{margin-top:16px}.favorites-filters{gap:5px}.favorites-filters button{padding:10px 12px}.favorites-grid .piece-add{font-size:13px}.favorites-grid .piece-desc{font-size:13px}}

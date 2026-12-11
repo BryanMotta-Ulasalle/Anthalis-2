@@ -1,15 +1,13 @@
-import {useState} from 'react'
 import Icon from '../components/Icon.jsx'
 import Facade from '../features/catalog/Facade.jsx'
 import Favorites from '../features/catalog/Favorites.jsx'
-import Catalog from '../features/catalog/Catalog.jsx'
+import {collectionUrl,navigate} from '../utils/navigation.js'
 import BouquetBuilder from '../features/bouquet/BouquetBuilder.jsx'
 import {bouquetConfig} from '../config/bouquet.js'
 import {mapsUrl} from '../config/site.js'
 
 export default function Home({hero, info, questions, categories, products, order, stale}) {
-  const [selected, setSelected] = useState('todos')
-  const openCollection = id => { setSelected(id); requestAnimationFrame(() => document.getElementById('coleccion')?.scrollIntoView()) }
+  const openCollection = id => navigate(collectionUrl(id))
   const steps = [
     ['Elige tu arreglo', 'Recorre las colecciones y añade tus favoritos al pedido.'],
     ['Hazlo personal', info.personalizacion],
@@ -17,14 +15,14 @@ export default function Home({hero, info, questions, categories, products, order
     ['Envía tu pedido', 'Revisa el mensaje preparado y envíalo por WhatsApp. Disponibilidad, entrega y pago se confirman en la conversación.'],
   ].filter(([, text]) => text)
 
-  return <main id="contenido">
+  return <main id="contenido" tabIndex={-1}>
     <section className="portada" aria-labelledby="portada-title">
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="hero-tag"><span aria-hidden="true"/>{hero.etiqueta}</p>
           <h1 id="portada-title">{hero.titulo}<br/><em>{hero.acento}</em></h1>
           <p className="hero-description">{hero.descripcion}</p>
-          <a href="#coleccion" className="hero-button">{hero.boton}<Icon name="arrow" size={20}/></a>
+          <a href="/colecciones" className="hero-button">{hero.boton}<Icon name="arrow" size={20}/></a>
           <div className="hero-footnote">
             <span>01 / {String(categories.length).padStart(2, '0')}</span>
             <p>Pequeños gestos.<br/>Recuerdos que se quedan.</p>
@@ -35,7 +33,7 @@ export default function Home({hero, info, questions, categories, products, order
           <figcaption>
             <span>La colección</span>
             <p>{hero.nota}</p>
-            <a href="#coleccion" aria-label="Explorar colecciones"><Icon name="arrow" size={20}/></a>
+            <a href="/colecciones" aria-label="Explorar colecciones"><Icon name="arrow" size={20}/></a>
           </figcaption>
         </figure>
       </div>
@@ -48,7 +46,6 @@ export default function Home({hero, info, questions, categories, products, order
 
     <Favorites products={products} order={order}/>
 
-    <Catalog products={products} categories={categories} order={order} selected={selected} setSelected={setSelected}/>
 
     {bouquetConfig.enabled && <BouquetBuilder/>}
 
@@ -87,7 +84,7 @@ export default function Home({hero, info, questions, categories, products, order
         <div>
           <h2 id="esencia-title">{hero.historia_titulo}</h2>
           <p>{hero.historia_texto}</p>
-          <a href="#coleccion" className="btn btn-gold">Elige tu detalle<Icon name="arrow" size={18}/></a>
+          <a href="/colecciones" className="btn btn-gold">Elige tu detalle<Icon name="arrow" size={18}/></a>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import {navigate} from '../../utils/navigation.js'
 import {useState,useEffect,useRef} from 'react'
 import Icon from '../../components/Icon.jsx'
 import ProductImage from '../../components/ProductImage.jsx'
@@ -25,7 +26,7 @@ export default function OrderDialog({dialog, business, order}) {
       <Icon name="flower" size={40}/>
       <h3>Aún no elegiste un arreglo.</h3>
       <p>Añade uno desde las colecciones y vuelve aquí para preparar tu mensaje.</p>
-      <button type="button" className="btn btn-night" onClick={() => { dialog.current.close(); document.getElementById('coleccion').scrollIntoView() }}>Ver colecciones</button>
+      <button type="button" className="btn btn-night" onClick={() => { dialog.current.close(); navigate('/colecciones') }}>Ver colecciones</button>
     </div> : <>
       <ul className="order-items">{order.items.map(p => <li key={p.id} data-excluded={p.excluded || undefined}>
         <ProductImage image={p.imagen} alt="" maxWidth={180} width="72" height="72"/>

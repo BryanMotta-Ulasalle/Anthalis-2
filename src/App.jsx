@@ -5,12 +5,15 @@ import {valuesOf} from './config/data.js'
 import Header from './layout/Header.jsx'
 import Footer from './layout/Footer.jsx'
 import Home from './pages/Home.jsx'
+import Collections from './pages/Collections.jsx'
+import {useNavigation} from './hooks/useNavigation.js'
 import OrderDialog from './features/order/OrderDialog.jsx'
 import Icon from './components/Icon.jsx'
 import {businessWhatsApp} from './config/site.js'
 import {customerQuestion} from './utils/presentation.js'
 
 export default function App() {
+  const route = useNavigation()
   const content = useContent(), dialog = useRef(null)
   const business = {...valuesOf(content.negocio.rows), whatsapp: businessWhatsApp}, hero = valuesOf(content.portada.rows), info = valuesOf(content.informacion.rows)
   const categories = content.categorias.rows.filter(c => c.visible === 'SI').sort((a, b) => Number(a.orden) - Number(b.orden))
@@ -20,8 +23,8 @@ export default function App() {
   return <>
     <a href="#contenido" className="skip-link">Saltar al contenido</a>
     <div id="inicio"/>
-    <Header business={business} count={order.count} openOrder={openOrder}/>
-    <Home {...{hero, info, questions, categories, products, order}} stale={Object.values(content).some(s => s.stale)}/>
+    <Header business={business} count={order.count} openOrder={openOrder} categories={categories} route={route}/>
+    {route.catalog ? <Collections {...{products,categories,order}} selected={route.collection} searchQuery={route.query} stale={Object.values(content).some(s=>s.stale)}/> : <Home {...{hero, info, questions, categories, products, order}} stale={Object.values(content).some(s => s.stale)}/>}
     <Footer business={business} info={info}/>
     {order.count > 0 && <button type="button" className="floating-order" onClick={openOrder}>
       <Icon name="bag" size={19}/>Ver mi pedido<b>{order.count}</b>

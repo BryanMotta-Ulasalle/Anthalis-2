@@ -2,7 +2,7 @@ import {mapsUrl, businessPhoneLabel} from '../config/site.js'
 
 // Orla tallada: los datos prácticos en celdas de piedra.
 export default function Footer({business, info}) {
-  return <footer className="footer">
+  return <footer id="contacto" className="footer">
     <div className="frieze" aria-hidden="true"/>
     <div className="wrap orla">
       <div className="orla-cell orla-brand">
