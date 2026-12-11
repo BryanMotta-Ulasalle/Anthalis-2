@@ -6,7 +6,7 @@ Se mantienen el menú global y el filtro local. Desde 1100 px, las categorías s
 
 Revisión en navegador: selección móvil Suspiros + Mayor precio mostró 90, 89, 79 y 69 soles; el acceso a Face to face desde el menú actualizó el selector conservando el producto añadido al pedido. Selectores alineados en 390 y 320 px sin desbordamiento de página. En escritorio, todas las categorías visibles quedaron en una sola fila.
 
-- `/`: portada, hornacinas, favoritos, cómo pedir, preguntas y esencia.
+- `/`: portada, hornacinas, favoritos, momentos de clientes, cómo pedir, preguntas y esencia.
 - `/colecciones`: catálogo completo con búsqueda, filtros y orden.
 - `/colecciones?coleccion=suspiros`: enlace directo a una colección. El identificador procede de categorias en Google Sheets; el menú se actualiza con las categorías visibles.
 - Menú: Inicio, Colecciones (desplegable con ver todas y cada colección), Cómo pedir y Contacto.

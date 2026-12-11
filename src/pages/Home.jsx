@@ -1,5 +1,6 @@
 import Icon from '../components/Icon.jsx'
 import Facade from '../features/catalog/Facade.jsx'
+import Moments from '../features/moments/Moments.jsx'
 import Favorites from '../features/catalog/Favorites.jsx'
 import {collectionUrl,navigate} from '../utils/navigation.js'
 import BouquetBuilder from '../features/bouquet/BouquetBuilder.jsx'
@@ -45,6 +46,8 @@ export default function Home({hero, info, questions, categories, products, order
     {stale && <p className="wrap notice" role="status">Mostramos contenido guardado. Confirma precios y disponibilidad al coordinar.</p>}
 
     <Favorites products={products} order={order}/>
+
+    <Moments/>
 
 
     {bouquetConfig.enabled && <BouquetBuilder/>}
