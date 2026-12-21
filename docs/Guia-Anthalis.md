@@ -66,7 +66,7 @@ Cloudinary se optimiza a un máximo de 900 px para fichas y 180 px para el pedid
 
 Para añadir otra clave local coloca el archivo en public/media y regístrala en imageFor de src/config/data.js. Para una imagen nueva sin modificar código utiliza Cloudinary.
 
-La portada y el logo son recursos de diseño locales (hero.webp y logo.webp), fuera de la columna imagen. Sustitúyelos conservando esos nombres. Los 21 productos ya utilizan imágenes individuales recreadas con IA a partir del catálogo, centradas y sin sus textos ni fondos. Las versiones WebP para la web mantienen las claves locales de la columna imagen. El icono de la cabecera es una simplificación gráfica de interfaz; el logo del catálogo se conserva en Nuestra esencia.
+La portada «Nuestros trabajos» usa la columna `imagen` de los productos destacados. El logo (`logo.webp`) y la foto del menú de colecciones (`hero.webp`) son recursos locales. Los 21 productos iniciales utilizan imágenes individuales recreadas con IA a partir del catálogo, centradas y sin sus textos ni fondos. Las versiones WebP mantienen las claves locales de la columna `imagen`.
 
 ## Desplegar en Netlify
 Opción rápida:

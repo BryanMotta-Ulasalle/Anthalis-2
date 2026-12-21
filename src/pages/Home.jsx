@@ -1,4 +1,6 @@
 import Icon from '../components/Icon.jsx'
+import FeaturedWorks from '../features/featured/FeaturedWorks.jsx'
+import BouquetSearch from '../features/bouquet-search/BouquetSearch.jsx'
 import Facade from '../features/catalog/Facade.jsx'
 import Moments from '../features/moments/Moments.jsx'
 import Favorites from '../features/catalog/Favorites.jsx'
@@ -17,29 +19,9 @@ export default function Home({hero, info, questions, categories, products, order
   ].filter(([, text]) => text)
 
   return <main id="contenido" tabIndex={-1}>
-    <section className="portada" aria-labelledby="portada-title">
-      <div className="wrap hero-grid">
-        <div className="hero-copy">
-          <p className="hero-tag"><span aria-hidden="true"/>{hero.etiqueta}</p>
-          <h1 id="portada-title">{hero.titulo}<br/><em>{hero.acento}</em></h1>
-          <p className="hero-description">{hero.descripcion}</p>
-          <a href="/colecciones" className="hero-button">{hero.boton}<Icon name="arrow" size={20}/></a>
-          <div className="hero-footnote">
-            <span>01 / {String(categories.length).padStart(2, '0')}</span>
-            <p>Pequeños gestos.<br/>Recuerdos que se quedan.</p>
-          </div>
-        </div>
-        <figure className="hero-photo">
-          <img src="/media/hero.webp" width="1254" height="1254" alt="Ramo Abrazos de flor: rosas rosadas y lirios blancos con envoltura rosada, del catálogo Anthalis" fetchPriority="high"/>
-          <figcaption>
-            <span>La colección</span>
-            <p>{hero.nota}</p>
-            <a href="/colecciones" aria-label="Explorar colecciones"><Icon name="arrow" size={20}/></a>
-          </figcaption>
-        </figure>
-      </div>
-      <span className="hero-watermark" aria-hidden="true">ANTHALIS</span>
-    </section>
+    <FeaturedWorks hero={hero} products={products}/>
+
+    <BouquetSearch products={products}/>
 
     <Facade categories={categories} products={products} order={order} onOpen={openCollection}/>
 

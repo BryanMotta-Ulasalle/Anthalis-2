@@ -29,6 +29,15 @@ precio_tipo=CONFIRMADO y consultar_precio=NO en la fila del producto. La
 disponibilidad se mantiene según la hoja. Las antiguas respuestas sobre el
 destino anterior se adaptan automáticamente al mostrarse en la web.
 
+## Busca tu ramo perfecto
+
+En `productos`, agrega una columna al final y escribe `flores_y_colores` en la fila 1. Usa texto normal en las filas de cada arreglo, por ejemplo `Rosas: rosado | Lirios: blanco`.
+
+- Separa los tipos de flor con `|`. Si una flor tiene varios colores, sepáralos con comas, como `Rosas: blanco, rosado`.
+- Si el color se coordina con el cliente, escribe solo la flor, como `Tulipanes`. El color corresponde a la flor, no al papel ni al lazo.
+- Cada flor elegida tiene su propio selector de color. «Cualquier color» solo exige que esa flor esté presente. El arreglo debe incluir todos los pares elegidos. Las sugerencias respetan los mismos pares e incluyen otras flores.
+- La columna es opcional. Con una celda vacía, los arreglos iniciales que conservan su foto y descripción usan una clasificación local. Completa la columna para que los arreglos nuevos o actualizados participen en el buscador.
+
 ## Verificación realizada
 
 - Las seis publicaciones respondieron HTTP 200 y permiten lectura pública CORS.

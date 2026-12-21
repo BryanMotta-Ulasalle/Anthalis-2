@@ -24,7 +24,7 @@ export default function App() {
     <a href="#contenido" className="skip-link">Saltar al contenido</a>
     <div id="inicio"/>
     <Header business={business} count={order.count} openOrder={openOrder} categories={categories} route={route}/>
-    {route.catalog ? <Collections {...{products,categories,order}} selected={route.collection} searchQuery={route.query} stale={Object.values(content).some(s=>s.stale)}/> : <Home {...{hero, info, questions, categories, products, order}} stale={Object.values(content).some(s => s.stale)}/>}
+    {route.catalog ? <Collections {...{products,categories,order}} route={route} stale={Object.values(content).some(s=>s.stale)}/> : <Home {...{hero, info, questions, categories, products, order}} stale={Object.values(content).some(s => s.stale)}/>}
     <Footer business={business} info={info}/>
     {order.count > 0 && <button type="button" className="floating-order" onClick={openOrder}>
       <Icon name="bag" size={19}/>Ver mi pedido<b>{order.count}</b>

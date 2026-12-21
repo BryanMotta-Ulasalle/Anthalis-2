@@ -7,6 +7,9 @@ import ProductPrice from '../../components/ProductPrice.jsx'
 import {hasOffer} from '../../utils/pricing.js'
 import PriceSort from '../../components/PriceSort.jsx'
 import {tallaText} from './Facade.jsx'
+import { BouquetFilterForm } from '../bouquet-search/BouquetSearch.jsx'
+import { bouquetFilterSummary, bouquetOptions, groupBouquets, hasBouquetFilters, indexBouquets } from '../bouquet-search/flowerFilters.js'
+import { bouquetSearchUrl, collectionUrl, navigate } from '../../utils/navigation.js'
 import './catalog-tools.css'
 
 export function Piece({p, order, Heading = 'h4', style, texture, lead}) {
@@ -28,17 +31,44 @@ export function Piece({p, order, Heading = 'h4', style, texture, lead}) {
   </li>
 }
 
-export default function Catalog({products, categories, order, selected, setSelected, compactHeading=false, searchQuery=''}) {
+export default function Catalog({products, categories, order, route, compactHeading=false}) {
+  const { collection: selected, query: searchQuery, bouquet } = route
   const [query, setQuery] = useState(searchQuery), [sort, setSort] = useState('seleccion')
+  const [editingFlowers, setEditingFlowers] = useState(false)
   useEffect(()=>setQuery(searchQuery),[searchQuery,selected])
+  useEffect(() => setEditingFlowers(false), [route.key])
   const active = categories.some(c => c.id === selected) ? selected : 'todos'
   const needle = query.trim().toLocaleLowerCase('es')
+  const bouquetActive = hasBouquetFilters(bouquet)
+  const bouquetIndex = useMemo(() => indexBouquets(products), [products])
+  const flowerOptions = useMemo(() => bouquetOptions(bouquetIndex), [bouquetIndex])
   const filtered = useMemo(() => products
     .filter(p => (active === 'todos' || p.categoria === active) && (p.nombre + ' ' + p.descripcion + ' ' + p.talla).toLocaleLowerCase('es').includes(needle))
     .sort(priceComparator(sort)), [products, active, needle, sort])
-  const grouped = sort === 'seleccion' && !needle
-  const bands = categories.map((c, i) => ({c, i, items: filtered.filter(p => p.categoria === c.id)})).filter(b => b.items.length).sort((a,b)=>a.c.nombre.localeCompare(b.c.nombre,'es'))
-  const reset = () => { setQuery(''); setSelected('todos') }
+  const bouquets = bouquetActive ? groupBouquets(filtered, bouquetIndex, bouquet) : null
+  const count = bouquets ? bouquets.exact.length + bouquets.suggestions.length : filtered.length
+  const countLabel = bouquets
+    ? `${bouquets.exact.length} ${bouquets.exact.length === 1 ? 'coincidencia' : 'coincidencias'} · ${bouquets.suggestions.length} ${bouquets.suggestions.length === 1 ? 'sugerencia' : 'sugerencias'}`
+    : `${count} ${count === 1 ? 'arreglo' : 'arreglos'}`
+  const grouped = sort === 'seleccion' && !needle && !bouquetActive
+  const bands = grouped ? categories
+    .map((c, i) => ({c, i, items: filtered.filter(p => p.categoria === c.id)}))
+    .filter(b => b.items.length).sort((a, b) => a.c.nombre.localeCompare(b.c.nombre, 'es')) : []
+
+  function setSelected(collection) {
+    navigate(bouquetActive ? bouquetSearchUrl(bouquet, { collection, query }) : collectionUrl(collection))
+  }
+
+  function applyFlowers(filters) {
+    setEditingFlowers(false)
+    navigate(bouquetSearchUrl(filters, { collection: active, query }))
+  }
+
+  function reset() {
+    setQuery('')
+    setEditingFlowers(false)
+    navigate(collectionUrl())
+  }
 
   return <section id="coleccion" className="catalog" aria-labelledby="catalogo-title">
     <div className="wrap catalog-head">
@@ -58,23 +88,57 @@ export default function Catalog({products, categories, order, selected, setSelec
             <PriceSort value={sort} onChange={setSort} label="Ordenar catálogo" compact/>
           </div>
         </div>
-        <p className="tools-count" aria-live="polite">{filtered.length === 1 ? '1 arreglo' : filtered.length + ' arreglos'}</p>
+        <p className="tools-count" aria-live="polite">{countLabel}</p>
       </div>
     </div>
 
-    {grouped ? bands.map(({c, i, items}) => <CollectionBand key={c.id} c={c} i={i} items={items} order={order}/>)
-    : filtered.length > 0 && <div className="wrap"><ul className="pieces pieces-flat">{filtered.map(p => {
-        const i = categories.findIndex(c => c.id === p.categoria)
-        return <Piece key={p.id} p={p} order={order} Heading="h3" style={collectionStyle(p.categoria, i)} texture={collectionTexture(p.categoria, i)}/>
-      })}</ul></div>}
+    <div id="filtros-ramos" className="wrap catalog-bouquet-tools">
+      {(flowerOptions.flowers.length > 0 || bouquetActive) && <div className="catalog-bouquet-bar">
+        <button type="button" className="btn catalog-bouquet-toggle" aria-controls="catalog-bouquet-form" aria-expanded={editingFlowers}
+          onClick={() => setEditingFlowers(open => !open)}>
+          <Icon name="flower" size={18}/>{bouquetActive ? 'Cambiar flor o color' : 'Filtrar por flor y color'}
+          <Icon name={editingFlowers ? 'minus' : 'plus'} size={16}/>
+        </button>
+        {bouquetActive && <div className="catalog-bouquet-current">
+          <p>{bouquetFilterSummary(bouquet)}</p>
+          <button type="button" className="text-link" onClick={() => applyFlowers({})}>Quitar flor y color</button>
+        </div>}
+      </div>}
+      <div id="catalog-bouquet-form" className="catalog-bouquet-form" hidden={!editingFlowers}>
+        {editingFlowers && <BouquetFilterForm options={flowerOptions} initial={bouquet} onSubmit={applyFlowers}/>}
+      </div>
+    </div>
 
-    {!filtered.length && <div className="wrap empty">
+    {bouquets ? count > 0 && <div className="wrap bouquet-results">
+      <section aria-labelledby="bouquet-matches-title">
+        <h3 id="bouquet-matches-title">Coincidencias</h3>
+        {bouquets.exact.length > 0
+          ? <CatalogPieces products={bouquets.exact} categories={categories} order={order} Heading="h4"/>
+          : <p className="bouquet-results-note">No encontramos arreglos solo con las flores elegidas. Abajo verás combinaciones que sí las incluyen.</p>}
+      </section>
+      {bouquets.suggestions.length > 0 && <section aria-labelledby="bouquet-suggestions-title">
+        <h3 id="bouquet-suggestions-title">Sugerencias</h3>
+        <p className="bouquet-results-note">Respetan tus flores y colores e incluyen otras flores.</p>
+        <CatalogPieces products={bouquets.suggestions} categories={categories} order={order} Heading="h4"/>
+      </section>}
+    </div> : grouped ? bands.map(({c, i, items}) => <CollectionBand key={c.id} c={c} i={i} items={items} order={order}/>)
+      : count > 0 && <div className="wrap"><CatalogPieces products={filtered} categories={categories} order={order} Heading="h3"/></div>}
+
+    {!count && <div className="wrap empty">
       <h3>No encontramos ese detalle.</h3>
-      <p>Prueba con otra flor o mira todas las colecciones.</p>
+      <p>{bouquetActive ? 'Prueba otra combinación de flores y color.' : 'Prueba con otra flor o mira todas las colecciones.'}</p>
       <button type="button" className="btn btn-stone" onClick={reset}>Ver todos los arreglos</button>
     </div>}
     <p className="wrap photo-caption">Imágenes de referencia. El arreglo final, sus colores y flores se confirman según la disponibilidad de temporada.</p>
   </section>
+}
+
+function CatalogPieces({ products, categories, order, Heading }) {
+  return <ul className="pieces pieces-flat">{products.map(product => {
+    const index = categories.findIndex(category => category.id === product.categoria)
+    return <Piece key={product.id} p={product} order={order} Heading={Heading}
+      style={collectionStyle(product.categoria, index)} texture={collectionTexture(product.categoria, index)}/>
+  })}</ul>
 }
 
 function CollectionBand({c,i,items,order}) {

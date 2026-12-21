@@ -26,7 +26,7 @@ export function priceCents(value) {
   const [whole, decimal = ''] = text.split(/[.,]/)
   return Number(whole) * 100 + Number(decimal.padEnd(2, '0'))
 }
-const favoriteDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:''}
+const productDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:'', flores_y_colores:''}
 const yesNo = value => ['SI', 'NO'].includes(value)
 const idValid = value => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 64
 export function validLink(value, host) {
@@ -35,10 +35,10 @@ export function validLink(value, host) {
 }
 export function validateSection(section, rows) {
   if (!Object.hasOwn(backup, section) || !Array.isArray(rows) || rows.length > 500 || (!rows.length && ['negocio', 'portada', 'informacion'].includes(section))) throw Error('Sección inválida')
-  const headers = [...Object.keys(backup[section][0]), ...(section === 'productos' ? Object.keys(favoriteDefaults) : [])]
+  const headers = [...Object.keys(backup[section][0]), ...(section === 'productos' ? Object.keys(productDefaults) : [])]
   const ids = new Set()
   const cleaned = rows.map(raw => {
-    const row = Object.fromEntries(headers.map(header => [header, String(raw[header] ?? (section === 'productos' ? favoriteDefaults[header] : '') ?? '').trim()]))
+    const row = Object.fromEntries(headers.map(header => [header, String(raw[header] ?? (section === 'productos' ? productDefaults[header] : '') ?? '').trim()]))
     if (section === 'productos') {
       for (const key of ['mas_vendido','novedad','en_oferta']) row[key] = row[key].toUpperCase() === 'SI' ? 'SI' : 'NO'
     }
@@ -82,7 +82,7 @@ export function parseSection(section, text) {
   const expected = Object.keys(backup[section][0]).filter(key=>section!=='productos'||key!=='orden')
   if (!headers) throw Error('Cabeceras incorrectas')
   const names = headers.map(header => header.trim())
-  const optional = section === 'productos' ? [...Object.keys(favoriteDefaults),'orden'] : []
+  const optional = section === 'productos' ? [...Object.keys(productDefaults),'orden'] : []
   if (new Set(names).size !== names.length || expected.some(name => !names.includes(name)) || names.some(name => !expected.includes(name) && !optional.includes(name))) throw Error('Cabeceras incorrectas')
   return validateSection(section, records.map(cells => {
     if (cells.length !== headers.length) throw Error('Fila incompleta')
