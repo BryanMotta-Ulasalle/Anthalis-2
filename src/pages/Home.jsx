@@ -9,7 +9,7 @@ import BouquetBuilder from '../features/bouquet/BouquetBuilder.jsx'
 import {bouquetConfig} from '../config/bouquet.js'
 import {mapsUrl} from '../config/site.js'
 
-export default function Home({hero, info, questions, categories, products, order, stale}) {
+export default function Home({hero, info, questions, categories, products, order, moments, stale}) {
   const openCollection = id => navigate(collectionUrl(id))
   const steps = [
     ['Elige tu arreglo', 'Recorre las colecciones y añade tus favoritos al pedido.'],
@@ -21,15 +21,15 @@ export default function Home({hero, info, questions, categories, products, order
   return <main id="contenido" tabIndex={-1}>
     <FeaturedWorks hero={hero} products={products}/>
 
-    <BouquetSearch products={products}/>
+    <BouquetSearch products={products} hero={hero}/>
 
     <Facade categories={categories} products={products} order={order} onOpen={openCollection}/>
 
     {stale && <p className="wrap notice" role="status">Mostramos contenido guardado. Confirma precios y disponibilidad al coordinar.</p>}
 
-    <Favorites products={products} order={order}/>
+    <Favorites products={products} order={order} hero={hero}/>
 
-    <Moments/>
+    <Moments rows={moments} hero={hero}/>
 
 
     {bouquetConfig.enabled && <BouquetBuilder/>}

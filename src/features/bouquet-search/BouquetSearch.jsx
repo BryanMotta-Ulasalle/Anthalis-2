@@ -75,13 +75,13 @@ export function BouquetFilterForm({ options, initial = emptyFilters, onSubmit })
   </form>
 }
 
-export default function BouquetSearch({ products }) {
+export default function BouquetSearch({ products, hero }) {
   const options = bouquetOptions(indexBouquets(products))
   return <section className="bouquet-search" id="busca-tu-ramo" aria-labelledby="bouquet-search-title">
     <div className="wrap bouquet-search-panel">
       <div className="bouquet-search-intro">
-        <h2 id="bouquet-search-title">Busca tu <em>ramo perfecto</em></h2>
-        {options.flowers.length > 0 && <p>Elige tus flores y, si quieres, un color para cada una.</p>}
+        <h2 id="bouquet-search-title">{hero.buscador_titulo} <em>{hero.buscador_acento}</em></h2>
+        {options.flowers.length > 0 && <p>{hero.buscador_descripcion}</p>}
       </div>
       {options.flowers.length > 0
         ? <BouquetFilterForm options={options} onSubmit={filters => navigate(bouquetSearchUrl(filters))}/>

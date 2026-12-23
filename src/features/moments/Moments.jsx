@@ -1,9 +1,10 @@
 import {useEffect,useRef,useState} from 'react'
-import moments from '../../config/moments.json'
+import {imageFor,imageSize} from '../../config/data.js'
 import Icon from '../../components/Icon.jsx'
 import './moments.css'
 
-export default function Moments() {
+export default function Moments({rows,hero}) {
+  const moments=rows.map(row=>({id:row.id,src:imageFor(row.imagen),alt:row.descripcion,...imageSize(row.imagen)}))
   const [expanded,setExpanded]=useState(false),[current,setCurrent]=useState(0),[viewing,setViewing]=useState(null)
   const track=useRef(null),dialog=useRef(null),opener=useRef(null)
   const visible=moments.slice(0,expanded?moments.length:8)
@@ -18,6 +19,9 @@ export default function Moments() {
     const before=document.body.style.overflow;document.body.style.overflow='hidden'
     return ()=>{document.body.style.overflow=before}
   },[viewing!==null])
+  useEffect(()=>{
+    if(viewing!==null && viewing>=moments.length){dialog.current?.close();setViewing(null)}
+  },[viewing,moments.length])
   function keys(event) {
     if(event.key==='ArrowRight'){event.preventDefault();setViewing(i=>(i+1)%moments.length)}
     if(event.key==='ArrowLeft'){event.preventDefault();setViewing(i=>(i-1+moments.length)%moments.length)}
@@ -27,9 +31,10 @@ export default function Moments() {
       else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
     }
   }
+  if (!moments.length) return null
   return <section className="moments" id="momentos" aria-labelledby="moments-title">
     <div className="wrap">
-      <div className="moments-heading"><div><p className="moments-eyebrow">DE NUESTRAS MANOS A LAS TUYAS</p><h2 id="moments-title">Momentos que <span className="script">florecen</span></h2></div><p>Así se ven las flores cuando llegan a su destino.<br/>Gracias por hacernos parte de tus grandes momentos.</p></div>
+      <div className="moments-heading"><div><p className="moments-eyebrow">DE NUESTRAS MANOS A LAS TUYAS</p><h2 id="moments-title">{hero.momentos_titulo} <span className="script">{hero.momentos_acento}</span></h2></div><p>{hero.momentos_descripcion}</p></div>
       <div className="moments-mobile-nav"><p aria-live="polite">{String(current+1).padStart(2,'0')} <span>/ {String(visible.length).padStart(2,'0')}</span></p><div><button type="button" onClick={()=>move(-1)} disabled={current===0} aria-label="Ver foto anterior"><Icon name="arrow" className="moments-back" size={20}/></button><button type="button" onClick={()=>move(1)} disabled={current===visible.length-1} aria-label="Ver siguiente foto"><Icon name="arrow" size={20}/></button></div></div>
       <div className="moments-grid" ref={track} role="group" aria-label="Fotografías de entregas Anthalis" onScroll={()=>{
         const root=track.current,items=[...root.children]
@@ -43,7 +48,7 @@ export default function Moments() {
     </div>
     <dialog className="moment-lightbox" ref={dialog} aria-label="Fotografías de entregas Anthalis" onKeyDown={keys} onClose={()=>{setViewing(null);opener.current?.focus({preventScroll:true})}}>
       <div className="moment-lightbox-head"><p>Momentos Anthalis <span>{viewing!==null?String(viewing+1).padStart(2,'0'):''} / {moments.length}</span></p><button type="button" className="icon-button" onClick={close} aria-label="Cerrar fotografía" autoFocus><Icon name="close"/></button></div>
-      {viewing!==null&&<figure><img src={moments[viewing].src} alt={moments[viewing].alt} width={moments[viewing].width} height={moments[viewing].height}/><figcaption>{moments[viewing].alt}</figcaption></figure>}
+      {viewing!==null&&moments[viewing]&&<figure><img src={moments[viewing].src} alt={moments[viewing].alt} width={moments[viewing].width} height={moments[viewing].height}/><figcaption>{moments[viewing].alt}</figcaption></figure>}
       <div className="moment-lightbox-controls"><button type="button" onClick={()=>setViewing(i=>(i-1+moments.length)%moments.length)}><Icon name="arrow" size={19} className="moments-back"/>Anterior</button><button type="button" onClick={()=>setViewing(i=>(i+1)%moments.length)}>Siguiente<Icon name="arrow" size={19}/></button></div>
     </dialog>
   </section>

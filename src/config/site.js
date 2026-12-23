@@ -9,6 +9,7 @@ export const sources = {
   productos: csvFor('1717655261'),
   informacion: csvFor('1783912183'),
   preguntas: csvFor('681883873'),
+  momentos: csvFor('1515703698'),
 }
 export const refreshMs = 10 * 60 * 1000
 export const timeoutMs = 8000

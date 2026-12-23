@@ -48,25 +48,25 @@ test('cada flor debe tener su propio color en coincidencias y sugerencias', () =
 })
 
 test('la selección inicial funciona y descarta composiciones desactualizadas o retiradas', () => {
-  const greenWrapping = backup.productos.find(p => p.id === 'suspiros-01')
-  const pinkWrapping = backup.productos.find(p => p.id === 'suspiros-03')
-  const products = [greenWrapping, pinkWrapping, { ...pinkWrapping, id: 'nuevo' }]
+  const greenWrapping = backup.productos.find(p => p.id === 'detalles-d5')
+  const pinkWrapping = {...backup.productos.find(p => p.id === 'detalles-d1'),flores_y_colores:'Girasoles: amarillo'}
+  const products = [greenWrapping, pinkWrapping]
   assert.deepEqual(bouquetOptions(indexBouquets(products)), {
-    flowers: ['girasoles', 'tulipanes'], colors: ['amarillo'],
-    colorsByFlower: new Map([['girasoles', ['amarillo']], ['tulipanes', []]]),
+    flowers: ['girasoles', 'tulipanes'], colors: ['amarillo','naranja'],
+    colorsByFlower: new Map([['tulipanes', ['amarillo','naranja']], ['girasoles', ['amarillo']]]),
   })
   assert.equal(filter(products, { color: 'rosado' }).exact.length, 0)
-  assert.equal(filter([{ ...pinkWrapping, descripcion: 'Arreglo actualizado' }], { flowers: ['girasoles'] }).exact.length, 0)
+  assert.equal(filter([{ ...pinkWrapping, flores_y_colores: '' }], { flowers: ['girasoles'] }).exact.length, 0)
   assert.equal(filter([{ ...pinkWrapping, disponible: 'NO' }], { flowers: ['girasoles'] }).exact.length, 0)
 })
 
 test('la columna opcional acepta la hoja anterior y tiene prioridad al completarla', () => {
-  const product = backup.productos[0]
+  const {flores_y_colores,...product} = backup.productos.find(p=>p.id==='detalles-d5')
   const header = Object.keys(product).join(',')
   const row = Object.values(product).map(value => '"' + String(value).replaceAll('"', '""') + '"').join(',')
   const original = parseSection('productos', header + '\n' + row)
   const updated = parseSection('productos', header + ',flores_y_colores\n' + row + ',"Rosas: blanco, rosado | Lirios: blanco"')
-  assert.equal(filter(original, { flowers: ['tulipanes'] }).exact.length, 1)
+  assert.equal(filter(original, { flowers: ['tulipanes'] }).exact.length, 0)
   assert.equal(filter(updated, { flowers: ['tulipanes'] }).exact.length, 0)
   assert.equal(filter(updated, { flowers: ['rosas'], color: 'rosado' }).suggestions.length, 1)
 })

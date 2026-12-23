@@ -7,6 +7,7 @@ const flowerNames = {
   rosa: 'rosas', lirio: 'lirios', girasol: 'girasoles', tulipan: 'tulipanes',
   gerbera: 'gerberas', astromelia: 'astromelias', clavel: 'claveles',
   hortensia: 'hortensias', margarita: 'margaritas', orquidea: 'orquideas', peonia: 'peonias',
+  anturio: 'anturios',
 }
 const colorNames = {
   rosa: 'rosado', rosada: 'rosado', rosadas: 'rosado', rosados: 'rosado',

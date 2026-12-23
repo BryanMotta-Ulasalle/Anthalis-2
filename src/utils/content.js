@@ -27,6 +27,8 @@ export function priceCents(value) {
   return Number(whole) * 100 + Number(decimal.padEnd(2, '0'))
 }
 const productDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:'', flores_y_colores:''}
+// Estas pestañas de texto no dependen de la versión del catálogo de productos.
+const legacyTextSection = section => ['informacion','preguntas'].includes(section)
 const yesNo = value => ['SI', 'NO'].includes(value)
 const idValid = value => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) && value.length <= 64
 export function validLink(value, host) {
@@ -39,6 +41,8 @@ export function validateSection(section, rows) {
   const ids = new Set()
   const cleaned = rows.map(raw => {
     const row = Object.fromEntries(headers.map(header => [header, String(raw[header] ?? (section === 'productos' ? productDefaults[header] : '') ?? '').trim()]))
+    if (!row.catalogo && legacyTextSection(section)) row.catalogo='2027'
+    if (row.catalogo !== '2027') throw Error('La hoja corresponde a otro catálogo')
     if (section === 'productos') {
       for (const key of ['mas_vendido','novedad','en_oferta']) row[key] = row[key].toUpperCase() === 'SI' ? 'SI' : 'NO'
     }
@@ -54,13 +58,14 @@ export function validateSection(section, rows) {
     if ('nombre' in row && !row.nombre) throw Error('Falta nombre')
     if (section === 'productos') {
       if (!['SI','NO','PENDIENTE'].includes(row.disponible)) throw Error('Disponibilidad inválida')
-      if (!['EJEMPLO','CONFIRMADO'].includes(row.precio_tipo)) throw Error('Tipo de precio inválido')
+      if (!['EJEMPLO','CONFIRMADO','PENDIENTE'].includes(row.precio_tipo)) throw Error('Tipo de precio inválido')
       if (!idValid(row.categoria)) throw Error('Categoría inválida')
       if (row.consultar_precio === 'NO') priceCents(row.precio)
       else if (row.precio) priceCents(row.precio)
       if (row.imagen && !idValid(row.imagen) && !cloudinaryImageUrl(row.imagen)) throw Error('Usa una clave de imagen o un enlace HTTPS público de Cloudinary')
     }
     if (section === 'preguntas' && (!row.pregunta || !row.respuesta)) throw Error('Pregunta vacía')
+    if (section === 'momentos' && (!row.descripcion || !idValid(row.imagen))) throw Error('Fotografía de entrega inválida')
     return row
   })
   if (['negocio', 'portada', 'informacion'].includes(section)) {
@@ -79,10 +84,10 @@ export function validateSection(section, rows) {
 }
 export function parseSection(section, text) {
   const [headers, ...records] = parseCsv(text)
-  const expected = Object.keys(backup[section][0]).filter(key=>section!=='productos'||key!=='orden')
+  const expected = Object.keys(backup[section][0]).filter(key=>(key!=='catalogo'||!legacyTextSection(section))&&(section!=='productos'||(key!=='orden'&&!Object.hasOwn(productDefaults,key))))
   if (!headers) throw Error('Cabeceras incorrectas')
   const names = headers.map(header => header.trim())
-  const optional = section === 'productos' ? [...Object.keys(productDefaults),'orden'] : []
+  const optional = section === 'productos' ? [...Object.keys(productDefaults),'orden'] : legacyTextSection(section)?['catalogo']:[]
   if (new Set(names).size !== names.length || expected.some(name => !names.includes(name)) || names.some(name => !expected.includes(name) && !optional.includes(name))) throw Error('Cabeceras incorrectas')
   return validateSection(section, records.map(cells => {
     if (cells.length !== headers.length) throw Error('Fila incompleta')
@@ -95,7 +100,7 @@ export async function loadSection(section, { url = sources[section], storage = (
   let current = { rows: backup[section], source: 'demo', updatedAt: null, stale: false }
   if (!url) return current
   if (!validLink(url)) return { ...current, source: 'backup', stale: true }
-  const cacheKey = 'anthalis:' + (section === 'productos' ? 'v3:' : 'v1:') + section + ':' + url
+  const cacheKey = 'anthalis:catalogo-2027:v2:' + section + ':' + url
   try {
     const cache = JSON.parse(storage().getItem(cacheKey))
     if (cache?.version === 1 && Number.isFinite(cache.updatedAt) && cache.updatedAt > 0 && cache.updatedAt <= now()) {

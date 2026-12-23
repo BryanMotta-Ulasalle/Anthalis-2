@@ -7,7 +7,7 @@ import {favoriteProducts} from '../src/features/catalog/favorites.js'
 import {subtotal,buildMessage} from '../src/features/order/order.js'
 import {summarize,byPrice,priceComparator} from '../src/features/catalog/summary.js'
 
-const product={...backup.productos[0],precio:'100',precio_tipo:'CONFIRMADO',consultar_precio:'NO',visible:'SI',disponible:'SI',en_oferta:'SI',precio_oferta:'85',quantity:2,mas_vendido:'SI',novedad:'SI',orden_favoritos:'1'}
+const product={...backup.productos[0],precio:'100',precio_tipo:'CONFIRMADO',consultar_precio:'NO',visible:'SI',disponible:'SI',en_oferta:'SI',precio_oferta:'85',quantity:2,mas_vendido:'SI',novedad:'SI',orden_favoritos:'1',fecha_ingreso:''}
 test('ambos órdenes usan la oferta y mantienen los precios por cotizar al final',()=>{
   const products=[{...product,id:'consulta',consultar_precio:'SI'}, {...product,id:'normal',precio:'90',en_oferta:'NO'}, {...product,id:'oferta'}, {...product,id:'caro',precio:'200',en_oferta:'NO'}]
   assert.deepEqual([...products].sort(priceComparator('precio')).map(p=>p.id),['oferta','normal','caro','consulta'])
@@ -33,8 +33,8 @@ test('favoritos admite varios filtros, orden alfabético y excluye ocultos y no 
   assert.equal(favoriteProducts([{...product,precio_oferta:'200'}],'en_oferta').length,0)
 })
 test('CSV anterior, ampliado y parcialmente completado son compatibles',()=>{
-  const base=backup.productos[0]
-  const csv=row=>Object.keys(row).join(',')+'\n'+Object.values(row).join(',')
+  const {mas_vendido,novedad,en_oferta,...base}=backup.productos[0]
+  const csv=row=>Object.keys(row).join(',')+'\n'+Object.values(row).map(v=>'\"'+String(v).replaceAll('\"','\"\"')+'\"').join(',')
   const old=parseSection('productos',csv(base))[0]
   assert.equal(old.mas_vendido,'NO');assert.equal(old.precio_oferta,'')
   const newRow=parseSection('productos',csv({...base,mas_vendido:'SI',novedad:'',en_oferta:'SI',precio_oferta:40,orden_favoritos:2}))[0]
@@ -52,6 +52,6 @@ test('orden alfabético, popularidad y últimas no dependen de columnas de orden
 })
 test('productos admite CSV sin orden y con fecha_ingreso opcional',()=>{
   const {orden,...base}=backup.productos[0]
-  const csv=row=>Object.keys(row).join(',')+'\n'+Object.values(row).join(',')
+  const csv=row=>Object.keys(row).join(',')+'\n'+Object.values(row).map(v=>'\"'+String(v).replaceAll('\"','\"\"')+'\"').join(',')
   assert.equal(parseSection('productos',csv({...base,fecha_ingreso:'2026-12-09'}))[0].fecha_ingreso,'2026-12-09')
 })

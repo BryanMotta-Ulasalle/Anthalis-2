@@ -1,6 +1,12 @@
 // Ambientación visual de cada colección, tomada de las páginas del catálogo original.
 // Una colección nueva añadida en la hoja recibe un ambiente de reserva por turno.
 const ambience = {
+  'princesa': { bg: '#f0ccd5', ink: '#431522', soft: '#693744' },
+  'princesa-premium': { bg: '#ebc5d5', ink: '#431522', soft: '#693744' },
+  'detalles': { bg: '#c7ad87', ink: '#311f18', soft: '#543d2a' },
+  'reyna': { bg: '#650f1b', ink: '#fff1e9', soft: '#f1cfc5' },
+  'reyna-premium': { bg: '#420e17', ink: '#fff1e9', soft: '#f1cfc5' },
+  'sorpresa-premium': { bg: '#1e1718', ink: '#fff1e9', soft: '#e9c9c1' },
   'suspiros': { bg: '#6e5644', ink: '#f7f0e6', soft: '#e6d6c2' },
   'face-to-face': { bg: '#26331f', ink: '#f2eee4', soft: '#cfd8c3' },
   'abrazos-de-flor': { bg: '#8a1426', ink: '#fdf0ec', soft: '#f3cfcf' },

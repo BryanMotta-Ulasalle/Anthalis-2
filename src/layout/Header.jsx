@@ -2,6 +2,7 @@ import {collectionUrl,searchUrl,navigate} from '../utils/navigation.js'
 import './navigation.css'
 import {useState,useRef,useEffect} from 'react'
 import Icon from '../components/Icon.jsx'
+import ProductImage from '../components/ProductImage.jsx'
 import {bouquetConfig} from '../config/bouquet.js'
 
 // Símbolo y nombre recortados del logo original; no se redibuja la identidad.
@@ -64,7 +65,7 @@ export default function Header({business, count, openOrder, categories, route}) 
             <summary>Colecciones <svg className="collections-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div className="collections-dropdown">
               <div className="desktop-collection-list"><p className="nav-kicker">ENCUENTRA TU DETALLE</p><a href="/colecciones" onClick={close} className="nav-view-all">Ver todas las colecciones <Icon name="arrow" size={18}/></a><div className="desktop-collection-grid">{collectionLinks}</div></div>
-              <a href="/colecciones" className="nav-feature" onClick={close}><img src="/media/hero.webp" width="240" height="240" alt="Arreglo de la colección Abrazos de flor"/><span>Flores para grandes momentos <Icon name="arrow" size={18}/></span></a>
+              <a href="/colecciones" className="nav-feature" onClick={close}><ProductImage image="sorpresa-premium-sp1" maxWidth={180} width="240" height="240" alt="Arreglo Sorpresa Premium de Anthalis"/><span>Flores para grandes momentos <Icon name="arrow" size={18}/></span></a>
             </div>
           </details>
           <a href="/#como-pedir" onClick={close}>Cómo pedir</a>

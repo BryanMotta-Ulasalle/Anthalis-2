@@ -26,7 +26,7 @@ export default function FeaturedWorks({ hero, products }) {
     <div className="wrap featured-works-layout" data-has-photos={slides.length > 0}>
       <div className="featured-works-intro">
         <p className="featured-works-location">{hero.etiqueta}</p>
-        <h1 id="portada-title">Nuestros <em>trabajos</em></h1>
+        <h1 id="portada-title">{hero.titulo} <em>{hero.acento}</em></h1>
         <p className="featured-works-description">{hero.descripcion}</p>
       </div>
       {slides.length > 0 && <WorksCarousel key={slides.map(product => product.id).join(',')} products={slides}/>}

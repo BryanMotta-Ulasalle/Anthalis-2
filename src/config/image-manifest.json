@@ -1,0 +1,232 @@
+{
+  "princesa-pm1": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/v1798038251/princesa-pm1.webp",
+    "width": 1008,
+    "height": 1200
+  },
+  "princesa-pm2": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-pm2.webp",
+    "width": 842,
+    "height": 893
+  },
+  "princesa-pm3": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-pm3.webp",
+    "width": 719,
+    "height": 771
+  },
+  "princesa-pm4": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-pm4.webp",
+    "width": 977,
+    "height": 1200
+  },
+  "princesa-pm5": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-pm5.webp",
+    "width": 698,
+    "height": 865
+  },
+  "princesa-pp1": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-pp1.webp",
+    "width": 671,
+    "height": 768
+  },
+  "princesa-pp2": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-pp2.webp",
+    "width": 913,
+    "height": 1200
+  },
+  "princesa-pg1-40": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-pg1-40.webp",
+    "width": 1090,
+    "height": 1119
+  },
+  "princesa-pg1-50": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-pg1-50.webp",
+    "width": 599,
+    "height": 847
+  },
+  "princesa-pg2": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-pg2.webp",
+    "width": 699,
+    "height": 756
+  },
+  "princesa-premium-pi1": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-premium-pi1.webp",
+    "width": 1152,
+    "height": 1200
+  },
+  "princesa-premium-pi2": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-premium-pi2.webp",
+    "width": 864,
+    "height": 1152
+  },
+  "princesa-premium-pi3": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/princesa-premium-pi3.webp",
+    "width": 1126,
+    "height": 1121
+  },
+  "detalles-d1": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/detalles-d1.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "detalles-d2": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/detalles-d2.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "detalles-d3": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/detalles-d3.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "detalles-d4": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/detalles-d4.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "detalles-d5": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/detalles-d5.webp",
+    "width": 864,
+    "height": 1152
+  },
+  "reyna-rg1": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rg1.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-rg2": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rg2.webp",
+    "width": 949,
+    "height": 1200
+  },
+  "reyna-rg3": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rg3.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-rg4": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rg4.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-rg5": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rg5.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-rg6": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rg6.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-rg7": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rg7.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-rm1": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rm1.webp",
+    "width": 950,
+    "height": 1200
+  },
+  "reyna-rm2": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rm2.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-rm3": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rm3.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-rm4": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rm4.webp",
+    "width": 950,
+    "height": 1200
+  },
+  "reyna-rm5": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-rm5.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-premium-ri1": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-premium-ri1.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-premium-ri2": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-premium-ri2.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "reyna-premium-ri3": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/reyna-premium-ri3.webp",
+    "width": 900,
+    "height": 1200
+  },
+  "sorpresa-premium-sp1": {
+    "src": "https://res.cloudinary.com/x58pjxwa/image/upload/sorpresa-premium-sp1.webp",
+    "width": 901,
+    "height": 1200
+  },
+  "momento-01": {
+    "src": "/media/momentos/momento-01.webp",
+    "width": 900,
+    "height": 1328
+  },
+  "momento-02": {
+    "src": "/media/momentos/momento-02.webp",
+    "width": 984,
+    "height": 928
+  },
+  "momento-03": {
+    "src": "/media/momentos/momento-03.webp",
+    "width": 764,
+    "height": 879
+  },
+  "momento-04": {
+    "src": "/media/momentos/momento-04.webp",
+    "width": 612,
+    "height": 717
+  },
+  "momento-05": {
+    "src": "/media/momentos/momento-05.webp",
+    "width": 629,
+    "height": 687
+  },
+  "momento-06": {
+    "src": "/media/momentos/momento-06.webp",
+    "width": 706,
+    "height": 730
+  },
+  "momento-07": {
+    "src": "/media/momentos/momento-07.webp",
+    "width": 863,
+    "height": 703
+  },
+  "momento-08": {
+    "src": "/media/momentos/momento-08.webp",
+    "width": 662,
+    "height": 653
+  },
+  "momento-09": {
+    "src": "/media/momentos/momento-09.webp",
+    "width": 1080,
+    "height": 808
+  },
+  "momento-10": {
+    "src": "/media/momentos/momento-10.webp",
+    "width": 1080,
+    "height": 909
+  },
+  "momento-11": {
+    "src": "/media/momentos/momento-11.webp",
+    "width": 855,
+    "height": 736
+  },
+  "momento-12": {
+    "src": "/media/momentos/momento-12.webp",
+    "width": 747,
+    "height": 784
+  }
+}
