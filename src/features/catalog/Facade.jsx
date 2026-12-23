@@ -32,7 +32,7 @@ export default function Facade({categories, products, order, onOpen}) {
           </div>
           <div className="niche-plinth">
             <div>
-              <p className="niche-size">{tallaText(tallas)}</p>
+              <p className="niche-size" title={tallaText(tallas)}>{tallaText(tallas)}</p>
               <p className="niche-price">{from}</p>
               <p className="niche-count">{inOrder > 0 ? 'En tu pedido · ' + inOrder : items.length === 1 ? '1 arreglo' : items.length + ' arreglos'}</p>
             </div>
