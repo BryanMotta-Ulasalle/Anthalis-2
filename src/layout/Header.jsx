@@ -82,7 +82,7 @@ export default function Header({business, count, openOrder, categories, route}) 
       <div className="night-menu-body">
         <p className="nav-kicker">UN DETALLE PARA CADA MOMENTO</p>
         <MenuSearch onSearch={search}/>
-        <div className="night-shortcuts"><a href="/colecciones" onClick={close}><Icon name="flower" size={24}/><span>Todo el catálogo<small>Encuentra tu arreglo</small></span><Icon name="arrow" size={18}/></a><a href="/#favoritos" onClick={close}><Icon name="heart" size={24}/><span>Los favoritos<small>La selección Anthalis</small></span><Icon name="arrow" size={18}/></a></div>
+        <div className="night-shortcuts"><a href="/colecciones" onClick={close}><Icon name="flower" size={24}/><span>Todo el catálogo<small>Encuentra tu arreglo</small></span><Icon name="arrow" size={18}/></a><a href="/#favoritos" onClick={close}><Icon name="heart" size={24}/><span>Ramos destacados<small>La selección Anthalis</small></span><Icon name="arrow" size={18}/></a></div>
         <nav aria-label="Explorar Anthalis" className="panel-nav">
           <details className="panel-collections"><summary>Explora las colecciones <span aria-hidden="true">+</span></summary><div>{collectionLinks}<a href="/colecciones" onClick={close} className="panel-view-all">Ver todas <Icon name="arrow" size={15}/></a></div></details>
           {bouquetConfig.enabled&&<a href="/#crea-tu-ramo" onClick={close}>Crea tu ramo <Icon name="arrow" size={17}/></a>}

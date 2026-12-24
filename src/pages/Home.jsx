@@ -21,13 +21,13 @@ export default function Home({hero, info, questions, categories, products, order
   return <main id="contenido" tabIndex={-1}>
     <FeaturedWorks hero={hero} products={products}/>
 
-    <BouquetSearch products={products} hero={hero}/>
+    <Favorites products={products} order={order} hero={hero}/>
 
     <Facade categories={categories} products={products} order={order} onOpen={openCollection}/>
 
-    {stale && <p className="wrap notice" role="status">Mostramos contenido guardado. Confirma precios y disponibilidad al coordinar.</p>}
+    <BouquetSearch products={products} hero={hero}/>
 
-    <Favorites products={products} order={order} hero={hero}/>
+    {stale && <p className="wrap notice" role="status">Mostramos contenido guardado. Confirma precios y disponibilidad al coordinar.</p>}
 
     <Moments rows={moments} hero={hero}/>
 

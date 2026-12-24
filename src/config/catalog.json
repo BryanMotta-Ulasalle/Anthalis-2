@@ -100,13 +100,13 @@
     },
     {
       "clave": "buscador_titulo",
-      "valor": "Busca tu",
+      "valor": "Encuentra tu",
       "ayuda": "Texto editable de la sección. Conservar la clave.",
       "catalogo": "2027"
     },
     {
       "clave": "buscador_acento",
-      "valor": "ramo perfecto",
+      "valor": "ramo ideal",
       "ayuda": "Texto editable de la sección. Conservar la clave.",
       "catalogo": "2027"
     },
@@ -118,13 +118,13 @@
     },
     {
       "clave": "favoritos_titulo",
-      "valor": "Los favoritos",
+      "valor": "Ramos",
       "ayuda": "Texto editable de la sección. Conservar la clave.",
       "catalogo": "2027"
     },
     {
       "clave": "favoritos_acento",
-      "valor": "de nuestros clientes",
+      "valor": "destacados",
       "ayuda": "Texto editable de la sección. Conservar la clave.",
       "catalogo": "2027"
     },

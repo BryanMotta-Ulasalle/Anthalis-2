@@ -1,28 +1,24 @@
-import {useState} from 'react'
-import PriceSort from '../../components/PriceSort.jsx'
 import Icon from '../../components/Icon.jsx'
 import ProductImage from '../../components/ProductImage.jsx'
 import {collectionStyle,collectionTexture} from '../../config/collections.js'
-import {summarize,collectionComparator} from './summary.js'
-import {canOrder} from '../order/order.js'
+import {summarize,byName} from './summary.js'
 
 export const tallaText = tallas => tallas.map(t => /confirmar/i.test(t) ? 'Talla por confirmar' : 'Talla ' + t.toLocaleLowerCase('es')).join(' · ')
 
 // Portada de sillar: una hornacina por colección, con su arreglo principal.
 export default function Facade({categories, products, order, onOpen}) {
-  const [sort,setSort]=useState('seleccion')
   const niches = categories.map((c, i) => ({c, i, ...summarize(c, products, order.quantities)})).filter(n => n.lead)
-  niches.sort(collectionComparator(sort))
-  return <div className="facade">
-    <div className="wrap facade-sort"><PriceSort value={sort} onChange={setSort} label="Ordenar colecciones por su precio desde"/></div>
+  niches.sort((a,b)=>byName(a.c,b.c))
+  return <section className="facade" aria-labelledby="colecciones-title">
+    <div className="wrap facade-heading"><h2 id="colecciones-title">Nuestras <span className="script">colecciones</span></h2></div>
     <ul className="facade-row" aria-label="Colecciones">
-      {niches.map(({c, i, lead, tallas, from, inOrder, items}) =>
+      {niches.map(({c, i, lead, inOrder, items}) =>
         <li key={c.id} className="niche" style={collectionStyle(c.id, i)} data-texture={collectionTexture(c.id, i) || undefined} data-lit={inOrder > 0 || undefined}>
           <div className="niche-arch">
             <div className="niche-hollow">
               <h3 className="niche-name">
                 <button type="button" className="niche-open" onClick={() => onOpen(c.id)}>
-                  {c.nombre}<span className="sr-only">: ver los {items.length} arreglos de la colección</span>
+                  {c.nombre}<span className="sr-only">: ver {items.length} {items.length===1?'diseño':'diseños'} de la colección</span>
                 </button>
               </h3>
               <div className="niche-canvas">
@@ -31,16 +27,12 @@ export default function Facade({categories, products, order, onOpen}) {
             </div>
           </div>
           <div className="niche-plinth">
-            <div>
-              <p className="niche-size" title={tallaText(tallas)}>{tallaText(tallas)}</p>
-              <p className="niche-price">{from}</p>
-              <p className="niche-count">{inOrder > 0 ? 'En tu pedido · ' + inOrder : items.length === 1 ? '1 arreglo' : items.length + ' arreglos'}</p>
-            </div>
-            <button type="button" className="niche-add" disabled={!canOrder(lead) || order.quantities[lead.id] >= 99} onClick={() => order.change(lead.id, 1)} aria-label={'Agregar ' + lead.nombre + ' al pedido'}>
-              <Icon name="plus" size={20}/>
+            <p className="niche-count">{items.length} {items.length===1?'diseño':'diseños'}</p>
+            <button type="button" className="niche-view" onClick={() => onOpen(c.id)} aria-label={'Ver colección ' + c.nombre}>
+              Ver colección<Icon name="arrow" size={18}/>
             </button>
           </div>
         </li>)}
     </ul>
-  </div>
+  </section>
 }

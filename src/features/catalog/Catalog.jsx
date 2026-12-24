@@ -72,7 +72,7 @@ export default function Catalog({products, categories, order, route, compactHead
 
   return <section id="coleccion" className="catalog" aria-labelledby="catalogo-title">
     <div className="wrap catalog-head">
-      <h2 id="catalogo-title" className={compactHeading?'sr-only':undefined}>Un detalle para <span className="script">cada emoción</span></h2>
+      <h2 id="catalogo-title" className={compactHeading?'sr-only':undefined}>Nuestras <span className="script">colecciones</span></h2>
       <p>{categories.length} colecciones y {products.length} arreglos. Cada diseño admite cambiar colores según la flor de temporada.</p>
     </div>
     <div className="catalog-tools">
