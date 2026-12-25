@@ -40,6 +40,22 @@ En `productos`, agrega una columna al final y escribe `flores_y_colores` en la f
 - Cada flor elegida tiene su propio selector de color. «Cualquier color» solo exige que esa flor esté presente. El arreglo debe incluir todos los pares elegidos. Las sugerencias respetan los mismos pares e incluyen otras flores.
 - La columna es opcional. Con una celda vacía, los arreglos iniciales que conservan su foto y descripción usan una clasificación local. Completa la columna para que los arreglos nuevos o actualizados participen en el buscador.
 
+## Descripción de cada colección
+
+Al elegir una colección, el encabezado muestra «Colección Detalles», por ejemplo,
+y su descripción propia. Al elegir «Todas», se muestra la presentación general.
+
+En la pestaña `categorias`, puedes agregar una columna al final con la cabecera
+`descripcion` (sin tilde). Escribe el texto de cada colección en su misma fila,
+con un máximo de 300 caracteres. No cambies los IDs ni recrees la pestaña.
+
+La columna es opcional: la hoja actual sigue funcionando sin ella. Si la celda
+está vacía, la web utiliza el texto preparado para esa colección en
+`src/config/collections.js`. El texto escrito en Google tiene prioridad.
+Una colección nueva sin texto propio muestra la frase general del catálogo.
+La caché puede tardar hasta diez minutos en renovarse, además de la demora de
+publicación de Google. Esta actualización no modifica la hoja publicada.
+
 ## Verificación realizada
 
 - Las seis publicaciones respondieron HTTP 200 y permiten lectura pública CORS.

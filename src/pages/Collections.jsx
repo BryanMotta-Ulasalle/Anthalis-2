@@ -1,8 +1,15 @@
 import Catalog from '../features/catalog/Catalog.jsx'
+import {collectionDescription} from '../config/collections.js'
 
 export default function Collections({products,categories,order,route,stale}) {
+  const selected = categories.find(category => category.id === route.collection)
   return <main id="contenido" tabIndex={-1} className="collections-page">
-    <div className="wrap collections-intro"><a href="/" className="text-link">← Volver al inicio</a><h1>Nuestras <span className="script">colecciones</span></h1><p>Encuentra el detalle que acompaña tu momento.</p></div>
+    <div className="wrap collections-intro">
+      <a href="/" className="text-link">← Volver al inicio</a>
+      <h1 id="collections-title">{selected ? 'Colección' : 'Nuestras'} <span className="script">{selected ? selected.nombre : 'colecciones'}</span></h1>
+      <p>{selected ? collectionDescription(selected) : 'Encuentra el detalle que acompaña tu momento.'}</p>
+      {!selected && <p>{categories.length} colecciones y {products.length} arreglos. Cada diseño admite cambiar colores según la flor de temporada.</p>}
+    </div>
     {stale && <p className="wrap notice" role="status">Mostramos contenido guardado. Confirma precios y disponibilidad al coordinar.</p>}
     <Catalog {...{products,categories,order,route}} compactHeading/>
   </main>

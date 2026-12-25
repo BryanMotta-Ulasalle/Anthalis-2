@@ -27,3 +27,25 @@ export function collectionStyle(id, index) {
   return { '--c-bg': a.bg, '--c-ink': a.ink, '--c-soft': a.soft }
 }
 export const collectionTexture = (id, index) => collectionAmbience(id, index).texture || null
+
+// Textos de reserva: una descripción escrita en categorias tiene prioridad.
+const descriptions = {
+  'detalles': 'Pequeños gestos que dicen mucho. Rosas, girasoles y tulipanes para dedicar unas flores y alegrar un momento cotidiano.',
+  'princesa': 'Flores para expresar ternura a tu manera. Descubre ramos de rosas y combinaciones con gerberas, lirios y otras flores, entre mariposas y detalles de cariño.',
+  'princesa-premium': 'La delicadeza de los tulipanes en el centro de tu regalo. Solos o acompañados de gerberas y lirios, para dedicar un momento lleno de ternura.',
+  'reyna': 'Un regalo con presencia para alguien muy especial. Rosas, ramos buchones y combinaciones de flores para expresar lo que sientes en grande.',
+  'reyna-premium': 'Tulipanes que hablan por ti. Ramos con follaje y combinaciones con gerberas y lirios para regalar un gesto de admiración.',
+  'sorpresa-premium': 'Una sorpresa que reúne rosas y lirios en un mismo abrazo floral. Un diseño para acompañar esas palabras que quieres hacer inolvidables.',
+  'suspiros': 'Hay emociones que empiezan con un suspiro. Tulipanes, rosas y girasoles para convertir lo que sientes en un gesto de flores.',
+  'face-to-face': 'Flores para ese encuentro que tanto esperas. Rosas y lirios en ramos pensados para expresar de cerca lo que llevas dentro.',
+  'abrazos-de-flor': 'Un abrazo hecho de rosas rosadas y lirios blancos. Un ramo para acompañar con flores a esa persona que quieres tener cerca.',
+  'todo-de-mi': 'Una forma de decirlo todo con flores. Gerberas, rosas, lirios y tulipanes en diseños para compartir una parte de ti.',
+  'luna-de-rosa': 'Las rosas como protagonistas de tu dedicatoria. Tonos rojos, rosados y claros para dar forma a un gesto romántico.',
+  'orbitas-doradas': 'La alegría de los girasoles para iluminar una dedicatoria. Solos o en compañía de rosas y otras flores, con la calidez de sus tonos dorados.',
+  'aniversarios': 'Flores para celebrar lo que han compartido y todo lo que está por venir. Una dedicatoria para seguir sumando momentos juntos.',
+}
+
+export function collectionDescription(collection) {
+  return collection.descripcion?.trim()
+    || (Object.hasOwn(descriptions, collection.id) ? descriptions[collection.id] : 'Encuentra el detalle que acompaña tu momento.')
+}

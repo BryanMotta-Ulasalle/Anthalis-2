@@ -70,11 +70,11 @@ export default function Catalog({products, categories, order, route, compactHead
     navigate(collectionUrl())
   }
 
-  return <section id="coleccion" className="catalog" aria-labelledby="catalogo-title">
-    <div className="wrap catalog-head">
-      <h2 id="catalogo-title" className={compactHeading?'sr-only':undefined}>Nuestras <span className="script">colecciones</span></h2>
+  return <section id="coleccion" className="catalog" aria-labelledby={compactHeading ? 'collections-title' : 'catalogo-title'}>
+    {!compactHeading && <div className="wrap catalog-head">
+      <h2 id="catalogo-title">Nuestras <span className="script">colecciones</span></h2>
       <p>{categories.length} colecciones y {products.length} arreglos. Cada diseño admite cambiar colores según la flor de temporada.</p>
-    </div>
+    </div>}
     <div className="catalog-tools">
       <div className="wrap">
         <div className="tabs" role="group" aria-label="Filtrar por colección">

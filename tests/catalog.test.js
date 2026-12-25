@@ -6,6 +6,7 @@ import {orderItems,subtotal,buildMessage,orderLink} from '../src/features/order/
 import {optimizedCloudinaryImage,cloudinaryImageUrl} from '../src/utils/imageSource.js'
 import {sources,businessWhatsApp} from '../src/config/site.js'
 import {requiresQuote,customerQuestion} from '../src/utils/presentation.js'
+import {collectionDescription} from '../src/config/collections.js'
 const csv=rows=>[Object.keys(rows[0]).join(','),...rows.map(r=>Object.values(r).map(v=>'"'+String(v).replaceAll('"','""')+'"').join(','))].join('\n')
 test('catálogo 2027 coherente, sin duplicados ni precios inventados',()=>{
   assert.equal(backup.productos.length,55);assert.equal(backup.categorias.length,13)
@@ -84,4 +85,22 @@ test('información y preguntas conservan compatibilidad sin marcador de catálog
     assert.deepEqual(parsed.map(({catalogo,...row})=>row),legacy)
     assert.throws(()=>validateSection(name,[{...backup[name][0],catalogo:'2026'}]))
   }
+})
+
+test('categorías admite descripciones opcionales sin invalidar la hoja actual ni la caché',async()=>{
+  const oldRows=parseSection('categorias',csv(backup.categorias))
+  assert(oldRows.every(row=>row.descripcion===''))
+  const rows=backup.categorias.map(row=>({...row,descripcion:row.id==='detalles'?' Un gesto, "para ti".\nFlores que acompañan. ':''}))
+  const parsed=parseSection('categorias',csv(rows))
+  const selected=parsed.find(row=>row.id==='detalles')
+  assert.equal(collectionDescription(selected),'Un gesto, "para ti".\nFlores que acompañan.')
+  assert.match(collectionDescription(oldRows.find(row=>row.id==='detalles')),/Pequeños gestos/)
+  assert(backup.categorias.every(row=>collectionDescription(row)))
+  assert.equal(collectionDescription({id:'nueva',descripcion:'Tu texto personalizado.'}),'Tu texto personalizado.')
+  assert.equal(collectionDescription({id:'nueva'}),'Encuentra el detalle que acompaña tu momento.')
+  assert.throws(()=>parseSection('categorias',csv([{...rows[0],descripcion:'a'.repeat(301)}])),/Texto demasiado largo/)
+  const url=sources.categorias
+  const loaded=await loadSection('categorias',{url,now:()=>100000,storage:()=>({getItem:()=>JSON.stringify({version:1,updatedAt:99999,rows:backup.categorias})}),fetcher:()=>{throw Error('No debe descargar una caché vigente')}})
+  assert.equal(loaded.source,'cache')
+  assert.equal(loaded.rows[0].descripcion,'')
 })

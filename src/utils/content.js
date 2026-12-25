@@ -27,6 +27,8 @@ export function priceCents(value) {
   return Number(whole) * 100 + Number(decimal.padEnd(2, '0'))
 }
 const productDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:'', flores_y_colores:''}
+const categoryDefaults = {descripcion:''}
+const sectionDefaults = section => section === 'productos' ? productDefaults : section === 'categorias' ? categoryDefaults : {}
 // Estas pestañas de texto no dependen de la versión del catálogo de productos.
 const legacyTextSection = section => ['informacion','preguntas'].includes(section)
 const yesNo = value => ['SI', 'NO'].includes(value)
@@ -37,10 +39,11 @@ export function validLink(value, host) {
 }
 export function validateSection(section, rows) {
   if (!Object.hasOwn(backup, section) || !Array.isArray(rows) || rows.length > 500 || (!rows.length && ['negocio', 'portada', 'informacion'].includes(section))) throw Error('Sección inválida')
-  const headers = [...Object.keys(backup[section][0]), ...(section === 'productos' ? Object.keys(productDefaults) : [])]
+  const defaults = sectionDefaults(section)
+  const headers = [...new Set([...Object.keys(backup[section][0]), ...Object.keys(defaults)])]
   const ids = new Set()
   const cleaned = rows.map(raw => {
-    const row = Object.fromEntries(headers.map(header => [header, String(raw[header] ?? (section === 'productos' ? productDefaults[header] : '') ?? '').trim()]))
+    const row = Object.fromEntries(headers.map(header => [header, String(raw[header] ?? defaults[header] ?? '').trim()]))
     if (!row.catalogo && legacyTextSection(section)) row.catalogo='2027'
     if (row.catalogo !== '2027') throw Error('La hoja corresponde a otro catálogo')
     if (section === 'productos') {
@@ -87,7 +90,7 @@ export function parseSection(section, text) {
   const expected = Object.keys(backup[section][0]).filter(key=>(key!=='catalogo'||!legacyTextSection(section))&&(section!=='productos'||(key!=='orden'&&!Object.hasOwn(productDefaults,key))))
   if (!headers) throw Error('Cabeceras incorrectas')
   const names = headers.map(header => header.trim())
-  const optional = section === 'productos' ? [...Object.keys(productDefaults),'orden'] : legacyTextSection(section)?['catalogo']:[]
+  const optional = section === 'productos' ? [...Object.keys(productDefaults),'orden'] : section === 'categorias' ? Object.keys(categoryDefaults) : legacyTextSection(section)?['catalogo']:[]
   if (new Set(names).size !== names.length || expected.some(name => !names.includes(name)) || names.some(name => !expected.includes(name) && !optional.includes(name))) throw Error('Cabeceras incorrectas')
   return validateSection(section, records.map(cells => {
     if (cells.length !== headers.length) throw Error('Fila incompleta')
