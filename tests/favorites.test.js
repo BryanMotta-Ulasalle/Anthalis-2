@@ -55,3 +55,31 @@ test('productos admite CSV sin orden y con fecha_ingreso opcional',()=>{
   const csv=row=>Object.keys(row).join(',')+'\n'+Object.values(row).map(v=>'\"'+String(v).replaceAll('\"','\"\"')+'\"').join(',')
   assert.equal(parseSection('productos',csv({...base,fecha_ingreso:'2026-12-09'}))[0].fecha_ingreso,'2026-12-09')
 })
+
+test('Destacados respeta el orden manual; vacíos e inválidos quedan después sin alterar portada ni favoritos',()=>{
+  const items=[
+    {...product,id:'sin-numero',nombre:'Ámbar',destacado:'SI'},
+    {...product,id:'segundo',nombre:'Zinnia',destacado:'NO',orden_destacados:'2'},
+    {...product,id:'primero',nombre:'Tulipán',destacado:'NO',orden_destacados:'1'},
+    {...product,id:'vacio',nombre:'Rosa',destacado:'NO',orden_destacados:''},
+    {...product,id:'invalido',nombre:'Lirio',destacado:'NO',orden_destacados:'incorrecto'},
+  ]
+  assert.deepEqual([...items].sort(priceComparator('destacados')).map(p=>p.id),['primero','segundo','sin-numero','invalido','vacio'])
+  assert.equal(summarize({id:product.categoria},items,{}).lead.id,'sin-numero')
+  assert.equal(favoriteProducts(items,'mas_vendido')[0].id,'sin-numero')
+  for(const value of ['0','-1','1.5','10000','Infinity']) {
+    const invalid={...items[2],orden_destacados:value}
+    assert(priceComparator('destacados')(items[1],invalid)<0)
+  }
+  const tied=[{...items[1],orden_destacados:'1'},items[2]]
+  assert.deepEqual(tied.sort(priceComparator('destacados')).map(p=>p.id),['primero','segundo'])
+})
+
+test('orden_destacados es opcional y se conserva al leer el CSV y validar la caché',()=>{
+  const csv=row=>Object.keys(row).join(',')+'\n'+Object.values(row).map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')
+  const old=parseSection('productos',csv(backup.productos[0]))[0]
+  assert.equal(old.orden_destacados,'')
+  const parsed=parseSection('productos',csv({...backup.productos[0],orden_destacados:' 12 '}))[0]
+  assert.equal(parsed.orden_destacados,'12')
+  assert.equal(validateSection('productos',[parsed])[0].orden_destacados,'12')
+})

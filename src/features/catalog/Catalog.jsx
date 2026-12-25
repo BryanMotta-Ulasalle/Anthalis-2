@@ -32,10 +32,9 @@ export function Piece({p, order, Heading = 'h4', style, texture, lead}) {
 }
 
 export default function Catalog({products, categories, order, route, compactHeading=false}) {
-  const { collection: selected, query: searchQuery, bouquet } = route
-  const [query, setQuery] = useState(searchQuery), [sort, setSort] = useState('seleccion')
+  const { collection: selected, query = '', bouquet } = route
+  const [sort, setSort] = useState('destacados')
   const [editingFlowers, setEditingFlowers] = useState(false)
-  useEffect(()=>setQuery(searchQuery),[searchQuery,selected])
   useEffect(() => setEditingFlowers(false), [route.key])
   const active = categories.some(c => c.id === selected) ? selected : 'todos'
   const needle = query.trim().toLocaleLowerCase('es')
@@ -50,7 +49,7 @@ export default function Catalog({products, categories, order, route, compactHead
   const countLabel = bouquets
     ? `${bouquets.exact.length} ${bouquets.exact.length === 1 ? 'coincidencia' : 'coincidencias'} · ${bouquets.suggestions.length} ${bouquets.suggestions.length === 1 ? 'sugerencia' : 'sugerencias'}`
     : `${count} ${count === 1 ? 'arreglo' : 'arreglos'}`
-  const grouped = sort === 'seleccion' && !needle && !bouquetActive
+  const grouped = sort === 'destacados' && !needle && !bouquetActive
   const bands = grouped ? categories
     .map((c, i) => ({c, i, items: filtered.filter(p => p.categoria === c.id)}))
     .filter(b => b.items.length).sort((a, b) => a.c.nombre.localeCompare(b.c.nombre, 'es')) : []
@@ -65,7 +64,6 @@ export default function Catalog({products, categories, order, route, compactHead
   }
 
   function reset() {
-    setQuery('')
     setEditingFlowers(false)
     navigate(collectionUrl())
   }
@@ -82,12 +80,15 @@ export default function Catalog({products, categories, order, route, compactHead
           {categories.map(c => <button type="button" key={c.id} aria-pressed={active === c.id} onClick={() => setSelected(c.id)}>{c.nombre}</button>)}
         </div>
         <div className="tools-row">
-          <label className="search"><Icon name="search" size={18}/><span className="sr-only">Buscar arreglos</span><input value={query} onChange={e => setQuery(e.target.value)} type="search" maxLength={80} placeholder="Rosas, girasoles, lirios…"/></label>
           <div className="catalog-selectors">
             <label className="collection-select">Colección<select aria-label="Filtrar por colección" value={active} onChange={e=>setSelected(e.target.value)}><option value="todos">Todas</option>{categories.map(c=><option key={c.id} value={c.id}>{c.nombre}</option>)}</select></label>
             <PriceSort value={sort} onChange={setSort} label="Ordenar catálogo" compact/>
           </div>
         </div>
+        {needle && <div className="catalog-query">
+          <p>Resultados para «{query}»</p>
+          <button type="button" className="text-link" onClick={() => navigate(bouquetActive ? bouquetSearchUrl(bouquet, {collection:active}) : collectionUrl(active))}>Quitar búsqueda</button>
+        </div>}
         <p className="tools-count" aria-live="polite">{countLabel}</p>
       </div>
     </div>
@@ -142,7 +143,7 @@ function CatalogPieces({ products, categories, order, Heading }) {
 }
 
 function CollectionBand({c,i,items,order}) {
-  const [sort,setSort]=useState('seleccion')
+  const [sort,setSort]=useState('destacados')
   const sorted=[...items].sort(priceComparator(sort))
   const meta=tallaText([...new Set(items.map(p=>p.talla))])+' · Color personalizable · '+items.length+(items.length===1?' arreglo':' arreglos')
   return <section className="band" style={collectionStyle(c.id,i)} aria-labelledby={'band-'+c.id}>
@@ -150,7 +151,7 @@ function CollectionBand({c,i,items,order}) {
       <header className="band-head"><h3 id={'band-'+c.id} className="band-name">{c.nombre}</h3><p>{meta}</p>
         {items.length>1 && <PriceSort value={sort} onChange={setSort} label={'Ordenar '+c.nombre+' por precio'}/>}
       </header>
-      <ul className="pieces">{sorted.map((p,n)=><Piece key={p.id} p={p} order={order} lead={sort==='seleccion'&&n===0&&items.length>2}/>)}</ul>
+      <ul className="pieces">{sorted.map((p,n)=><Piece key={p.id} p={p} order={order} lead={sort==='destacados'&&n===0&&items.length>2}/>)}</ul>
     </div>
   </section>
 }

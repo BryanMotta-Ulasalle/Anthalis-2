@@ -6,6 +6,9 @@ export const byName = (a,b) => new Intl.Collator('es',{sensitivity:'base',numeri
 // Conservado para el arreglo principal de cada colección, no para el orden del listado.
 export const byOrder = byName
 export const bySelection = (a,b) => Number(b.destacado==='SI') - Number(a.destacado==='SI') || byName(a,b)
+const featuredRank = product => /^[1-9]\d{0,3}$/.test(String(product.orden_destacados ?? '').trim()) ? Number(product.orden_destacados) : Infinity
+// El orden manual del catálogo es independiente de portada y favoritos.
+export const byFeatured = (a,b) => (featuredRank(a) - featuredRank(b)) || bySelection(a,b)
 export function addedDate(p) {
   const value=String(p.fecha_ingreso ?? '')
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return 0
@@ -20,7 +23,7 @@ export const byPriceDesc = (a,b) => {
   if (requiresQuote(a) || requiresQuote(b)) return Number(requiresQuote(a))-Number(requiresQuote(b)) || byName(a,b)
   return salePriceCents(b)-salePriceCents(a) || byName(a,b)
 }
-export const priceComparator = sort => ({precio:byPrice,'precio-desc':byPriceDesc,popularidad:byPopularity,ultimas:byLatest}[sort] || byName)
+export const priceComparator = sort => ({precio:byPrice,'precio-desc':byPriceDesc,destacados:byFeatured,popularidad:byPopularity,ultimas:byLatest}[sort] || byFeatured)
 export function collectionComparator(sort) {
   return (a,b)=>{
     const x={...a.c,mas_vendido:a.items.some(p=>p.mas_vendido==='SI')?'SI':'NO',novedad:a.items.some(p=>p.novedad==='SI')?'SI':'NO',fecha_ingreso:[...a.items].sort(byLatest)[0]?.fecha_ingreso}

@@ -40,6 +40,24 @@ En `productos`, agrega una columna al final y escribe `flores_y_colores` en la f
 - Cada flor elegida tiene su propio selector de color. «Cualquier color» solo exige que esa flor esté presente. El arreglo debe incluir todos los pares elegidos. Las sugerencias respetan los mismos pares e incluyen otras flores.
 - La columna es opcional. Con una celda vacía, los arreglos iniciales que conservan su foto y descripción usan una clasificación local. Completa la columna para que los arreglos nuevos o actualizados participen en el buscador.
 
+## Orden de destacados en el catálogo
+
+En `productos`, agrega la columna opcional `orden_destacados`. Escribe números
+enteros del 1 al 9999: el menor aparece primero al elegir «Destacados», que es
+el orden inicial. Puedes usar 1, 2, 3… en cada colección. Si miras «Todas», los
+productos siguen agrupados por colección.
+
+Los productos sin número válido aparecen después; entre ellos se priorizan los
+marcados con `destacado=SI`. Los empates se resuelven por nombre. No se ocultan
+productos por dejar la celda vacía. La hoja anterior funciona sin añadir la
+columna. `orden` y `orden_favoritos` siguen sin controlar este listado.
+
+El selector ofrece «Destacados», «Menor precio» y «Mayor precio». Se retiraron
+las opciones de nombre, popularidad y fecha, y el campo de búsqueda situado
+sobre los selectores. La búsqueda del menú y los filtros de flor y color se
+conservan. `orden_destacados` no cambia el carrusel de portada, las imágenes de
+las colecciones ni las pestañas de Ramos destacados.
+
 ## Descripción de cada colección
 
 Al elegir una colección, el encabezado muestra «Colección Detalles», por ejemplo,
@@ -55,6 +73,12 @@ está vacía, la web utiliza el texto preparado para esa colección en
 Una colección nueva sin texto propio muestra la frase general del catálogo.
 La caché puede tardar hasta diez minutos en renovarse, además de la demora de
 publicación de Google. Esta actualización no modifica la hoja publicada.
+
+Puedes incluir saltos de línea dentro de la celda para separar el lema y el
+párrafo: la web los conserva. No incluyas el número de diseños ni «Colores
+personalizables» en `descripcion`: esa línea se muestra automáticamente debajo.
+El contador usa los productos visibles de la colección seleccionada. Las
+colecciones Premium se cuentan por separado mientras tengan categorías propias.
 
 ## Verificación realizada
 

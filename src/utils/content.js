@@ -26,7 +26,7 @@ export function priceCents(value) {
   const [whole, decimal = ''] = text.split(/[.,]/)
   return Number(whole) * 100 + Number(decimal.padEnd(2, '0'))
 }
-const productDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:'', flores_y_colores:''}
+const productDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:'', flores_y_colores:'', orden_destacados:''}
 const categoryDefaults = {descripcion:''}
 const sectionDefaults = section => section === 'productos' ? productDefaults : section === 'categorias' ? categoryDefaults : {}
 // Estas pestañas de texto no dependen de la versión del catálogo de productos.

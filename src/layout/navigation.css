@@ -3,6 +3,8 @@
 .collections-intro .script{color:var(--gold);font-size:1.5em;margin-left:8px}
 .collections-intro>p{color:var(--on-night-soft);max-width:58ch}
 .collections-intro>p+p{margin-top:16px}
+.collection-description{white-space:pre-line}
+.collections-intro .collection-meta{font-size:14px;color:var(--gold)}
 .collections-page .catalog{padding-top:44px}
 #contenido:focus{outline:0}
 /* Panel de noche: navegación móvil independiente y cabecera editorial. */

@@ -30,10 +30,10 @@ export const collectionTexture = (id, index) => collectionAmbience(id, index).te
 
 // Textos de reserva: una descripción escrita en categorias tiene prioridad.
 const descriptions = {
-  'detalles': 'Pequeños gestos que dicen mucho. Rosas, girasoles y tulipanes para dedicar unas flores y alegrar un momento cotidiano.',
-  'princesa': 'Flores para expresar ternura a tu manera. Descubre ramos de rosas y combinaciones con gerberas, lirios y otras flores, entre mariposas y detalles de cariño.',
+  'detalles': 'Pequeños gestos, grandes sentimientos.\n\nRamos de talla pequeña, perfectos para sorprender de una manera delicada y especial.',
+  'princesa': 'La delicadeza hecha flores.\n\nCreaciones que combinan romanticismo, dulzura y elegancia en cada pétalo.',
   'princesa-premium': 'La delicadeza de los tulipanes en el centro de tu regalo. Solos o acompañados de gerberas y lirios, para dedicar un momento lleno de ternura.',
-  'reyna': 'Un regalo con presencia para alguien muy especial. Rosas, ramos buchones y combinaciones de flores para expresar lo que sientes en grande.',
+  'reyna': 'La grandeza de un sentimiento.\n\nCreaciones imponentes y sofisticadas que expresan admiración, pasión y distinción.',
   'reyna-premium': 'Tulipanes que hablan por ti. Ramos con follaje y combinaciones con gerberas y lirios para regalar un gesto de admiración.',
   'sorpresa-premium': 'Una sorpresa que reúne rosas y lirios en un mismo abrazo floral. Un diseño para acompañar esas palabras que quieres hacer inolvidables.',
   'suspiros': 'Hay emociones que empiezan con un suspiro. Tulipanes, rosas y girasoles para convertir lo que sientes en un gesto de flores.',

@@ -31,7 +31,7 @@ La web lee Google Sheets publicado. Editar únicamente una copia descargada en E
 
 ## Precio y reglas
 
-Los selectores ofrecen orden por defecto (nombre A–Z), popularidad, últimas incorporaciones y precio en ambos sentidos. Popularidad prioriza mas_vendido=SI; no es un cálculo de ventas. Las últimas usan la columna opcional fecha_ingreso en formato AAAA-MM-DD (por ejemplo 2026-12-09); fechas más recientes primero. Sin fechas válidas, se prioriza novedad=SI y se desempata por nombre. Las ofertas activas se tienen en cuenta y los productos por cotizar quedan al final en ambos sentidos de precio. La portada de colecciones aplica estas reglas a los productos de cada colección y usa su precio mínimo para ordenar por precio.
+Los selectores del catálogo ofrecen «Destacados», «Menor precio» y «Mayor precio». El orden inicial usa la columna opcional `orden_destacados`: números del 1 al 9999, de menor a mayor. Los productos sin número aparecen después, priorizando `destacado=SI` y desempatando por nombre. Este orden manual no modifica las tres pestañas de Ramos destacados ni las imágenes principales del inicio. Las ofertas activas se tienen en cuenta y los productos por cotizar quedan al final en ambos sentidos de precio. Ver [Conexion-Google-Sheets.md](Conexion-Google-Sheets.md) para administrar el orden.
 
 - `precio` sigue siendo el precio normal. Si en_oferta=SI y precio_oferta es mayor que cero y menor que precio, se aplica la rebaja.
 - Solo se aplica con precio_tipo=CONFIRMADO y consultar_precio=NO. El precio normal se muestra tachado en las tarjetas del catálogo y favoritos.

@@ -2,7 +2,7 @@
 
 ## Accesos a las colecciones en el catálogo
 
-Se mantienen el menú global y el filtro local. Desde 1100 px, las categorías se muestran en una única fila compacta; si crece la lista, la fila permite desplazamiento horizontal. Búsqueda y orden van en otra línea. En móvil y tableta, la fila se sustituye por el selector «Colección», junto al de «Ordenar», con la búsqueda encima. Ambos usan la misma selección y las mismas URLs del menú global. Los nombres de las opciones de orden se abrevian en esta barra sin cambiar su comportamiento.
+Se mantienen el menú global y el filtro local. Desde 1100 px, las categorías se muestran en una única fila compacta; si crece la lista, la fila permite desplazamiento horizontal. El selector de orden queda debajo, a la derecha. En móvil y tableta, la fila se sustituye por el selector «Colección», junto al de «Ordenar». Se retiró el campo de búsqueda encima de estos selectores; la búsqueda del menú sigue disponible y muestra un resumen con «Quitar búsqueda» en sus resultados. Ambos accesos usan la misma selección y las mismas URLs del menú global. El orden inicial es «Destacados», configurable con `orden_destacados` en productos; también se puede ordenar por menor o mayor precio.
 
 Revisión en navegador: selección móvil Suspiros + Mayor precio mostró 90, 89, 79 y 69 soles; el acceso a Face to face desde el menú actualizó el selector conservando el producto añadido al pedido. Selectores alineados en 390 y 320 px sin desbordamiento de página. En escritorio, todas las categorías visibles quedaron en una sola fila.
 
