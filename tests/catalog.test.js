@@ -53,6 +53,17 @@ test('los importes sin confirmar se cotizan y no se suman al subtotal',()=>{
   assert.match(mixedMessage,/Subtotal:/)
   assert.match(mixedMessage,/productos por cotizar/)
 })
+
+test('dejar precio vacío admite la hoja y no transforma el producto en un importe cero',()=>{
+  const product={...backup.productos[0],precio:'',consultar_precio:'NO',precio_tipo:'CONFIRMADO'}
+  const parsed=parseSection('productos',csv([product]))[0]
+  assert.equal(requiresQuote(parsed),true)
+  const items=orderItems({[parsed.id]:1},[parsed])
+  assert.equal(subtotal(items),0)
+  const message=buildMessage(valuesOf(backup.negocio),items,{modalidad:'Recojo'})
+  assert.match(message,/cotizar/)
+  assert.doesNotMatch(message,/Subtotal|S\/\s*0/)
+})
 test('respuestas antiguas de Sheets no muestran el destino anterior ni textos internos',()=>{
   for(const id of ['comprar','precio']){
     const legacy={id,respuesta:'Esta propuesta usa un número de prueba y precios ficticios.'}

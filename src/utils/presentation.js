@@ -1,5 +1,5 @@
 // Solo los importes confirmados se publican como precios de venta.
-export const requiresQuote = product => product.consultar_precio === 'SI' || product.precio_tipo !== 'CONFIRMADO'
+export const requiresQuote = product => !String(product.precio ?? '').trim() || product.consultar_precio === 'SI' || product.precio_tipo !== 'CONFIRMADO'
 
 // Actualiza los rótulos anteriores sin que una hoja aún sin editar los reponga.
 // Los títulos personalizados nuevos de Google Sheets se siguen respetando.

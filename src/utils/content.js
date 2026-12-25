@@ -63,8 +63,7 @@ export function validateSection(section, rows) {
       if (!['SI','NO','PENDIENTE'].includes(row.disponible)) throw Error('Disponibilidad inválida')
       if (!['EJEMPLO','CONFIRMADO','PENDIENTE'].includes(row.precio_tipo)) throw Error('Tipo de precio inválido')
       if (!idValid(row.categoria)) throw Error('Categoría inválida')
-      if (row.consultar_precio === 'NO') priceCents(row.precio)
-      else if (row.precio) priceCents(row.precio)
+      if (row.precio) priceCents(row.precio)
       if (row.imagen && !idValid(row.imagen) && !cloudinaryImageUrl(row.imagen)) throw Error('Usa una clave de imagen o un enlace HTTPS público de Cloudinary')
     }
     if (section === 'preguntas' && (!row.pregunta || !row.respuesta)) throw Error('Pregunta vacía')

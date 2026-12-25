@@ -5,6 +5,7 @@ import {collectionStyle,collectionTexture} from '../../config/collections.js'
 import {priceComparator,stockLabel} from './summary.js'
 import ProductPrice from '../../components/ProductPrice.jsx'
 import {hasOffer} from '../../utils/pricing.js'
+import {requiresQuote} from '../../utils/presentation.js'
 import PriceSort from '../../components/PriceSort.jsx'
 import {tallaText} from './Facade.jsx'
 import { BouquetFilterForm } from '../bouquet-search/BouquetSearch.jsx'
@@ -22,7 +23,7 @@ export function Piece({p, order, Heading = 'h4', style, texture, lead}) {
     <Heading className="piece-name">{p.nombre}</Heading>
     <p className="piece-desc">{p.descripcion}</p>
     <div className="piece-foot">
-      <p className="piece-price"><ProductPrice product={p}/></p>
+      {!requiresQuote(p) && <p className="piece-price"><ProductPrice product={p}/></p>}
       <p className="piece-stock">{tallaText([p.talla])} · {stockLabel(p)}</p>
       <button type="button" className="piece-add" onClick={() => order.change(p.id, 1)} disabled={p.disponible === 'NO' || q >= 99} aria-label={'Agregar ' + p.nombre + ' al pedido'}>
         <Icon name="plus" size={17}/>{q > 0 ? 'Añadir otro' : 'Añadir al pedido'}{q > 0 && <b aria-label={q + ' en tu pedido'}>{q}</b>}
@@ -75,10 +76,6 @@ export default function Catalog({products, categories, order, route, compactHead
     </div>}
     <div className="catalog-tools">
       <div className="wrap">
-        <div className="tabs" role="group" aria-label="Filtrar por colección">
-          <button type="button" aria-pressed={active === 'todos'} onClick={() => setSelected('todos')}>Todas</button>
-          {categories.map(c => <button type="button" key={c.id} aria-pressed={active === c.id} onClick={() => setSelected(c.id)}>{c.nombre}</button>)}
-        </div>
         <div className="tools-row">
           <div className="catalog-selectors">
             <label className="collection-select">Colección<select aria-label="Filtrar por colección" value={active} onChange={e=>setSelected(e.target.value)}><option value="todos">Todas</option>{categories.map(c=><option key={c.id} value={c.id}>{c.nombre}</option>)}</select></label>
