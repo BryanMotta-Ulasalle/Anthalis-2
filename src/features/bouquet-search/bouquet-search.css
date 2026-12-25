@@ -85,7 +85,7 @@
 .bouquet-filter-submit { min-height: 46px; background: var(--bouquet-button); color: var(--bouquet-button-text); }
 .bouquet-filter-submit:not(:disabled):hover { filter: brightness(1.15); }
 
-.catalog-bouquet-tools { padding-block: 10px 0; }
+.catalog-bouquet-tools { padding-block: 10px 24px; }
 .catalog-bouquet-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 15px; }
 .catalog-bouquet-toggle { border: 1px solid var(--gold-deep); color: var(--gold-hi); min-height: 44px; padding-inline: 12px; font-size: 14px; }
 .catalog-bouquet-toggle:hover { border-color: var(--gold-hi); }

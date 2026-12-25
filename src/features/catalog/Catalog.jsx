@@ -48,7 +48,7 @@ export default function Catalog({products, categories, order, route, compactHead
   const count = bouquets ? bouquets.exact.length + bouquets.suggestions.length : filtered.length
   const countLabel = bouquets
     ? `${bouquets.exact.length} ${bouquets.exact.length === 1 ? 'coincidencia' : 'coincidencias'} · ${bouquets.suggestions.length} ${bouquets.suggestions.length === 1 ? 'sugerencia' : 'sugerencias'}`
-    : `${count} ${count === 1 ? 'arreglo' : 'arreglos'}`
+    : ''
   const grouped = sort === 'destacados' && !needle && !bouquetActive
   const bands = grouped ? categories
     .map((c, i) => ({c, i, items: filtered.filter(p => p.categoria === c.id)}))
@@ -89,7 +89,7 @@ export default function Catalog({products, categories, order, route, compactHead
           <p>Resultados para «{query}»</p>
           <button type="button" className="text-link" onClick={() => navigate(bouquetActive ? bouquetSearchUrl(bouquet, {collection:active}) : collectionUrl(active))}>Quitar búsqueda</button>
         </div>}
-        <p className="tools-count" aria-live="polite">{countLabel}</p>
+        {bouquets && <p className="tools-count" aria-live="polite">{countLabel}</p>}
       </div>
     </div>
 
