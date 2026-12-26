@@ -1,12 +1,13 @@
 import { colorForFlower, normalizeBouquetFilters } from '../features/bouquet-search/flowerFilters.js'
+import {canonicalCollection} from '../features/catalog/catalogModel.js'
 
 export const searchUrl = query => '/colecciones' + (String(query ?? '').trim() ? '?buscar=' + encodeURIComponent(String(query).trim().slice(0,80)) : '')
-export const collectionUrl = (id = 'todos') => '/colecciones' + (id === 'todos' ? '' : '?coleccion=' + encodeURIComponent(id))
+export const collectionUrl = (id = 'todos') => '/colecciones' + (id === 'todos' ? '' : '?coleccion=' + encodeURIComponent(canonicalCollection(id)))
 
 export function bouquetSearchUrl(filters, { collection = 'todos', query = '' } = {}) {
   const normalized = normalizeBouquetFilters(filters)
   const params = new URLSearchParams()
-  if (collection !== 'todos') params.set('coleccion', collection)
+  if (collection !== 'todos') params.set('coleccion', canonicalCollection(collection))
   if (query.trim()) params.set('buscar', query.trim().slice(0, 80))
   for (const flower of normalized.flowers) {
     const color = colorForFlower(normalized, flower)
@@ -23,7 +24,7 @@ export function readRoute(location) {
   const flowerPairs = params.getAll('flor').map(value => value.split(':', 2))
   return {
     catalog: /^\/colecciones\/?$/.test(url.pathname),
-    collection: params.get('coleccion') || 'todos',
+    collection: canonicalCollection(params.get('coleccion') || 'todos'),
     query: (params.get('buscar') || '').slice(0, 80),
     bouquet: normalizeBouquetFilters({
       flowers: flowerPairs.map(([flower]) => flower),

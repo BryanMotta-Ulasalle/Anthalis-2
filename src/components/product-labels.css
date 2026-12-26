@@ -1,0 +1,6 @@
+.product-labels{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;min-width:0}
+.product-label{display:inline-flex;align-items:center;min-height:25px;padding:3px 11px;border:1px solid transparent;border-radius:999px;font-family:var(--f-text);font-size:11px;line-height:1.4;font-weight:700;letter-spacing:.025em;text-transform:uppercase;white-space:nowrap}
+.product-label--clasica{background:#d8d2c7;color:#2b241c;border-color:#b4a893}
+.product-label--premium{background:#c8a45c;color:#0c0b0a;border-color:#b4924c}
+.product-label--buchon{background:#0c0b0a;color:#e2c585;border-color:#c8a45c}
+.band-field[data-single] .product-labels{justify-content:center}

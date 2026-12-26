@@ -4,6 +4,7 @@ import ProductImage from '../../components/ProductImage.jsx'
 import {collectionStyle,collectionTexture} from '../../config/collections.js'
 import {priceComparator,stockLabel} from './summary.js'
 import ProductPrice from '../../components/ProductPrice.jsx'
+import ProductLabels from '../../components/ProductLabels.jsx'
 import {hasOffer} from '../../utils/pricing.js'
 import {requiresQuote} from '../../utils/presentation.js'
 import PriceSort from '../../components/PriceSort.jsx'
@@ -20,6 +21,7 @@ export function Piece({p, order, Heading = 'h4', style, texture, lead}) {
       <ProductImage image={p.imagen} alt={p.nombre + ', arreglo floral de Anthalis'} loading="lazy" width="600" height="600"/>
       {hasOffer(p) && <span className="offer-badge">¡Oferta!</span>}
     </div>
+    <ProductLabels product={p}/>
     <Heading className="piece-name">{p.nombre}</Heading>
     <p className="piece-desc">{p.descripcion}</p>
     <div className="piece-foot">

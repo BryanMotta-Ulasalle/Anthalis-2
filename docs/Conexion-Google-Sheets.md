@@ -77,8 +77,9 @@ publicación de Google. Esta actualización no modifica la hoja publicada.
 Puedes incluir saltos de línea dentro de la celda para separar el lema y el
 párrafo: la web los conserva. No incluyas el número de diseños ni «Colores
 personalizables» en `descripcion`: esa línea se muestra automáticamente debajo.
-El contador usa los productos visibles de la colección seleccionada. Las
-colecciones Premium se cuentan por separado mientras tengan categorías propias.
+El contador usa los productos visibles de la colección seleccionada, incluidas
+sus variantes Premium fusionadas. Consulta [Etiquetas-y-colecciones.md](Etiquetas-y-colecciones.md)
+para administrar Premium y Buchón desde la hoja.
 
 ## Verificación realizada
 

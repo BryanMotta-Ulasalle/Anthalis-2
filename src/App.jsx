@@ -11,13 +11,13 @@ import OrderDialog from './features/order/OrderDialog.jsx'
 import Icon from './components/Icon.jsx'
 import {businessWhatsApp} from './config/site.js'
 import {customerHomeContent,customerQuestion} from './utils/presentation.js'
+import {prepareCatalog} from './features/catalog/catalogModel.js'
 
 export default function App() {
   const route = useNavigation()
   const content = useContent(), dialog = useRef(null)
   const business = {...valuesOf(content.negocio.rows), whatsapp: businessWhatsApp}, hero = customerHomeContent(valuesOf(content.portada.rows)), info = valuesOf(content.informacion.rows)
-  const categories = content.categorias.rows.filter(c => c.visible === 'SI').sort((a, b) => Number(a.orden) - Number(b.orden))
-  const products = content.productos.rows.filter(p => p.visible === 'SI' && categories.some(c => c.id === p.categoria))
+  const {categories,products} = prepareCatalog(content.categorias.rows, content.productos.rows)
   const questions = content.preguntas.rows.filter(q => q.visible === 'SI').map(customerQuestion).sort((a, b) => Number(a.orden) - Number(b.orden))
   const moments = content.momentos.rows.filter(photo => photo.visible === 'SI').sort((a,b)=>Number(a.orden)-Number(b.orden))
   const order = useOrder(products), openOrder = () => dialog.current.showModal()
