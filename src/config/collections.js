@@ -28,6 +28,14 @@ export function collectionStyle(id, index) {
 }
 export const collectionTexture = (id, index) => collectionAmbience(id, index).texture || null
 
+// Paleta suave de las tarjetas del inicio; el catálogo conserva su ambientación.
+const cardColors = {detalles:'#dfcca9', princesa:'#efd2dd', reyna:'#d6b7ba'}
+export function collectionCardStyle(id, index) {
+  return Object.hasOwn(cardColors,id)
+    ? {'--c-bg':cardColors[id], '--c-ink':'#38241f', '--c-soft':'#59453e'}
+    : collectionStyle(id,index)
+}
+
 // Textos de reserva: una descripción escrita en categorias tiene prioridad.
 const descriptions = {
   'detalles': 'Pequeños gestos, grandes sentimientos.\n\nRamos de talla pequeña, perfectos para sorprender de una manera delicada y especial.',

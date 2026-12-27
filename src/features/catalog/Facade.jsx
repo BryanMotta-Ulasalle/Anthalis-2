@@ -1,11 +1,11 @@
 import Icon from '../../components/Icon.jsx'
 import ProductImage from '../../components/ProductImage.jsx'
-import {collectionStyle,collectionTexture} from '../../config/collections.js'
+import {collectionCardStyle} from '../../config/collections.js'
 import {summarize,byName} from './summary.js'
 
 export const tallaText = tallas => tallas.map(t => /confirmar/i.test(t) ? 'Talla por confirmar' : 'Talla ' + t.toLocaleLowerCase('es')).join(' · ')
 
-// Portada de sillar: una hornacina por colección, con su arreglo principal.
+// Arcos de color suave: una tarjeta por colección, con su arreglo principal.
 export default function Facade({categories, products, order, onOpen}) {
   const niches = categories.map((c, i) => ({c, i, ...summarize(c, products, order.quantities)})).filter(n => n.lead)
   niches.sort((a,b)=>byName(a.c,b.c))
@@ -13,7 +13,7 @@ export default function Facade({categories, products, order, onOpen}) {
     <div className="wrap facade-heading"><h2 id="colecciones-title">Nuestras <span className="script">colecciones</span></h2></div>
     <ul className="facade-row" aria-label="Colecciones">
       {niches.map(({c, i, lead, inOrder, items}) =>
-        <li key={c.id} className="niche" style={collectionStyle(c.id, i)} data-texture={collectionTexture(c.id, i) || undefined} data-lit={inOrder > 0 || undefined}>
+        <li key={c.id} className="niche" style={collectionCardStyle(c.id, i)} data-lit={inOrder > 0 || undefined}>
           <div className="niche-arch">
             <div className="niche-hollow">
               <h3 className="niche-name">

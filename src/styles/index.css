@@ -67,12 +67,12 @@ p { text-wrap: pretty; }
 .carve { font-family: var(--f-carve); text-transform: uppercase; letter-spacing: .06em; }
 
 /* Piedra: base de sillar con grano y poros, iluminada desde abajo. */
-.stone, .facade, .stairs > li, .orla, .order, .band {
+.stone, .stairs > li, .orla, .order, .band {
   background-color: var(--sillar);
   background-image: var(--grain), linear-gradient(to top, #e3cfa6 0%, var(--sillar) 55%, #cdc6ba 100%);
   color: var(--on-stone);
 }
-.facade, .band { background-image: var(--grain), linear-gradient(to top, #e8d3a6 0%, #d6cdbd 38%, #a79f91 78%, #7d766a 100%); }
+.band { background-image: var(--grain), linear-gradient(to top, #e8d3a6 0%, #d6cdbd 38%, #a79f91 78%, #7d766a 100%); }
 
 /* Botones */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 22px; border-radius: 3px; font-weight: 600; font-size: 15px; letter-spacing: .01em; transition: background-color .25s var(--ease-light), color .25s var(--ease-light); }
@@ -107,30 +107,25 @@ p { text-wrap: pretty; }
 /* Portada */
 
 /* Fachada de hornacinas */
-.facade { position: relative; padding-block: 44px 24px; }
-.facade::before, .facade::after { content: ''; position: absolute; left: 0; right: 0; height: 30px; background: var(--frieze) 0 50% / 48px 33px repeat-x, linear-gradient(to top, #e4d2ab, #bdb4a4); }
-.facade::before { top: 0; box-shadow: 0 6px 10px -6px rgb(40 32 20 / .55); }
-.facade::after { bottom: 0; height: 10px; background: var(--sillar-lo); box-shadow: 0 -1px 0 var(--sillar-hi) inset; }
-.facade-heading { padding-block: 12px 30px; }
+.facade { position: relative; padding-block: 32px 24px; background: #ebdccc; color: var(--on-stone); }
+.facade-heading { padding-block: 12px 36px; text-align: center; }
 .facade-heading h2 { font-family: var(--f-carve); font-size: clamp(28px,4vw,44px); font-weight: 400; line-height: 1.2; letter-spacing: .03em; text-transform: uppercase; color: var(--on-stone); }
 .facade-heading h2 .script { display: block; font-size: 1.6em; line-height: 1.05; color: #594223; }
 .facade-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 18px; scroll-padding-inline: var(--gutter); scrollbar-width: thin; scrollbar-color: var(--sillar-lo) transparent; }
-.niche { position: relative; min-width: 0; flex: 0 0 min(74%, 300px); scroll-snap-align: center; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 90px; }
-.niche-arch { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); width: 100%; min-width: 0; aspect-ratio: 3 / 4; padding: 7px 7px 0; border-radius: 999px 999px 0 0; background: linear-gradient(to bottom, #a89f90, #e6dccb 70%); box-shadow: inset 0 2px 0 rgb(255 255 255 / .35), inset 0 -3px 0 rgb(60 50 36 / .25); }
-.niche-hollow { container-type: inline-size; position: relative; isolation: isolate; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px; padding: 20% 14px 12px; border-radius: 999px 999px 0 0; background: var(--c-bg); color: var(--c-ink); box-shadow: inset 0 16px 18px -8px rgb(0 0 0 / .6), inset 0 -10px 16px -10px rgb(0 0 0 / .45); overflow: hidden; }
-.niche[data-texture="marmol"] .niche-hollow, .piece-tinted[data-texture="marmol"] { background-image: var(--marble); background-size: 600px; background-blend-mode: normal; }
-.niche-hollow::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(130% 55% at 50% 118%, rgb(255 210 130 / .7), rgb(255 210 130 / 0) 62%); opacity: .28; transform: translateY(18%); transition: opacity .4s var(--ease-light), transform .4s var(--ease-light); pointer-events: none; }
-.niche[data-lit] .niche-hollow::before { opacity: 1; transform: none; }
-.niche-name { min-width: 0; height: 2.2em; font-size: clamp(22px, 13cqi, 38px); text-align: center; display: grid; place-items: center; }
+.niche { position: relative; min-width: 0; flex: 0 0 min(82%, 340px); scroll-snap-align: center; display: flex; flex-direction: column; border: 1px solid #b4924c; border-radius: 999px 999px 3px 3px; background: var(--c-bg); color: var(--c-ink); }
+.niche-arch { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; min-width: 0; border-radius: inherit; }
+.niche-hollow { container-type: inline-size; position: relative; isolation: isolate; min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; gap: 12px; padding: 16% 6% 0; border-radius: inherit; color: var(--c-ink); }
+.piece-tinted[data-texture="marmol"] { background-image: var(--marble); background-size: 600px; background-blend-mode: normal; }
+.niche-name { min-width: 0; height: 1.8em; font-size: clamp(30px, 15cqi, 52px); text-align: center; display: grid; place-items: center; }
 .niche-open { max-width: 100%; font-family: var(--f-script); font-size: inherit; line-height: 1.05; text-wrap: balance; color: var(--c-ink); }
 .niche-open::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .niche-open:focus-visible { outline: 0; }
 .niche:has(.niche-open:focus-visible) { outline: 2px solid var(--gold); outline-offset: 4px; }
-.niche-canvas { position: relative; min-width: 0; min-height: 0; height: 100%; }
-.niche-canvas img { width: 100%; height: 100%; object-fit: contain; border: 1px solid rgb(200 164 92 / .75); box-shadow: 0 12px 18px -10px rgb(0 0 0 / .6); }
-.niche-plinth { display: grid; align-content: start; gap: 8px; padding: 10px 6px 2px; border-top: 3px solid var(--sillar-lo); box-shadow: inset 0 1px 0 var(--sillar-hi); text-align: center; }
-.niche-count { font-size: 14px; color: var(--on-stone-soft); }
-.niche-view { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; width: 100%; padding: 8px; border: 1px solid rgb(77 68 56 / .5); border-radius: 3px; font-size: 14px; font-weight: 600; color: var(--on-stone); transition: background-color .3s var(--ease-light), border-color .3s var(--ease-light); }
+.niche-canvas { position: relative; min-width: 0; min-height: 0; aspect-ratio: 4 / 5; }
+.niche-canvas img { width: 100%; height: 100%; object-fit: contain; }
+.niche-plinth { display: grid; align-content: start; gap: 12px; padding: 12px 6% 18px; margin-top: auto; text-align: center; }
+.niche-count { font-size: 14px; color: var(--c-soft); }
+.niche-view { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; width: 100%; padding: 8px; border: 1px solid var(--c-soft); border-radius: 3px; font-size: 14px; font-weight: 600; color: var(--c-ink); transition: background-color .3s var(--ease-light), border-color .3s var(--ease-light); }
 .niche-view svg { flex-shrink: 0; }
 .niche-view:hover { background: rgb(255 248 231 / .45); border-color: var(--on-stone); }
 
@@ -294,7 +289,7 @@ p { text-wrap: pretty; }
   .nav[data-open] { top: 76px; }
   .catalog-tools { position: sticky; top: 76px; z-index: 20; }
   .facade-row { gap: 18px; }
-  .niche { flex-basis: 260px; }
+  .niche { flex-basis: 340px; }
   .pieces { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 24px; }
   .piece-lead { grid-column: auto; }
   .band-field { width: min(1300px, 100% - 56px); padding: 96px 36px 64px; border-radius: 50% 50% 0 0 / 150px 150px 0 0; }
@@ -311,8 +306,7 @@ p { text-wrap: pretty; }
   .nav { display: flex; gap: 32px; }
   .nav a { min-height: 44px; border: 0; font-size: 14px; color: var(--on-night-soft); }
   .menu-toggle { display: none; }
-  .facade-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; width: min(1240px, 100% - 2 * var(--gutter)); margin-inline: auto; padding-inline: 0; gap: 20px; }
-  .niche-hollow { padding-inline: 12px; }
+  .facade-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; width: min(1240px, 100% - 2 * var(--gutter)); margin-inline: auto; padding-inline: 0; gap: 32px; }
   .pieces { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .piece-lead { grid-column: span 2; grid-row: span 2; }
   .piece-lead .piece-name { font-size: 24px; }
@@ -344,11 +338,8 @@ p { text-wrap: pretty; }
   .pieces:has(> .piece-lead):has(> :nth-child(4):last-child) .piece-lead { grid-column: auto; grid-row: auto; }
 }
 
-/* Estado encendido: la luz dorada sube por la piedra del arco y el canto del nicho. */
-.niche-arch { transition: background-color .4s var(--ease-light), box-shadow .4s var(--ease-light); }
-.niche[data-lit] .niche-arch { background: linear-gradient(to top, #f3d48e 0%, #d6b46c 35%, #b9a27a 70%, #a89f90 100%); box-shadow: inset 0 2px 0 rgb(255 240 200 / .6), 0 16px 34px -8px rgb(240 200 120 / .75); }
-.niche[data-lit] .niche-hollow { box-shadow: inset 0 0 0 2px var(--gold-hi), inset 0 16px 18px -8px rgb(0 0 0 / .55), inset 0 -10px 16px -10px rgb(0 0 0 / .4); }
-.niche[data-lit] .niche-plinth { border-top-color: var(--gold); }
+/* El pedido se indica con el contorno, sin sombras ni cambio del relleno suave. */
+.niche[data-lit] { border-color: var(--gold-deep); }
 .band-head p { max-width: 60ch; }
 @media (min-width: 1100px) {
   .pieces:has(> .piece-lead):has(> :nth-child(4):last-child) { align-items: start; }
