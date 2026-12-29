@@ -14,6 +14,7 @@ export function bouquetSearchUrl(filters, { collection = 'todos', query = '' } =
     params.append('flor', color ? `${flower}:${color}` : flower)
   }
   if (normalized.color) params.set('color', normalized.color)
+  if (normalized.wrapping) params.set('envoltorio',normalized.wrapping)
   const search = params.toString()
   return '/colecciones' + (search ? '?' + search : '') + '#filtros-ramos'
 }
@@ -30,6 +31,7 @@ export function readRoute(location) {
       flowers: flowerPairs.map(([flower]) => flower),
       color: params.get('color'),
       flowerColors: Object.fromEntries(flowerPairs.filter(([, shade]) => shade)),
+      wrapping: params.get('envoltorio') || '',
     }),
     hash: url.hash,
     key: url.pathname + url.search + url.hash,

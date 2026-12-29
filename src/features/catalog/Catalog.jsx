@@ -47,10 +47,10 @@ export default function Catalog({products, categories, order, route, compactHead
   const filtered = useMemo(() => products
     .filter(p => (active === 'todos' || p.categoria === active) && (p.nombre + ' ' + p.descripcion + ' ' + p.talla).toLocaleLowerCase('es').includes(needle))
     .sort(priceComparator(sort)), [products, active, needle, sort])
-  const bouquets = bouquetActive ? groupBouquets(filtered, bouquetIndex, bouquet) : null
-  const count = bouquets ? bouquets.exact.length + bouquets.suggestions.length : filtered.length
+  const bouquets = bouquetActive ? groupBouquets(filtered, bouquetIndex, bouquet, {rank:sort==='destacados'}) : null
+  const count = bouquets ? bouquets.exact.length + bouquets.suggestions.length + bouquets.alternatives.length : filtered.length
   const countLabel = bouquets
-    ? `${bouquets.exact.length} ${bouquets.exact.length === 1 ? 'coincidencia' : 'coincidencias'} · ${bouquets.suggestions.length} ${bouquets.suggestions.length === 1 ? 'sugerencia' : 'sugerencias'}`
+    ? !bouquet.flowers.length ? `${count} ideas para tus preferencias` : bouquets.alternatives.length ? `${bouquets.alternatives.length} alternativas para explorar` : `${bouquets.exact.length} con todas tus flores · ${bouquets.suggestions.length} coincidencias parciales`
     : ''
   const grouped = sort === 'destacados' && !needle && !bouquetActive
   const bands = grouped ? categories
@@ -96,12 +96,12 @@ export default function Catalog({products, categories, order, route, compactHead
       {(flowerOptions.flowers.length > 0 || bouquetActive) && <div className="catalog-bouquet-bar">
         <button type="button" className="btn catalog-bouquet-toggle" aria-controls="catalog-bouquet-form" aria-expanded={editingFlowers}
           onClick={() => setEditingFlowers(open => !open)}>
-          <Icon name="flower" size={18}/>{bouquetActive ? 'Cambiar flor o color' : 'Filtrar por flor y color'}
+          <Icon name="flower" size={18}/>{bouquetActive ? 'Cambiar preferencias' : 'Elegir flores y colores'}
           <Icon name={editingFlowers ? 'minus' : 'plus'} size={16}/>
         </button>
         {bouquetActive && <div className="catalog-bouquet-current">
-          <p>{bouquetFilterSummary(bouquet)}</p>
-          <button type="button" className="text-link" onClick={() => applyFlowers({})}>Quitar flor y color</button>
+          <p>Preferencias: {bouquetFilterSummary(bouquet)}</p>
+          <button type="button" className="text-link" onClick={() => applyFlowers({})}>Quitar preferencias</button>
         </div>}
       </div>}
       <div id="catalog-bouquet-form" className="catalog-bouquet-form" hidden={!editingFlowers}>
@@ -110,23 +110,28 @@ export default function Catalog({products, categories, order, route, compactHead
     </div>
 
     {bouquets ? count > 0 && <div className="wrap bouquet-results">
-      <section aria-labelledby="bouquet-matches-title">
-        <h3 id="bouquet-matches-title">Coincidencias</h3>
-        {bouquets.exact.length > 0
-          ? <CatalogPieces products={bouquets.exact} categories={categories} order={order} Heading="h4"/>
-          : <p className="bouquet-results-note">No encontramos arreglos solo con las flores elegidas. Abajo verás combinaciones que sí las incluyen.</p>}
-      </section>
+      <p className="bouquet-results-note">Los colores de flores y envoltorio se coordinan con Anthalis según disponibilidad; no limitan los resultados.</p>
+      {bouquets.exact.length > 0 && <section aria-labelledby="bouquet-matches-title">
+        <h3 id="bouquet-matches-title">{bouquet.flowers.length ? 'Con todas tus flores' : 'Ramos para ti'}</h3>
+        <p className="bouquet-results-note">{bouquet.flowers.length ? 'Incluyen todas las flores elegidas y pueden incorporar otras.' : 'Estas son ideas para tus preferencias de color.'}</p>
+        <CatalogPieces products={bouquets.exact} categories={categories} order={order} Heading="h4"/>
+      </section>}
       {bouquets.suggestions.length > 0 && <section aria-labelledby="bouquet-suggestions-title">
-        <h3 id="bouquet-suggestions-title">Sugerencias</h3>
-        <p className="bouquet-results-note">Respetan tus flores y colores e incluyen otras flores.</p>
+        <h3 id="bouquet-suggestions-title">Con algunas de tus flores</h3>
+        <p className="bouquet-results-note">Comparten al menos una flor con tu selección. Mostramos primero los que más se acercan al elegir Destacados.</p>
         <CatalogPieces products={bouquets.suggestions} categories={categories} order={order} Heading="h4"/>
+      </section>}
+      {bouquets.alternatives.length > 0 && <section aria-labelledby="bouquet-alternatives-title">
+        <h3 id="bouquet-alternatives-title">Otras ideas para ti</h3>
+        <p className="bouquet-results-note">No encontramos flores coincidentes con tu selección. Estos ramos son alternativas para explorar; consulta si es posible adaptar un diseño.</p>
+        <CatalogPieces products={bouquets.alternatives} categories={categories} order={order} Heading="h4"/>
       </section>}
     </div> : grouped ? bands.map(({c, i, items}) => <CollectionBand key={c.id} c={c} i={i} items={items} order={order}/>)
       : count > 0 && <div className="wrap"><CatalogPieces products={filtered} categories={categories} order={order} Heading="h3"/></div>}
 
     {!count && <div className="wrap empty">
       <h3>No encontramos ese detalle.</h3>
-      <p>{bouquetActive ? 'Prueba otra combinación de flores y color.' : 'Prueba con otra flor o mira todas las colecciones.'}</p>
+      <p>{bouquetActive ? 'No hay arreglos disponibles con la colección o búsqueda actual. Puedes explorar todo el catálogo.' : 'Prueba con otra flor o mira todas las colecciones.'}</p>
       <button type="button" className="btn btn-stone" onClick={reset}>Ver todos los arreglos</button>
     </div>}
     <p className="wrap photo-caption">Imágenes de referencia. El arreglo final, sus colores y flores se confirman según la disponibilidad de temporada.</p>

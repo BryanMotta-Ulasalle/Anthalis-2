@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import Icon from '../../components/Icon.jsx'
 import { bouquetSearchUrl, navigate } from '../../utils/navigation.js'
-import { bouquetOptions, colorForFlower, filterLabel, hasBouquetFilters, indexBouquets } from './flowerFilters.js'
+import { bouquetOptions, colorForFlower, filterLabel, hasBouquetFilters, indexBouquets, preferenceColors, wrappingColors } from './flowerFilters.js'
 import './bouquet-search.css'
 
 const emptyFilters = { flowers: [], color: '', flowerColors: {} }
 
 function ColorField({ label, value, shades, onChange }) {
+  const choices = [...new Set([...preferenceColors,...shades])]
   return <label className="bouquet-filter-color">
     {label}
     <select value={value} onChange={event => onChange(event.target.value)}>
       <option value="">Cualquier color</option>
-      {value && !shades.includes(value) && <option value={value}>{filterLabel(value)}</option>}
-      {shades.map(shade => <option key={shade} value={shade}>{filterLabel(shade)}</option>)}
+      {value && !choices.includes(value) && <option value={value}>{filterLabel(value)}</option>}
+      {choices.map(shade => <option key={shade} value={shade}>{filterLabel(shade)}</option>)}
     </select>
   </label>
 }
@@ -33,7 +34,7 @@ export function BouquetFilterForm({ options, initial = emptyFilters, onSubmit })
         if (!colorForFlower({flowerColors}, onlyFlower)) flowerColors[onlyFlower] = sharedColor
         sharedColor = ''
       }
-      return { flowers: nextFlowers, flowerColors, color: sharedColor }
+      return { ...current, flowers: nextFlowers, flowerColors, color: sharedColor }
     })
   }
 
@@ -50,6 +51,7 @@ export function BouquetFilterForm({ options, initial = emptyFilters, onSubmit })
     event.preventDefault()
     if (hasBouquetFilters(selected)) onSubmit(selected)
   }}>
+    <p className="bouquet-preference-note">Mostramos primero los ramos con más flores de tu elección. Los colores de flores y envoltorio son preferencias por coordinar, según disponibilidad.</p>
     <fieldset className="bouquet-filter-flowers">
       <legend>Tipo de flor</legend>
       <div className="bouquet-filter-chips">
@@ -61,10 +63,24 @@ export function BouquetFilterForm({ options, initial = emptyFilters, onSubmit })
       </div>
     </fieldset>
     {flowers.length > 0 && <div className="bouquet-flower-colors" role="group" aria-label="Color de cada flor elegida">
-      {flowers.map(flower => <ColorField key={flower} label={'Color de ' + filterLabel(flower).toLowerCase()}
+      {flowers.map(flower => <ColorField key={flower} label={'Color preferido de ' + filterLabel(flower).toLowerCase()}
         value={colorForFlower(selected, flower)} shades={options.colorsByFlower.get(flower) || []}
         onChange={shade => setFlowerColor(flower, shade)}/>)}
     </div>}
+    <fieldset className="bouquet-filter-flowers">
+      <legend>Color del envoltorio · Opcional</legend>
+      <div className="bouquet-wrapping-options">
+        {Object.entries(wrappingColors).map(([shade,hex]) => <label key={shade} className="bouquet-wrapping-choice">
+          <input type="radio" className="sr-only" name="envoltorio" value={shade} checked={selected.wrapping===shade} onChange={()=>setSelected(current=>({...current,wrapping:shade}))}/>
+          <span className="bouquet-wrapping-swatch" style={{'--wrapping-color':hex}} aria-hidden="true"/>
+          {filterLabel(shade)}
+        </label>)}
+      </div>
+      <div className="bouquet-wrapping-any">
+        <label><input type="radio" name="envoltorio" checked={!selected.wrapping} onChange={()=>setSelected(current=>({...current,wrapping:''}))}/> Cualquier color</label>
+        <label><input type="radio" name="envoltorio" checked={selected.wrapping==='anthalis'} onChange={()=>setSelected(current=>({...current,wrapping:'anthalis'}))}/> A elección de Anthalis</label>
+      </div>
+    </fieldset>
     <div className="bouquet-filter-actions">
       {(!flowers.length || color) && <ColorField label={flowers.length ? 'Color de alguna flor' : 'Color de la flor'}
         value={color} shades={options.colors} onChange={shade => setSelected(current => ({ ...current, color: shade }))}/>}

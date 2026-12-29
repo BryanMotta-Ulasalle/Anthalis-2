@@ -16,6 +16,8 @@ const colorNames = {
   morada: 'morado', moradas: 'morado', morados: 'morado', naranjas: 'naranja',
 }
 const labelNames = { orquideas: 'Orquídeas', peonias: 'Peonías' }
+export const preferenceColors = ['blanco','rosado','rojo','amarillo','naranja','lila','morado','azul','verde','beige']
+export const wrappingColors = {negro:'#252220', blanco:'#ffffff', rosado:'#e8b6c8', rojo:'#aa2138', beige:'#d7c3a1', lila:'#bca6d0'}
 
 function keyFor(value) {
   const key = String(value ?? '').trim().toLowerCase().normalize('NFD')
@@ -37,7 +39,7 @@ export function filterLabel(key) {
   return Object.hasOwn(labelNames, key) ? labelNames[key] : key.charAt(0).toUpperCase() + key.slice(1).replaceAll('-', ' ')
 }
 
-export function normalizeBouquetFilters({ flowers = [], color = '', flowerColors = {} } = {}) {
+export function normalizeBouquetFilters({ flowers = [], color = '', flowerColors = {}, wrapping = '' } = {}) {
   const selected = [...new Set(flowers.map(flowerKey).filter(Boolean))].sort(collator.compare)
   const shades = new Map(Object.entries(flowerColors).map(([flower, shade]) => [flowerKey(flower), colorKey(shade)]))
   let sharedColor = colorKey(color)
@@ -50,10 +52,11 @@ export function normalizeBouquetFilters({ flowers = [], color = '', flowerColors
     flowers: selected,
     color: sharedColor,
     flowerColors: Object.fromEntries(selected.filter(flower => shades.get(flower)).map(flower => [flower, shades.get(flower)])),
+    ...((Object.hasOwn(wrappingColors,wrapping)||wrapping==='anthalis') ? {wrapping} : {}),
   }
 }
 
-export const hasBouquetFilters = ({ flowers, color }) => flowers.length > 0 || Boolean(color)
+export const hasBouquetFilters = ({ flowers, color, wrapping }) => flowers.length > 0 || Boolean(color) || Boolean(wrapping)
 export const colorForFlower = ({ flowerColors = {} }, flower) => Object.hasOwn(flowerColors, flower) ? flowerColors[flower] : ''
 
 export function bouquetFilterSummary(filters) {
@@ -62,6 +65,7 @@ export function bouquetFilterSummary(filters) {
     return color ? `${filterLabel(flower)} (${filterLabel(color).toLowerCase()})` : filterLabel(flower)
   })
   if (filters.color) labels.push(filterLabel(filters.color))
+  if (filters.wrapping) labels.push(filters.wrapping==='anthalis' ? 'Envoltorio a elección de Anthalis' : 'Envoltorio: '+filterLabel(filters.wrapping).toLowerCase())
   return labels.join(' · ')
 }
 
@@ -109,24 +113,35 @@ export function bouquetOptions(index) {
   }
 }
 
-export function groupBouquets(products, index, filters) {
+export function groupBouquets(products, index, filters, {rank = true} = {}) {
   const { flowers, color } = filters
   const exact = []
   const suggestions = []
+  const alternatives = []
+  const scores = new Map()
   for (const product of products) {
     const composition = index.get(product.id)
-    if (!composition?.size) continue
-    const matchesFlowers = flowers.every(flower => {
-      const shades = composition.get(flower)
-      const shade = colorForFlower(filters, flower)
-      return shades && (!shade || shades.has(shade))
-    })
-    if (!matchesFlowers) continue
-    const selectedFlowers = flowers.length ? flowers : [...composition.keys()]
-    if (color && !selectedFlowers.some(flower => composition.get(flower).has(color))) continue
-    const hasAdditionalFlowers = flowers.length > 0 && composition.size > flowers.length
-    if (hasAdditionalFlowers) suggestions.push(product)
-    else exact.push(product)
+    // El índice también delimita la visibilidad y disponibilidad: nunca se relajan.
+    if (!composition || product.visible === 'NO' || product.disponible === 'NO') continue
+    const matched = flowers.filter(flower => composition.has(flower))
+    const preferredColors = matched.filter(flower => {
+      const shade = colorForFlower(filters,flower)
+      return shade && composition.get(flower).has(shade)
+    }).length
+    const sharedColor = color && [...composition.values()].some(shades => shades.has(color)) ? 1 : 0
+    const wrappingMatch = filters.wrapping && filters.wrapping !== 'anthalis'
+      && String(product.color_envoltorio ?? '').split(/[,|]/).some(shade => colorKey(shade) === filters.wrapping) ? 1 : 0
+    scores.set(product.id,[matched.length,preferredColors,sharedColor,wrappingMatch])
+    if (!flowers.length || matched.length === flowers.length) exact.push(product)
+    else if (matched.length) suggestions.push(product)
+    else alternatives.push(product)
   }
-  return { exact, suggestions }
+  const byPreference = (a,b) => {
+    const x=scores.get(a.id), y=scores.get(b.id)
+    for(let i=0;i<x.length;i++) if(x[i]!==y[i]) return y[i]-x[i]
+    return 0
+  }
+  if (rank) { exact.sort(byPreference); suggestions.sort(byPreference); alternatives.sort(byPreference) }
+  // Las alternativas sin flores coincidentes solo aparecen si no hubo ninguna coincidencia.
+  return { exact, suggestions, alternatives:exact.length || suggestions.length ? [] : alternatives }
 }

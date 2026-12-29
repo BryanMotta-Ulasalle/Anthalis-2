@@ -33,6 +33,14 @@
 .bouquet-search-panel > a { justify-self: start; }
 
 .bouquet-filter { display: grid; gap: 14px; min-width: 0; }
+.bouquet-preference-note { color: var(--bouquet-muted); font-size: 13px; line-height: 1.6; }
+.bouquet-wrapping-options { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.bouquet-wrapping-choice { display: grid; justify-items: center; gap: 5px; min-width: 44px; cursor: pointer; font-size: 13px; color: var(--bouquet-fg); }
+.bouquet-wrapping-swatch { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--bouquet-line); background: var(--wrapping-color); }
+.bouquet-wrapping-choice:has(input:checked) .bouquet-wrapping-swatch { outline: 2px solid var(--bouquet-fg); outline-offset: 3px; }
+.bouquet-wrapping-choice:has(input:focus-visible) { outline: 2px solid var(--gold-deep); outline-offset: 5px; border-radius: 3px; }
+.bouquet-wrapping-any { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 12px; font-size: 13px; color: var(--bouquet-muted); }
+.bouquet-wrapping-any label { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; cursor: pointer; }
 .bouquet-filter-flowers { min-width: 0; margin: 0; padding: 0; border: 0; }
 .bouquet-filter-flowers legend, .bouquet-filter-color {
   color: var(--bouquet-fg);
@@ -111,6 +119,7 @@
 .catalog-bouquet-form .bouquet-filter { max-width: 620px; }
 .bouquet-results { padding-block: 24px 10px; }
 .bouquet-results section + section { margin-top: 38px; padding-top: 23px; border-top: 1px solid var(--night-line); }
+.bouquet-results > p + section { margin-top: 20px; }
 .bouquet-results h3 { font: 400 clamp(24px, 3vw, 34px)/1.2 var(--f-carve); color: var(--on-night); }
 .bouquet-results-note { color: var(--on-night-soft); font-size: 14px; margin-top: 8px; }
 .bouquet-results .pieces-flat { padding-top: 17px; }
