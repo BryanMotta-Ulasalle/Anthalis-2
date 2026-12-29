@@ -1,6 +1,7 @@
 import { backup } from '../config/data.js'
 import { sources, refreshMs, timeoutMs } from '../config/site.js'
 import { cloudinaryImageUrl } from './imageSource.js'
+import {customizationFields,validateCustomizationFields} from '../config/customizationFields.js'
 
 export const money = cents => new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' }).format(cents / 100)
 export function whatsappLink(phone, message) {
@@ -26,7 +27,7 @@ export function priceCents(value) {
   const [whole, decimal = ''] = text.split(/[.,]/)
   return Number(whole) * 100 + Number(decimal.padEnd(2, '0'))
 }
-const productDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:'', flores_y_colores:'', orden_destacados:'', premium:'', buchon:'', color_envoltorio:''}
+const productDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:'', flores_y_colores:'', orden_destacados:'', premium:'', buchon:'', color_envoltorio:'',...customizationFields}
 const categoryDefaults = {descripcion:''}
 const sectionDefaults = section => section === 'productos' ? productDefaults : section === 'categorias' ? categoryDefaults : {}
 // Estas pestañas de texto no dependen de la versión del catálogo de productos.
@@ -47,6 +48,7 @@ export function validateSection(section, rows) {
     if (!row.catalogo && legacyTextSection(section)) row.catalogo='2027'
     if (row.catalogo !== '2027') throw Error('La hoja corresponde a otro catálogo')
     if (section === 'productos') {
+      validateCustomizationFields(row)
       for (const key of ['mas_vendido','novedad','en_oferta']) row[key] = row[key].toUpperCase() === 'SI' ? 'SI' : 'NO'
       for (const key of ['premium','buchon']) {
         row[key] = row[key].toUpperCase()

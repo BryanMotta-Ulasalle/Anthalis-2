@@ -115,8 +115,8 @@ export default function Catalog({products, categories, order, route, compactHead
       </div>
     </div>
 
+    <div className="wrap catalog-design-callout"><CustomBouquet key={route.key} preferences={bouquet}/></div>
     {recommendations ? <div className="wrap bouquet-results">
-      <CustomBouquet key={route.key} preferences={bouquet}/>
       <section aria-labelledby="bouquet-recommendations-title">
         <h2 id="bouquet-recommendations-title">Ramos recomendados</h2>
         <p className="bouquet-results-note">Encuentra las opciones que más se acercan a tu búsqueda, ordenadas de mayor a menor coincidencia. Los colores y la disponibilidad se confirman con Anthalis.</p>

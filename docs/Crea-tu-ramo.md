@@ -1,45 +1,68 @@
-# Base de «Crea tu ramo»
+# Diseña tu ramo
 
-La sección está temporalmente oculta por decisión del usuario. Su código y configuración se conservan. Para volver a mostrarla junto con su enlace del menú, cambiar `enabled: false` a `enabled: true` en `src/config/bouquet.js`.
+El bloque aparece después de los filtros del catálogo y antes de los ramos
+recomendados. También está disponible al explorar el catálogo sin preferencias.
+No requiere columnas nuevas de Google Sheets, servidor ni dependencias nuevas.
 
-Sección local del catálogo nuevo, accesible desde el menú y situada después del catálogo. Conserva React, Vite, las fuentes y el diseño de Anthalis. No requiere dependencias nuevas, backend ni cambios en Google Sheets. No almacena ni registra pedidos.
+## Flujo vigente
 
-## Propuesta para conversar con Anthalis
+Cinco pasos cortos y un resumen final:
 
-La configuración está reunida en `src/config/bouquet.js`. Estos valores son ilustrativos, no tarifas aprobadas:
+1. **Flores y presupuesto.** Recupera tipos y colores elegidos en el buscador,
+   incluidos los que no forman parte de las doce variedades base. Permite elegir
+   varias flores, cambiar su color y pedir cantidades enteras opcionales. Otra
+   flor se puede detallar ahora o por WhatsApp. Se puede delegar toda la
+   composición o cada cantidad a Anthalis. Presupuesto aproximado positivo en
+   soles, o consultar opciones y precios sin indicar un monto.
+2. **Estilo y colores.** Redondo, Frontal o a elección de Anthalis. Envoltorio
+   independiente del lazo, con muestras seleccionables. Otro color de envoltorio
+   abre un campo de texto.
+3. **Complementos.** Cinta, corona y mariposas desmarcadas inicialmente. Al
+   activarlas aparecen sus colores. La frase de la cinta se coordina por WhatsApp.
+   Chocolates y peluche son una sección aparte; al seleccionarlos se elige su
+   presentación integrada o separada, con fotos referenciales.
+4. **Tu idea.** Indicaciones y una imagen opcional JPG, PNG o WebP de hasta 10 MB.
+   Se previsualiza con una URL local que se libera al sustituirla o desmontar el
+   componente. No se sube a ningún servidor ni se incluye una URL local en el
+   mensaje. Se recuerda adjuntar el archivo directamente en WhatsApp.
+5. **Dedicatoria.** Sí/No; tarjeta A7 incluida (45 palabras) o carta A4 con costo
+   adicional aprobado de S/ 1.00 (250 palabras). Contador en vivo, bloqueo por
+   límite y cambio de tarjeta a carta conservando el texto. Al elegir No el texto
+   queda conservado en el borrador pero no se envía.
 
-- Cuatro tamaños: S, M, L y XL, con anchos aproximados de 25, 35, 45 y 55 cm.
-- Tres estilos: De temporada, Especial y De autor. No se prometen especies ni porcentajes de flores premium.
-- Doce rangos de presupuesto, uno por combinación de tamaño y estilo.
-- Ocho colores y tres paletas; selección de hasta cinco colores.
-- Delivery o recojo por coordinar. Fecha deseada opcional, sin confirmar disponibilidad.
-- Dedicatoria y preferencias. La foto de inspiración se adjunta manualmente en WhatsApp.
+Solicitar cotización muestra un resumen de todas las preferencias. Cada sección
+permite modificarla y volver directamente al resumen con Actualizar resumen.
+El cliente abre el WhatsApp comercial desde ese resumen; la web prepara el
+mensaje y el cliente lo envía. Extras, cantidades, colores, modelos e integración
+se confirman durante la cotización.
 
-El resumen se actualiza al elegir opciones. Cambiar tamaño o estilo conserva el presupuesto si cabe en el nuevo rango; si no cabe, lo ajusta al límite más próximo. Los montos inválidos y las fechas pasadas impiden continuar. Revisar la propuesta muestra el mensaje antes de abrir WhatsApp; no envía mensajes automáticamente. Cambiar una opción vuelve a requerir revisión.
+El estado se conserva al retroceder, modificar el resumen, alternar opciones y
+cerrar/reabrir el formulario en la misma página. No se guarda en almacenamiento
+persistente: recargar o cambiar la búsqueda empieza un nuevo borrador. Las
+opciones desactivadas conservan sus valores para recuperarlos al reactivarlas,
+pero se omiten del mensaje.
 
-El ramo personalizado se consulta por separado del pedido de productos del catálogo. No modifica su contador ni su subtotal. Las selecciones duran mientras la página permanece abierta; no se guardan al recargar.
+No determina talla, volumen, precio del ramo ni subtotal. El costo de la carta se
+informa por separado; nunca se suma automáticamente al presupuesto. No añade
+productos al pedido ni cambia cantidades del carrito.
 
-## Qué editar cuando el negocio responda
+## Código y fotografías
 
-1. `sizes`: identificador estable, nombre, letra y ancho aproximado.
-2. `categories`: identificador estable, nombre y descripción.
-3. `ranges`: actualizar cada combinación con `[mínimo, máximo]` en soles. Si se añade un tamaño o estilo, añadir también sus rangos.
-4. `colors`, `palettes` y `maxColors`: opciones disponibles. Cada color de paleta debe existir en `colors`.
-5. `deliveryModes` y `conditions`: modalidades y condiciones comerciales aprobadas.
-6. Mantener `status: 'propuesta'` hasta aprobar todas las opciones. Cambiar a `'confirmado'` retira el aviso de propuesta de la sección y del mensaje; la confirmación final por WhatsApp se mantiene.
+- src/features/bouquet/BouquetDesigner.jsx: formulario y resumen.
+- designerModel.js: variedades, colores, estado inicial, validación y mensaje.
+- designerReferences.js: referencias y créditos. Reutiliza fotografías del
+  catálogo nuevo para cinta, corona, mariposas y regalos integrados. Los estilos
+  y el peluche separado usan fotografías reales de Pexels (licencia Pexels).
+  La caja de chocolates usa ChocolateBox.JPG de Vicki Nunn, en dominio público,
+  desde Wikimedia Commons. Fuentes enlazadas en el formulario. No se generaron
+  imágenes nuevas. Las referencias externas dependen de sus servidores.
+- designer.css: adaptación móvil con colores y fuentes existentes.
+- tests/designer.test.js: preferencias, validación, dedicatoria, extras y mensaje.
 
-Los nombres y medidas de los tamaños, rangos y estilos del configurador son independientes de las tallas y precios reales del catálogo. La hoja conserva su estructura actual.
+Para sustituir una referencia por una fotografía propia, cambiar src, alt,
+source y credit de su entrada. Evitar fotos con datos privados legibles.
+Las imágenes describen la presentación; no anuncian modelos disponibles.
 
-## Preguntas para el negocio
-
-- ¿Qué tamaños y medidas aproximadas pueden elaborar?
-- ¿Qué incluye cada estilo y qué flores se pueden solicitar o sustituir?
-- ¿Qué rango de presupuesto corresponde a cada combinación?
-- ¿Qué colores y envolturas están disponibles? ¿Cuántos se pueden combinar?
-- ¿Con cuánta anticipación debe solicitarse y qué fechas deben consultarse?
-- ¿Cómo se coordinan recojo, zonas y costo de delivery?
-- ¿Qué incluye el presupuesto y qué condiciones deben explicarse al cliente?
-
-## Verificación de esta base
-
-Diez pruebas aprobadas y compilación de producción correcta. Se revisó la sección en navegador en escritorio y en anchos de 390 y 320 px, sin desbordamiento horizontal en la sección. Se comprobó el menú móvil, el ajuste de rangos, una paleta, el bloqueo de presupuesto fuera de rango y la revisión del mensaje con dedicatoria y destino comercial. No se envió ningún mensaje ni se publicó la web.
+Personalizar este ramo mantiene su formulario independiente con un producto de
+referencia. El configurador antiguo BouquetBuilder sigue desactivado mediante
+src/config/bouquet.js; sus tallas y rangos no se usan en el nuevo flujo.

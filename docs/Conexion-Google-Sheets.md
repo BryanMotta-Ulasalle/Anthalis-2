@@ -1,5 +1,11 @@
 # Conexión Google Sheets de Anthalis
 
+> Personalización de productos: los atributos originales admiten columnas
+> opcionales de flores/cantidades, estilo, lazo, complementos y regalos.
+> Consultar [Personaliza-tu-ramo.md](Personaliza-tu-ramo.md) para nombres, formatos
+> y prioridad de los datos. No es necesario cambiar la estructura actual para
+> conservar la compatibilidad.
+
 > Actualización del 23/12/2026: el catálogo 2027 sustituye el respaldo inicial descrito abajo. Consultar [Catalogo-2027.md](Catalogo-2027.md) y la guía de la plantilla entregada para copiar las siete pestañas actuales. Las verificaciones de 21 productos al final de este documento son históricas.
 
 Las seis secciones se leen de la publicación CSV facilitada por el usuario.

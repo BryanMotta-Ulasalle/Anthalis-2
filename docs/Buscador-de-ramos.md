@@ -57,11 +57,14 @@ el catálogo y detallarlas en «Colores y preferencias» del pedido.
 
 ## Diseña tu ramo
 
-El bloque «¿Tienes un ramo en mente?» aparece sobre la lista de recomendaciones.
-Su botón abre un diálogo con las preferencias de la búsqueda ya rellenadas y
-editables. Permite añadir una idea, presupuesto orientativo opcional y fecha
-deseada. El presupuesto lo escribe el visitante; no se sugieren tarifas,
-rangos comerciales, medidas ni composiciones garantizadas.
+El bloque «¿Tienes un ramo en mente?» aparece después de los filtros y antes de
+los ramos recomendados. También está disponible sin preferencias de búsqueda.
+Su botón abre un formulario de cinco pasos con flores y colores recuperados del
+buscador, editables y ampliables. Incluye cantidades opcionales, presupuesto,
+estilo, envoltorio, lazo, complementos, regalos, imagen local y dedicatoria.
+El presupuesto lo escribe el visitante o se deja por consultar; no se determina
+talla ni precio del ramo. La carta A4 informa únicamente su adicional aprobado
+de S/ 1.00. El flujo completo se documenta en `docs/Crea-tu-ramo.md`.
 
 La solicitud se revisa en pantalla antes de ofrecer el enlace al WhatsApp oficial.
 El visitante la envía personalmente. No se registra un pedido ni se confirma
@@ -75,15 +78,20 @@ esos datos ilustrativos. La hoja publicada no se modifica.
 ## Personalizar este ramo
 
 Las tarjetas del catálogo, recomendaciones y Ramos destacados incluyen un botón
-«Personalizar este ramo» debajo de «Añadir al pedido». Abre el mismo diálogo de
-cotización, mostrando foto, nombre y composición del producto original.
-En recomendaciones también recupera las preferencias de la búsqueda.
+«Personalizar este ramo» debajo de «Añadir al pedido». Abre un diálogo independiente
+de cotización, mostrando foto, nombre y composición del producto original.
+La personalización parte de los atributos del producto; las preferencias de la
+búsqueda no sustituyen las características originales.
 
-Es obligatorio indicar qué cambios se desean. El mensaje distingue esta consulta
-de un diseño desde cero e incluye nombre, código, ID y composición de referencia,
-además de los cambios solicitados. No utiliza el precio del catálogo como precio
-de la personalización. La disponibilidad y el importe se coordinan con Anthalis.
+El formulario empieza por un presupuesto libre y permite conservar o modificar
+flores, estilo, envoltorio y lazo. Identifica complementos y regalos incluidos y
+distingue mantener, modificar, retirar y añadir. Comparte los controles de imagen
+y dedicatoria con Diseña tu ramo. El mensaje incluye nombre, código, ID, referencia
+y cambios solicitados, después de un resumen editable. La disponibilidad y el
+importe se coordinan con Anthalis.
 
 Personalizar no añade el ramo al pedido ni cambia sus cantidades. «Añadir al
 pedido» mantiene el diseño original; «Diseña tu ramo» prepara una idea desde cero.
-No se necesitan columnas nuevas en Google Sheets.
+Las columnas opcionales para completar los atributos originales se documentan
+en [Personaliza-tu-ramo.md](Personaliza-tu-ramo.md). La hoja actual sigue siendo
+compatible y los datos faltantes no se inventan.
