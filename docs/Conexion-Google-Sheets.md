@@ -37,7 +37,7 @@ En `productos`, agrega una columna al final y escribe `flores_y_colores` en la f
 
 - Separa los tipos de flor con `|`. Si una flor tiene varios colores, sepáralos con comas, como `Rosas: blanco, rosado`.
 - Si el color se coordina con el cliente, escribe solo la flor, como `Tulipanes`. El color corresponde a la flor, no al papel ni al lazo.
-- Cada flor elegida tiene su propio selector de color preferido. Los colores de flores y envoltorio no excluyen productos. Se muestran ramos con todas las flores elegidas y también coincidencias parciales. Si ninguna flor coincide, se ofrecen alternativas identificadas como tales. Consulta [Buscador-de-ramos.md](Buscador-de-ramos.md).
+- Cada flor elegida tiene su propio selector de color preferido. Los colores de flores y envoltorio no excluyen productos. En «Ramos recomendados», los resultados llevan «Coincidencia exacta», «Búsqueda similar» o «Coincidencia mínima». Si ninguna flor coincide, se ofrecen alternativas identificadas como «Otra opción». Consulta [Buscador-de-ramos.md](Buscador-de-ramos.md).
 - La columna es opcional. Con una celda vacía, los arreglos iniciales que conservan su foto y descripción usan una clasificación local. Completa la columna para que los arreglos nuevos o actualizados participen en el buscador.
 
 La columna opcional `color_envoltorio` describe el envoltorio de referencia de la

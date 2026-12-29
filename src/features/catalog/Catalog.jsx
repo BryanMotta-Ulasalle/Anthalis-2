@@ -8,13 +8,14 @@ import ProductLabels from '../../components/ProductLabels.jsx'
 import {hasOffer} from '../../utils/pricing.js'
 import {requiresQuote} from '../../utils/presentation.js'
 import PriceSort from '../../components/PriceSort.jsx'
+import CustomBouquet from '../bouquet/CustomBouquet.jsx'
 import {tallaText} from './Facade.jsx'
 import { BouquetFilterForm } from '../bouquet-search/BouquetSearch.jsx'
-import { bouquetFilterSummary, bouquetOptions, groupBouquets, hasBouquetFilters, indexBouquets } from '../bouquet-search/flowerFilters.js'
+import { bouquetFilterSummary, bouquetOptions, recommendBouquets, hasBouquetFilters, indexBouquets } from '../bouquet-search/flowerFilters.js'
 import { bouquetSearchUrl, collectionUrl, navigate } from '../../utils/navigation.js'
 import './catalog-tools.css'
 
-export function Piece({p, order, Heading = 'h4', style, texture, lead}) {
+export function Piece({p, order, Heading = 'h4', style, texture, lead, match}) {
   const q = order.quantities[p.id] || 0
   return <li className={'piece' + (style ? ' piece-tinted' : '') + (lead ? ' piece-lead' : '')} style={style} data-texture={texture || undefined} data-lit={q > 0 || undefined}>
     <div className="piece-frame">
@@ -23,6 +24,10 @@ export function Piece({p, order, Heading = 'h4', style, texture, lead}) {
     </div>
     <ProductLabels product={p}/>
     <Heading className="piece-name">{p.nombre}</Heading>
+    {match && <div className="piece-recommendation">
+      <span className={'recommendation-label recommendation-label--'+match.kind}>{match.label}</span>
+      {match.kind==='minimal' && match.total>1 && <small>{match.matched} de {match.total} flores elegidas</small>}
+    </div>}
     <p className="piece-desc">{p.descripcion}</p>
     <div className="piece-foot">
       {!requiresQuote(p) && <p className="piece-price"><ProductPrice product={p}/></p>}
@@ -46,12 +51,9 @@ export default function Catalog({products, categories, order, route, compactHead
   const flowerOptions = useMemo(() => bouquetOptions(bouquetIndex), [bouquetIndex])
   const filtered = useMemo(() => products
     .filter(p => (active === 'todos' || p.categoria === active) && (p.nombre + ' ' + p.descripcion + ' ' + p.talla).toLocaleLowerCase('es').includes(needle))
-    .sort(priceComparator(sort)), [products, active, needle, sort])
-  const bouquets = bouquetActive ? groupBouquets(filtered, bouquetIndex, bouquet, {rank:sort==='destacados'}) : null
-  const count = bouquets ? bouquets.exact.length + bouquets.suggestions.length + bouquets.alternatives.length : filtered.length
-  const countLabel = bouquets
-    ? !bouquet.flowers.length ? `${count} ideas para tus preferencias` : bouquets.alternatives.length ? `${bouquets.alternatives.length} alternativas para explorar` : `${bouquets.exact.length} con todas tus flores · ${bouquets.suggestions.length} coincidencias parciales`
-    : ''
+    .sort(priceComparator(bouquetActive?'destacados':sort)), [products, active, needle, sort, bouquetActive])
+  const recommendations = bouquetActive ? recommendBouquets(filtered, bouquetIndex, bouquet) : null
+  const count = recommendations ? recommendations.length : filtered.length
   const grouped = sort === 'destacados' && !needle && !bouquetActive
   const bands = grouped ? categories
     .map((c, i) => ({c, i, items: filtered.filter(p => p.categoria === c.id)}))
@@ -72,11 +74,11 @@ export default function Catalog({products, categories, order, route, compactHead
   }
 
   return <section id="coleccion" className="catalog" aria-labelledby={compactHeading ? 'collections-title' : 'catalogo-title'}>
-    {!compactHeading && <div className="wrap catalog-head">
+    {!compactHeading && !bouquetActive && <div className="wrap catalog-head">
       <h2 id="catalogo-title">Nuestras <span className="script">colecciones</span></h2>
       <p>{categories.length} colecciones y {products.length} arreglos. Cada diseño admite cambiar colores según la flor de temporada.</p>
     </div>}
-    <div className="catalog-tools">
+    {!bouquetActive && <div className="catalog-tools">
       <div className="wrap">
         <div className="tools-row">
           <div className="catalog-selectors">
@@ -88,9 +90,8 @@ export default function Catalog({products, categories, order, route, compactHead
           <p>Resultados para «{query}»</p>
           <button type="button" className="text-link" onClick={() => navigate(bouquetActive ? bouquetSearchUrl(bouquet, {collection:active}) : collectionUrl(active))}>Quitar búsqueda</button>
         </div>}
-        {bouquets && <p className="tools-count" aria-live="polite">{countLabel}</p>}
       </div>
-    </div>
+    </div>}
 
     <div id="filtros-ramos" className="wrap catalog-bouquet-tools">
       {(flowerOptions.flowers.length > 0 || bouquetActive) && <div className="catalog-bouquet-bar">
@@ -104,28 +105,23 @@ export default function Catalog({products, categories, order, route, compactHead
           <button type="button" className="text-link" onClick={() => applyFlowers({})}>Quitar preferencias</button>
         </div>}
       </div>}
+      {bouquetActive && (active!=='todos' || needle) && <div className="catalog-preference-context">
+        {active!=='todos' && <p>Colección: {categories.find(category=>category.id===active)?.nombre}. <button type="button" className="text-link" onClick={()=>setSelected('todos')}>Buscar en todas</button></p>}
+        {needle && <p>Búsqueda: «{query}». <button type="button" className="text-link" onClick={()=>navigate(bouquetSearchUrl(bouquet,{collection:active}))}>Quitar búsqueda</button></p>}
+      </div>}
       <div id="catalog-bouquet-form" className="catalog-bouquet-form" hidden={!editingFlowers}>
         {editingFlowers && <BouquetFilterForm options={flowerOptions} initial={bouquet} onSubmit={applyFlowers}/>}
       </div>
     </div>
 
-    {bouquets ? count > 0 && <div className="wrap bouquet-results">
-      <p className="bouquet-results-note">Los colores de flores y envoltorio se coordinan con Anthalis según disponibilidad; no limitan los resultados.</p>
-      {bouquets.exact.length > 0 && <section aria-labelledby="bouquet-matches-title">
-        <h3 id="bouquet-matches-title">{bouquet.flowers.length ? 'Con todas tus flores' : 'Ramos para ti'}</h3>
-        <p className="bouquet-results-note">{bouquet.flowers.length ? 'Incluyen todas las flores elegidas y pueden incorporar otras.' : 'Estas son ideas para tus preferencias de color.'}</p>
-        <CatalogPieces products={bouquets.exact} categories={categories} order={order} Heading="h4"/>
-      </section>}
-      {bouquets.suggestions.length > 0 && <section aria-labelledby="bouquet-suggestions-title">
-        <h3 id="bouquet-suggestions-title">Con algunas de tus flores</h3>
-        <p className="bouquet-results-note">Comparten al menos una flor con tu selección. Mostramos primero los que más se acercan al elegir Destacados.</p>
-        <CatalogPieces products={bouquets.suggestions} categories={categories} order={order} Heading="h4"/>
-      </section>}
-      {bouquets.alternatives.length > 0 && <section aria-labelledby="bouquet-alternatives-title">
-        <h3 id="bouquet-alternatives-title">Otras ideas para ti</h3>
-        <p className="bouquet-results-note">No encontramos flores coincidentes con tu selección. Estos ramos son alternativas para explorar; consulta si es posible adaptar un diseño.</p>
-        <CatalogPieces products={bouquets.alternatives} categories={categories} order={order} Heading="h4"/>
-      </section>}
+    {recommendations ? <div className="wrap bouquet-results">
+      <CustomBouquet key={route.key} preferences={bouquet}/>
+      <section aria-labelledby="bouquet-recommendations-title">
+        <h2 id="bouquet-recommendations-title">Ramos recomendados</h2>
+        <p className="bouquet-results-note">Encuentra las opciones que más se acercan a tu búsqueda, ordenadas de mayor a menor coincidencia. Los colores y la disponibilidad se confirman con Anthalis.</p>
+        {recommendations[0]?.kind==='alternative' && <p className="bouquet-results-note" role="status">Ningún ramo coincide con las flores elegidas. Estas son otras opciones para explorar o consultar una adaptación.</p>}
+        {count>0 && <CatalogPieces products={recommendations.map(item=>item.product)} categories={categories} order={order} Heading="h3" matches={recommendations}/>}
+      </section>
     </div> : grouped ? bands.map(({c, i, items}) => <CollectionBand key={c.id} c={c} i={i} items={items} order={order}/>)
       : count > 0 && <div className="wrap"><CatalogPieces products={filtered} categories={categories} order={order} Heading="h3"/></div>}
 
@@ -138,10 +134,11 @@ export default function Catalog({products, categories, order, route, compactHead
   </section>
 }
 
-function CatalogPieces({ products, categories, order, Heading }) {
+function CatalogPieces({ products, categories, order, Heading, matches=[] }) {
+  const matchById=new Map(matches.map(match=>[match.product.id,match]))
   return <ul className="pieces pieces-flat">{products.map(product => {
     const index = categories.findIndex(category => category.id === product.categoria)
-    return <Piece key={product.id} p={product} order={order} Heading={Heading}
+    return <Piece key={product.id} p={product} order={order} Heading={Heading} match={matchById.get(product.id)}
       style={collectionStyle(product.categoria, index)} texture={collectionTexture(product.categoria, index)}/>
   })}</ul>
 }

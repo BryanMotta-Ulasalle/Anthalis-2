@@ -145,3 +145,32 @@ export function groupBouquets(products, index, filters, {rank = true} = {}) {
   // Las alternativas sin flores coincidentes solo aparecen si no hubo ninguna coincidencia.
   return { exact, suggestions, alternatives:exact.length || suggestions.length ? [] : alternatives }
 }
+
+export const recommendationLabels = {
+  exact: 'Coincidencia exacta',
+  similar: 'Búsqueda similar',
+  minimal: 'Coincidencia mínima',
+  alternative: 'Otra opción',
+}
+
+export function recommendBouquets(products, index, filters) {
+  const groups = groupBouquets(products,index,filters)
+  const recommendations = [...groups.exact,...groups.suggestions,...groups.alternatives].map(product => {
+    const composition=index.get(product.id)
+    const matched=filters.flowers.filter(flower=>composition.has(flower)).length
+    const allFlowers=matched===filters.flowers.length
+    const flowerColorsMatch=filters.flowers.every(flower=>{
+      const shade=colorForFlower(filters,flower)
+      return !shade || composition.get(flower)?.has(shade)
+    })
+    const sharedColorMatches=!filters.color || [...composition.values()].some(shades=>shades.has(filters.color))
+    const wrappingMatches=!filters.wrapping || filters.wrapping==='anthalis'
+      || String(product.color_envoltorio ?? '').split(/[,|]/).some(shade=>colorKey(shade)===filters.wrapping)
+    const kind=allFlowers
+      ? flowerColorsMatch && sharedColorMatches && wrappingMatches ? 'exact' : 'similar'
+      : matched ? 'minimal' : 'alternative'
+    return {product,kind,matched,total:filters.flowers.length,label:recommendationLabels[kind]}
+  })
+  const priority={exact:0,similar:1,minimal:2,alternative:3}
+  return recommendations.sort((a,b)=>priority[a.kind]-priority[b.kind] || b.matched-a.matched)
+}

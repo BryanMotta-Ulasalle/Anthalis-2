@@ -5,17 +5,24 @@ opciones cercanas; los colores no funcionan como filtros excluyentes.
 
 ## Resultados
 
-- **Con todas tus flores:** contiene todos los tipos elegidos, aunque incorpore
-  otras flores. Puede tener colores distintos o desconocidos.
-- **Con algunas de tus flores:** comparte al menos un tipo de flor elegido.
-- **Otras ideas para ti:** aparece únicamente si no hay ninguna coincidencia
-  de flores. Se avisa que son alternativas sin coincidencia, por adaptar si el
-  negocio confirma que es posible.
+- Todos los resultados se reúnen en **Ramos recomendados**, sin separar
+  coincidencias y sugerencias en secciones.
+- **Coincidencia exacta:** incluye todas las flores y cumple los colores de flor
+  y envoltorio que se hayan elegido. Colores desconocidos nunca se dan por
+  coincidentes. «Cualquier color» y «A elección de Anthalis» no exigen un color.
+- **Búsqueda similar:** incluye todas las flores, pero no se confirma alguno de
+  los colores preferidos de flores o envoltorio.
+- **Coincidencia mínima:** incluye al menos una flor, pero no todas. Si se
+  eligieron tres y coinciden dos, sigue siendo parcial y muestra «2 de 3 flores
+  elegidas» para evitar confundirla con una búsqueda de todas las flores.
+- **Otra opción:** se utiliza únicamente si no hay ninguna coincidencia de
+  flores. Se avisa que son alternativas, por adaptar si el negocio lo confirma.
 
-Con «Destacados», cada grupo se ordena por número de flores coincidentes, después
-por coincidencias de color de cada flor, color general y envoltorio, en ese orden.
-Los empates conservan el orden manual existente del catálogo. Al elegir menor o
-mayor precio se respeta ese orden dentro de cada grupo.
+El orden de las etiquetas es exacta → similar → mínima → otra opción. Dentro
+de cada nivel se prioriza el número de flores coincidentes y después los colores
+de flores y envoltorio. Los empates conservan el orden manual del catálogo.
+En esta vista se ocultan la introducción general del catálogo y los selectores
+de colección y ordenar. La vista normal de colecciones conserva sus controles.
 
 Ejemplo: Anturios + Rosas puede recomendar Anturios + Gerberas como coincidencia
 parcial. Un ramo con todas las flores pero distinto color aparece antes que uno
@@ -48,5 +55,19 @@ el catálogo y detallarlas en «Colores y preferencias» del pedido.
   colores. La ausencia de `color_envoltorio` es compatible con la hoja actual y
   con la caché existente.
 
-Esta implementación no modifica la hoja publicada, el pedido ni el mensaje de
-WhatsApp automáticamente. La selección final se coordina con el negocio.
+## Diseña tu ramo
+
+El bloque «¿Tienes un ramo en mente?» aparece sobre la lista de recomendaciones.
+Su botón abre un diálogo con las preferencias de la búsqueda ya rellenadas y
+editables. Permite añadir una idea, presupuesto orientativo opcional y fecha
+deseada. El presupuesto lo escribe el visitante; no se sugieren tarifas,
+rangos comerciales, medidas ni composiciones garantizadas.
+
+La solicitud se revisa en pantalla antes de ofrecer el enlace al WhatsApp oficial.
+El visitante la envía personalmente. No se registra un pedido ni se confirma
+precio, fecha o disponibilidad automáticamente. Escape y el botón de cierre
+devuelven el foco al disparador; el fondo queda bloqueado mientras está abierto.
+
+El antiguo configurador de `bouquetConfig`, que conserva propuestas de medidas
+y rangos, sigue desactivado. El nuevo bloque es una consulta de cotización sin
+esos datos ilustrativos. La hoja publicada no se modifica.

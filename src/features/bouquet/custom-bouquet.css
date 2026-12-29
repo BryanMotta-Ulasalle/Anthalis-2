@@ -1,0 +1,17 @@
+.custom-bouquet-callout{display:grid;gap:14px;margin-bottom:30px;padding:clamp(20px,4vw,34px);border:1px solid var(--gold-deep);border-radius:8px;background:var(--night-2)}
+.custom-bouquet-callout h2{font-size:clamp(24px,4vw,34px);font-weight:600;line-height:1.25;color:var(--on-night)}
+.custom-bouquet-callout p{color:var(--on-night-soft);max-width:65ch}
+.custom-bouquet-start{justify-content:center;background:var(--gold);color:var(--night);width:100%;min-height:48px;gap:12px}
+.custom-bouquet-start:hover{background:var(--gold-hi)}
+.custom-bouquet-start:disabled{opacity:.5;cursor:not-allowed}
+.custom-bouquet-dialog{margin:auto;width:min(600px,calc(100% - 28px));max-height:88dvh;overflow-y:auto;padding:clamp(18px,4vw,30px);border:1px solid var(--gold-deep);border-radius:8px;background:var(--night-2);color:var(--on-night);overscroll-behavior:contain}
+.custom-bouquet-dialog::backdrop{background:#000b}
+.custom-bouquet-dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.custom-bouquet-dialog h2{font:400 28px/1.2 var(--f-carve)}
+.custom-bouquet-dialog .icon-button{color:var(--on-night);flex-shrink:0}
+.custom-bouquet-dialog p{font-size:14px;color:var(--on-night-soft);line-height:1.6}
+.custom-bouquet-dialog form,.custom-bouquet-review{display:grid;gap:16px;margin-top:22px}
+.custom-bouquet-dialog label{display:grid;gap:8px;font-size:14px}
+.custom-bouquet-dialog textarea,.custom-bouquet-dialog input{width:100%;min-width:0;padding:11px;border:1px solid var(--night-line);border-radius:3px;background:var(--night);color:var(--on-night);font-size:16px;resize:vertical}
+.custom-bouquet-dialog input{min-height:46px}
+.custom-bouquet-review{padding-top:20px;border-top:1px solid var(--night-line)}

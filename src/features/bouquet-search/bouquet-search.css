@@ -121,6 +121,19 @@
 .bouquet-results section + section { margin-top: 38px; padding-top: 23px; border-top: 1px solid var(--night-line); }
 .bouquet-results > p + section { margin-top: 20px; }
 .bouquet-results h3 { font: 400 clamp(24px, 3vw, 34px)/1.2 var(--f-carve); color: var(--on-night); }
+.bouquet-results #bouquet-recommendations-title { font-size:clamp(26px,4vw,38px);line-height:1.25;font-weight:600;color:var(--on-night); }
+.bouquet-results .piece-name { font:400 17px/1.25 var(--f-carve);color:var(--c-ink); }
+.piece-recommendation { display:grid;justify-items:start;gap:5px; }
+.piece-recommendation small { font-size:12px;color:var(--c-soft); }
+.recommendation-label { display:inline-block;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;line-height:1.4; }
+.recommendation-label--exact { background:#d9ead5;color:#205631; }
+.recommendation-label--similar { background:#f4e2bb;color:#71440e; }
+.recommendation-label--minimal { background:#e5e1ed;color:#51406e; }
+.recommendation-label--alternative { background:#e7e0d6;color:#514638; }
+.catalog-preference-context { margin-top:12px;font-size:13px;color:var(--on-night-soft); }
+.catalog-preference-context .text-link { font-size:13px; }
+.collections-page--recommendations .collections-intro { padding-top:16px; }
+.collections-page--recommendations .catalog { padding-top:12px; }
 .bouquet-results-note { color: var(--on-night-soft); font-size: 14px; margin-top: 8px; }
 .bouquet-results .pieces-flat { padding-top: 17px; }
 
