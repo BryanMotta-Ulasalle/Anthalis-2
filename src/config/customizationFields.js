@@ -7,7 +7,7 @@ export const customizationFields={
   peluche_incluido:'',peluche_presentacion:'',peluche_modelo:'',
 }
 export function validateCustomizationFields(row) {
-  if(row.flores_cantidades&&row.flores_cantidades.split('|').some(part=>!/^\s*[^:|]+:\s*(?:[1-9]\d{0,3}(?:\s+(?:unidades?|flores?|varas?))?|\?)\s*$/i.test(part))) throw Error('flores_cantidades: usa Rosas: 20 unidades | Lirios: 3 flores')
+  if(row.flores_cantidades&&row.flores_cantidades.split('|').some(part=>!/^\s*[^:|]+:\s*(?:[1-9]\d{0,3}(?:\s+(?:unidad(?:es)?|flor(?:es)?|varas?))?|\?)\s*$/i.test(part))) throw Error('flores_cantidades: usa Rosas: 20 unidades | Lirios: 3 flores')
   for(const key of ['cinta_incluida','corona_incluida','mariposas_incluidas','chocolates_incluidos','peluche_incluido']) {
     row[key]=row[key].toUpperCase()
     if(row[key]&&!['SI','NO'].includes(row[key])) throw Error(key+': usa SI, NO o deja vacío')

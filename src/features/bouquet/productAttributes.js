@@ -27,7 +27,7 @@ export function productAttributes(product) {
   const mentioned=new Map()
   for(const match of description.matchAll(namePattern)) {
     const id=flowerId(match[0]), prefix=description.slice(0,match.index)
-    const quantity=prefix.match(/(?:^|\s)(\d+|un|una)\s+(?:(flores?|varas?)\s+de\s+)?$/)
+    const quantity=prefix.match(/(?:^|\s)(\d+|un|una)\s+(?:(flor(?:es)?|varas?)\s+de\s+)?$/)
     if(!mentioned.has(id)) mentioned.set(id,{id,quantity:quantity?(quantity[1]==='un'||quantity[1]==='una'?'1':quantity[1]):'',unit:quantity?.[2]?(quantity[2].startsWith('vara')?'varas':'flores'):'unidades'})
   }
   const composition=new Map()
@@ -44,7 +44,7 @@ export function productAttributes(product) {
   for(const part of String(product.flores_cantidades||'').split('|').filter(part=>part.trim())) {
     const [name,amount]=part.split(':')
     const id=flowerId(name)
-    const parsed=amount?.trim().match(/^(\d+)(?:\s+(unidades?|flores?|varas?))?$/i)
+    const parsed=amount?.trim().match(/^(\d+)(?:\s+(unidad(?:es)?|flor(?:es)?|varas?))?$/i)
     const previous=composition.get(id)||{id,colors:[]}
     composition.set(id,{...previous,quantity:parsed?.[1]||'',unit:parsed?.[2]?.toLowerCase().startsWith('vara')?'varas':parsed?.[2]?.toLowerCase().startsWith('flor')?'flores':'unidades'})
   }

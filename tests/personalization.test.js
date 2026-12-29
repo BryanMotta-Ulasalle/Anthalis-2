@@ -32,6 +32,11 @@ test('todos los productos producen una ficha dinámica sin mutar datos ni invent
 })
 
 test('conserva cantidades literales y diferencia varas de flores, minis y claveles chinos',()=>{
+  const single=productAttributes(product('princesa-pm3'))
+  assert.equal(single.flowers.find(f=>f.id==='lirios').quantityLabel,'1 flor')
+  const configured=validateSection('productos',[{...product('princesa-pm3'),flores_cantidades:'Rosas: 6 unidades | Lirios: 1 flor | Anturios: 1 unidad'}])[0]
+  assert.equal(productAttributes(configured).flowers.find(f=>f.id==='lirios').quantityLabel,'1 flor')
+  assert.equal(productAttributes(configured).flowers.find(f=>f.id==='anturios').quantityLabel,'1 unidad')
   const original=productAttributes(product('princesa-pp1'))
   assert.equal(original.flowers.find(f=>f.id==='lirios').quantityLabel,'1 vara')
   assert.equal(original.flowers.find(f=>f.id==='lisianthus').quantity,'')
