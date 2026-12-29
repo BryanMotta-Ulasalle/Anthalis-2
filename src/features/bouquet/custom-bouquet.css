@@ -15,3 +15,9 @@
 .custom-bouquet-dialog textarea,.custom-bouquet-dialog input{width:100%;min-width:0;padding:11px;border:1px solid var(--night-line);border-radius:3px;background:var(--night);color:var(--on-night);font-size:16px;resize:vertical}
 .custom-bouquet-dialog input{min-height:46px}
 .custom-bouquet-review{padding-top:20px;border-top:1px solid var(--night-line)}
+.piece-customize{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;width:100%;margin-top:4px;padding:8px;border:1px solid var(--c-soft,var(--on-night-soft));border-radius:3px;background:transparent;color:var(--c-ink,var(--on-night));font-size:14px;line-height:1.4;text-wrap:balance}
+.piece-customize svg{flex-shrink:0}
+.piece-customize:hover{background:color-mix(in srgb,var(--c-ink,var(--on-night)) 8%,transparent)}
+.custom-bouquet-reference{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:18px}
+.custom-bouquet-reference img{width:90px;height:110px;object-fit:contain}
+.custom-bouquet-reference strong{font-family:var(--f-carve);font-weight:400;font-size:18px;overflow-wrap:anywhere}

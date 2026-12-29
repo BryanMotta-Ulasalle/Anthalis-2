@@ -71,3 +71,19 @@ devuelven el foco al disparador; el fondo queda bloqueado mientras está abierto
 El antiguo configurador de `bouquetConfig`, que conserva propuestas de medidas
 y rangos, sigue desactivado. El nuevo bloque es una consulta de cotización sin
 esos datos ilustrativos. La hoja publicada no se modifica.
+
+## Personalizar este ramo
+
+Las tarjetas del catálogo, recomendaciones y Ramos destacados incluyen un botón
+«Personalizar este ramo» debajo de «Añadir al pedido». Abre el mismo diálogo de
+cotización, mostrando foto, nombre y composición del producto original.
+En recomendaciones también recupera las preferencias de la búsqueda.
+
+Es obligatorio indicar qué cambios se desean. El mensaje distingue esta consulta
+de un diseño desde cero e incluye nombre, código, ID y composición de referencia,
+además de los cambios solicitados. No utiliza el precio del catálogo como precio
+de la personalización. La disponibilidad y el importe se coordinan con Anthalis.
+
+Personalizar no añade el ramo al pedido ni cambia sus cantidades. «Añadir al
+pedido» mantiene el diseño original; «Diseña tu ramo» prepara una idea desde cero.
+No se necesitan columnas nuevas en Google Sheets.

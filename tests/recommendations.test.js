@@ -57,3 +57,17 @@ test('cotización personalizada sin tarifas inventadas y con presupuesto opciona
   assert.equal(link.pathname,'/'+businessWhatsApp)
   assert.equal(link.searchParams.get('text'),budgetMessage)
 })
+
+test('personalizar conserva el diseño original y distingue productos con el mismo código sin copiar su precio',()=>{
+  const details={preferences:'Envoltorio blanco',budget:'',date:'',notes:'Cambiar las rosas por rosadas y retirar las mariposas.'}
+  const base={id:'princesa-pg1-40',codigo:'PG1',nombre:'Princesa · PG1 (40 rosas)',descripcion:'40 rosas, astromelias, mariposas y una corona.',precio:'150'}
+  const message=customBouquetMessage(details,base)
+  assert.match(message,/personalizar un ramo del catálogo/)
+  for(const value of [base.id,base.codigo,base.nombre,base.descripcion,details.notes,details.preferences]) assert(message.includes(value))
+  assert.match(message,/Cambios solicitados:/)
+  assert.doesNotMatch(message,/S\/|150/)
+  const other=customBouquetMessage(details,{...base,id:'princesa-pg1-50',nombre:'Princesa · PG1 (50 rosas)',descripcion:'50 rosas y gypsophila.'})
+  assert(other.includes('princesa-pg1-50'))
+  assert(!other.includes('princesa-pg1-40'))
+  assert.notEqual(message,other)
+})
