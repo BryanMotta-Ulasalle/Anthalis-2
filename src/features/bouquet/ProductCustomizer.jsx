@@ -27,7 +27,7 @@ function ExtraAction({name,base,value,onChange,photo}) {
   </>
 }
 
-export default function ProductCustomizer({product}) {
+export default function ProductCustomizer({product, label = 'Personalizar este ramo'}) {
   const id=useId(),dialog=useRef(null),trigger=useRef(null),heading=useRef(null)
   const [draft,setDraft]=useState(()=>createPersonalization(product))
   const [open,setOpen]=useState(false),[step,setStep]=useState(0),[review,setReview]=useState(false)
@@ -61,7 +61,7 @@ export default function ProductCustomizer({product}) {
     setReview(true)
   }
   return <>
-    <button ref={trigger} type="button" className="piece-customize" onClick={()=>setOpen(true)} aria-label={'Personalizar '+product.nombre}><Icon name="flower" size={18}/>Personalizar este ramo</button>
+    <button ref={trigger} type="button" className="piece-customize" onClick={()=>setOpen(true)} aria-label={'Personalizar '+product.nombre}><Icon name="flower" size={18}/>{label}</button>
     {open&&<dialog ref={dialog} className="custom-bouquet-dialog designer personalizer" aria-labelledby={id+'-title'} onCancel={event=>{event.preventDefault();close()}} onClose={()=>setOpen(false)}>
       <header><div><p className="designer-eyebrow">Tu toque en un diseño Anthalis</p><h2 id={id+'-title'}>Personaliza tu ramo</h2></div><button type="button" className="icon-button" aria-label="Cerrar personalización de ramo" onClick={close}><Icon name="close"/></button></header>
       <div className="custom-bouquet-reference"><ProductImage image={original.image} alt={original.name} maxWidth={180} width="90" height="110"/><div><strong>{original.name}</strong><p>Código: {original.code||'Sin código comercial'} · Ref.: {original.id}</p><p>{original.description}</p></div></div>

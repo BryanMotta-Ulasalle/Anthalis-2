@@ -4,6 +4,21 @@ import {canonicalCollection} from '../features/catalog/catalogModel.js'
 export const searchUrl = query => '/colecciones' + (String(query ?? '').trim() ? '?buscar=' + encodeURIComponent(String(query).trim().slice(0,80)) : '')
 export const collectionUrl = (id = 'todos') => '/colecciones' + (id === 'todos' ? '' : '?coleccion=' + encodeURIComponent(canonicalCollection(id)))
 
+export const productUrl = id => '/catalogo?producto=' + encodeURIComponent(String(id ?? '').trim())
+
+export function generalCatalogUrl({ category = '', subcategory = '', product = '', all = false } = {}) {
+  const cleanProduct = String(product ?? '').trim()
+  if (cleanProduct) return productUrl(cleanProduct)
+  if (all) return '/catalogo?todos=1'
+  const params = new URLSearchParams()
+  const cleanCategory = String(category ?? '').trim()
+  const cleanSubcategory = String(subcategory ?? '').trim()
+  if (cleanCategory) params.set('categoria', cleanCategory)
+  if (cleanSubcategory) params.set('subcategoria', canonicalCollection(cleanSubcategory))
+  const search = params.toString()
+  return '/catalogo' + (search ? '?' + search : '')
+}
+
 export function bouquetSearchUrl(filters, { collection = 'todos', query = '' } = {}) {
   const normalized = normalizeBouquetFilters(filters)
   const params = new URLSearchParams()
@@ -23,8 +38,14 @@ export function readRoute(location) {
   const url = new URL(location.href)
   const params = url.searchParams
   const flowerPairs = params.getAll('flor').map(value => value.split(':', 2))
+  const rawSubcategory = (params.get('subcategoria') || '').trim().slice(0, 64)
   return {
     catalog: /^\/colecciones\/?$/.test(url.pathname),
+    generalCatalog: /^\/catalogo\/?$/.test(url.pathname),
+    category: (params.get('categoria') || '').trim().slice(0, 64),
+    subcategory: rawSubcategory ? canonicalCollection(rawSubcategory) : '',
+    product: (params.get('producto') || '').trim().slice(0, 64),
+    allProducts: params.get('todos') === '1',
     collection: canonicalCollection(params.get('coleccion') || 'todos'),
     query: (params.get('buscar') || '').slice(0, 80),
     bouquet: normalizeBouquetFilters({

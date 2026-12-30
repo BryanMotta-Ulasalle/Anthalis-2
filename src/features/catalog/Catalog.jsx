@@ -3,6 +3,7 @@ import Icon from '../../components/Icon.jsx'
 import ProductImage from '../../components/ProductImage.jsx'
 import {collectionStyle,collectionTexture} from '../../config/collections.js'
 import {priceComparator,stockLabel} from './summary.js'
+import {productInSubcategory} from './catalogModel.js'
 import ProductPrice from '../../components/ProductPrice.jsx'
 import ProductLabels from '../../components/ProductLabels.jsx'
 import {hasOffer} from '../../utils/pricing.js'
@@ -17,13 +18,14 @@ import './catalog-tools.css'
 
 export function Piece({p, order, Heading = 'h4', style, texture, lead, match, preferences}) {
   const q = order.quantities[p.id] || 0
-  return <li className={'piece' + (style ? ' piece-tinted' : '') + (lead ? ' piece-lead' : '')} style={style} data-texture={texture || undefined} data-lit={q > 0 || undefined}>
+  return <li id={'producto-' + p.id} className={'piece' + (style ? ' piece-tinted' : '') + (lead ? ' piece-lead' : '')} style={style} data-texture={texture || undefined} data-lit={q > 0 || undefined}>
     <div className="piece-frame">
       <ProductImage image={p.imagen} alt={p.nombre + ', arreglo floral de Anthalis'} loading="lazy" width="600" height="600"/>
       {hasOffer(p) && <span className="offer-badge">¡Oferta!</span>}
     </div>
     <ProductLabels product={p}/>
     <Heading className="piece-name">{p.nombre}</Heading>
+    {p.codigo?.trim() && <p className="piece-code">{'Código\u00a0' + p.codigo.trim()}</p>}
     {match && <div className="piece-recommendation">
       <span className={'recommendation-label recommendation-label--'+match.kind}>{match.label}</span>
       {match.kind==='minimal' && match.total>1 && <small>{match.matched} de {match.total} flores elegidas</small>}
@@ -51,13 +53,13 @@ export default function Catalog({products, categories, order, route, compactHead
   const bouquetIndex = useMemo(() => indexBouquets(products), [products])
   const flowerOptions = useMemo(() => bouquetOptions(bouquetIndex), [bouquetIndex])
   const filtered = useMemo(() => products
-    .filter(p => (active === 'todos' || p.categoria === active) && (p.nombre + ' ' + p.descripcion + ' ' + p.talla).toLocaleLowerCase('es').includes(needle))
+    .filter(p => (active === 'todos' || productInSubcategory(p, active)) && (p.nombre + ' ' + p.descripcion + ' ' + p.talla + ' ' + (p.codigo || '')).toLocaleLowerCase('es').includes(needle))
     .sort(priceComparator(bouquetActive?'destacados':sort)), [products, active, needle, sort, bouquetActive])
   const recommendations = bouquetActive ? recommendBouquets(filtered, bouquetIndex, bouquet) : null
   const count = recommendations ? recommendations.length : filtered.length
   const grouped = sort === 'destacados' && !needle && !bouquetActive
   const bands = grouped ? categories
-    .map((c, i) => ({c, i, items: filtered.filter(p => p.categoria === c.id)}))
+    .map((c, i) => ({c, i, items: filtered.filter(p => productInSubcategory(p, c.id))}))
     .filter(b => b.items.length).sort((a, b) => a.c.nombre.localeCompare(b.c.nombre, 'es')) : []
 
   function setSelected(collection) {

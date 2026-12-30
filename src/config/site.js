@@ -5,6 +5,8 @@ const csvFor = gid => `${publishedSheet}?gid=${gid}&single=true&output=csv`
 export const sources = {
   negocio: csvFor('650554189'),
   portada: csvFor('398955295'),
+  carrusel: csvFor('1476261791'),
+  categorias_principales: csvFor('732416668'),
   categorias: csvFor('1813452948'),
   productos: csvFor('1717655261'),
   informacion: csvFor('1783912183'),

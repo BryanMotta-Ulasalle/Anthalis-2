@@ -1,8 +1,7 @@
-import {collectionUrl,searchUrl,navigate} from '../utils/navigation.js'
+import {searchUrl,navigate} from '../utils/navigation.js'
 import './navigation.css'
 import {useState,useRef,useEffect} from 'react'
 import Icon from '../components/Icon.jsx'
-import ProductImage from '../components/ProductImage.jsx'
 import {bouquetConfig} from '../config/bouquet.js'
 
 // Símbolo y nombre recortados del logo original; no se redibuja la identidad.
@@ -25,10 +24,10 @@ function MenuSearch({onSearch}) {
   </form>
 }
 
-export default function Header({business, count, openOrder, categories, route}) {
-  const panel=useRef(null), trigger=useRef(null), dropdown=useRef(null)
+export default function Header({business, count, openOrder, route}) {
+  const panel=useRef(null), trigger=useRef(null)
   const [panelOpen,setPanelOpen]=useState(false)
-  const close=()=>{panel.current?.close();setPanelOpen(false);if(dropdown.current)dropdown.current.open=false}
+  const close=()=>{panel.current?.close();setPanelOpen(false)}
   const showPanel=()=>{panel.current?.showModal();setPanelOpen(true)}
   useEffect(()=>{close()},[route.key])
   useEffect(()=>{
@@ -39,12 +38,6 @@ export default function Header({business, count, openOrder, categories, route}) 
     window.addEventListener('resize',resize)
     return ()=>{document.body.style.overflow=previous;window.removeEventListener('resize',resize)}
   },[panelOpen])
-  useEffect(()=>{
-    const outside=e=>{if(dropdown.current && !dropdown.current.contains(e.target))dropdown.current.open=false}
-    const escape=e=>{if(e.key==='Escape' && dropdown.current?.open){dropdown.current.open=false;dropdown.current.querySelector('summary')?.focus()}}
-    document.addEventListener('click',outside);document.addEventListener('keydown',escape)
-    return ()=>{document.removeEventListener('click',outside);document.removeEventListener('keydown',escape)}
-  },[])
   function search(query) {close();navigate(searchUrl(query))}
   function keepFocus(event) {
     if(event.key!=='Tab') return
@@ -53,21 +46,14 @@ export default function Header({business, count, openOrder, categories, route}) 
     if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
     else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
   }
-  const collectionLinks=<>{categories.map(c=><a key={c.id} href={collectionUrl(c.id)} onClick={close} aria-current={route.catalog&&route.collection===c.id?'page':undefined}>{c.nombre}<Icon name="arrow" size={15}/></a>)}</>
   return <>
     <header className="header night-header">
       <div className="wrap header-inner">
         <button ref={trigger} type="button" className="menu-toggle" aria-label="Abrir menú" aria-expanded={panelOpen} aria-controls="night-menu" onClick={showPanel}><Icon name="menu"/></button>
         <Brand name={business.nombre} descriptor={business.descriptor}/>
         <nav className="nav desktop-nav" aria-label="Principal">
-          <a href="/" onClick={close} aria-current={!route.catalog&&!route.hash?'page':undefined}>Inicio</a>
-          <details className="collections-menu" ref={dropdown}>
-            <summary>Colecciones <svg className="collections-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div className="collections-dropdown">
-              <div className="desktop-collection-list"><p className="nav-kicker">ENCUENTRA TU DETALLE</p><a href="/colecciones" onClick={close} className="nav-view-all">Ver todas las colecciones <Icon name="arrow" size={18}/></a><div className="desktop-collection-grid">{collectionLinks}</div></div>
-              <a href="/colecciones" className="nav-feature" onClick={close}><ProductImage image="sorpresa-premium-sp1" maxWidth={180} width="240" height="240" alt="Arreglo Sorpresa Premium de Anthalis"/><span>Flores para grandes momentos <Icon name="arrow" size={18}/></span></a>
-            </div>
-          </details>
+          <a href="/" onClick={close} aria-current={!route.catalog&&!route.generalCatalog&&!route.hash?'page':undefined}>Inicio</a>
+          <a href="/catalogo" onClick={close} aria-current={route.generalCatalog||route.catalog?'page':undefined}>Catálogo</a>
           <a href="/#como-pedir" onClick={close}>Cómo pedir</a>
           <a href="/#contacto" onClick={close}>Contacto</a>
         </nav>
@@ -82,9 +68,8 @@ export default function Header({business, count, openOrder, categories, route}) 
       <div className="night-menu-body">
         <p className="nav-kicker">UN DETALLE PARA CADA MOMENTO</p>
         <MenuSearch onSearch={search}/>
-        <div className="night-shortcuts"><a href="/colecciones" onClick={close}><Icon name="flower" size={24}/><span>Todo el catálogo<small>Encuentra tu arreglo</small></span><Icon name="arrow" size={18}/></a><a href="/#favoritos" onClick={close}><Icon name="heart" size={24}/><span>Ramos destacados<small>La selección Anthalis</small></span><Icon name="arrow" size={18}/></a></div>
+        <div className="night-shortcuts"><a href="/catalogo" onClick={close}><Icon name="flower" size={24}/><span>Todo el catálogo<small>Encuentra tu arreglo</small></span><Icon name="arrow" size={18}/></a><a href="/#favoritos" onClick={close}><Icon name="heart" size={24}/><span>Ramos destacados<small>La selección Anthalis</small></span><Icon name="arrow" size={18}/></a></div>
         <nav aria-label="Explorar Anthalis" className="panel-nav">
-          <details className="panel-collections"><summary>Explora las colecciones <span aria-hidden="true">+</span></summary><div>{collectionLinks}<a href="/colecciones" onClick={close} className="panel-view-all">Ver todas <Icon name="arrow" size={15}/></a></div></details>
           {bouquetConfig.enabled&&<a href="/#crea-tu-ramo" onClick={close}>Crea tu ramo <Icon name="arrow" size={17}/></a>}
           <a href="/" onClick={close}>Inicio <Icon name="arrow" size={17}/></a><a href="/#como-pedir" onClick={close}>Cómo pedir <Icon name="arrow" size={17}/></a><a href="/#contacto" onClick={close}>Visítanos y contáctanos <Icon name="pin" size={18}/></a>
         </nav>

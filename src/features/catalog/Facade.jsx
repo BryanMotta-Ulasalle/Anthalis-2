@@ -7,7 +7,8 @@ export const tallaText = tallas => tallas.map(t => /confirmar/i.test(t) ? 'Talla
 
 // Arcos de color suave: una tarjeta por colección, con su arreglo principal.
 export default function Facade({categories, products, order, onOpen}) {
-  const niches = categories.map((c, i) => ({c, i, ...summarize(c, products, order.quantities)})).filter(n => n.lead)
+  const collectionCategories = categories.filter(c => (c.categoria_padre || 'colecciones') === 'colecciones')
+  const niches = collectionCategories.map((c, i) => ({c, i, ...summarize(c, products, order.quantities)})).filter(n => n.lead)
   niches.sort((a,b)=>byName(a.c,b.c))
   return <section className="facade" aria-labelledby="colecciones-title">
     <div className="wrap facade-heading"><h2 id="colecciones-title">Nuestras <span className="script">colecciones</span></h2></div>
@@ -34,5 +35,8 @@ export default function Facade({categories, products, order, onOpen}) {
           </div>
         </li>)}
     </ul>
+    <div className="wrap facade-actions">
+      <a href="/catalogo" className="btn btn-gold">Ver catálogo completo<Icon name="arrow" size={18}/></a>
+    </div>
   </section>
 }

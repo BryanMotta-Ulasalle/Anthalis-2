@@ -18,7 +18,7 @@
   align-items: center;
   padding: clamp(25px, 4vw, 48px);
   border: 1px solid #ab9670;
-  background: var(--grain), #ebe1ce;
+  background: #ebe1ce;
   color: var(--bouquet-fg);
 }
 

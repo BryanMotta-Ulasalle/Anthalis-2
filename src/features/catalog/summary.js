@@ -1,6 +1,7 @@
 import {salePriceCents} from '../../utils/pricing.js'
 import {money} from '../../utils/content.js'
 import {requiresQuote} from '../../utils/presentation.js'
+import {productInSubcategory} from './catalogModel.js'
 
 export const byName = (a,b) => new Intl.Collator('es',{sensitivity:'base',numeric:true}).compare(a.nombre,b.nombre) || String(a.id).localeCompare(String(b.id))
 // Conservado para el arreglo principal de cada colección, no para el orden del listado.
@@ -41,7 +42,7 @@ export const stockLabel = p => p.disponible === 'NO' ? 'No disponible' : p.dispo
 
 // Resumen de una colección: arreglo principal, tallas, precio desde y unidades en el pedido.
 export function summarize(category, products, quantities) {
-  const items = products.filter(p => p.categoria === category.id).sort(bySelection)
+  const items = products.filter(p => productInSubcategory(p, category.id)).sort(bySelection)
   const priced = items.filter(p => !requiresQuote(p)).map(p => salePriceCents(p))
   const tallas = [...new Set(items.map(p => p.talla).filter(Boolean))]
   return {

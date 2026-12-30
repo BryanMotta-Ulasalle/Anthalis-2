@@ -128,6 +128,8 @@ p { text-wrap: pretty; }
 .niche-view { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; width: 100%; padding: 8px; border: 1px solid var(--c-soft); border-radius: 3px; font-size: 14px; font-weight: 600; color: var(--c-ink); transition: background-color .3s var(--ease-light), border-color .3s var(--ease-light); }
 .niche-view svg { flex-shrink: 0; }
 .niche-view:hover { background: rgb(255 248 231 / .45); border-color: var(--on-stone); }
+.facade-actions { display: flex; justify-content: center; padding: 18px 0 8px; }
+.facade-actions .btn:focus-visible { outline-color: var(--gold-deep); }
 
 /* Catálogo */
 .catalog { padding-top: 72px; }
@@ -173,12 +175,13 @@ p { text-wrap: pretty; }
 .piece-frame::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink, var(--on-night)) 22%, transparent); transition: box-shadow .4s var(--ease-light); }
 .piece[data-lit] .piece-frame::after { box-shadow: inset 0 0 0 3px var(--gold), inset 0 -60px 50px -30px rgb(255 205 120 / .5); }
 .piece-name { font-family: var(--f-carve); font-weight: 400; font-size: 17px; line-height: 1.25; letter-spacing: .02em; }
+.piece-code { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--c-soft, var(--on-night-soft)); font-variant-numeric: tabular-nums; }
 .piece-price { margin-top: 4px; font-size: 18px; font-weight: 650; color: var(--c-ink, var(--on-night)); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
 .piece-stock { font-size: 12.5px; color: var(--c-soft, var(--on-night-soft)); }
-.piece-add { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 6px; padding: 0 10px; border-radius: 3px; font-size: 14px; font-weight: 600; color: var(--c-ink, var(--on-night)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c-ink, var(--on-night)) 45%, transparent); transition: background-color .3s var(--ease-light), color .3s var(--ease-light); }
-.piece-add:hover { background: color-mix(in srgb, var(--c-ink, var(--on-night)) 10%, transparent); }
-.piece-add b { min-width: 22px; height: 22px; border-radius: 11px; display: grid; place-items: center; font-size: 12px; background: var(--night); color: var(--gold); font-variant-numeric: tabular-nums; }
-.piece[data-lit] .piece-add { background: var(--night); color: var(--gold-hi); box-shadow: inset 0 0 0 2px var(--gold), 0 10px 20px -8px rgb(226 197 133 / .7); }
+.piece-add { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: 6px; padding: 0 12px; border-radius: 3px; font-size: 14px; font-weight: 600; background: var(--night); color: var(--gold-hi); box-shadow: inset 0 0 0 1px var(--gold), 0 8px 18px -10px rgb(226 197 133 / .45); transition: background-color .25s var(--ease-light), color .25s var(--ease-light), box-shadow .25s var(--ease-light); }
+.piece-add:hover { background: #1d1810; color: #f1d9a2; box-shadow: inset 0 0 0 1px var(--gold-hi), 0 10px 22px -8px rgb(226 197 133 / .65); }
+.piece-add b { min-width: 22px; height: 22px; border-radius: 11px; display: grid; place-items: center; font-size: 12px; background: var(--gold); color: var(--night); font-variant-numeric: tabular-nums; }
+.piece[data-lit] .piece-add { background: #1d1810; color: #f1d9a2; box-shadow: inset 0 0 0 2px var(--gold-hi), 0 10px 22px -8px rgb(226 197 133 / .75); }
 .pieces-flat { padding-top: 32px; }
 
 .empty { padding: 64px 0; text-align: center; display: grid; justify-items: center; gap: 12px; }

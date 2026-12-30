@@ -9,7 +9,7 @@ import BouquetBuilder from '../features/bouquet/BouquetBuilder.jsx'
 import {bouquetConfig} from '../config/bouquet.js'
 import {mapsUrl} from '../config/site.js'
 
-export default function Home({hero, info, questions, categories, products, order, moments, stale}) {
+export default function Home({hero, info, questions, categories, subcategories, products, order, moments, carousel, stale}) {
   const openCollection = id => navigate(collectionUrl(id))
   const steps = [
     ['Elige tu arreglo', 'Recorre las colecciones y añade tus favoritos al pedido.'],
@@ -19,7 +19,7 @@ export default function Home({hero, info, questions, categories, products, order
   ].filter(([, text]) => text)
 
   return <main id="contenido" tabIndex={-1}>
-    <FeaturedWorks hero={hero} products={products}/>
+    <FeaturedWorks hero={hero} products={products} categories={categories} subcategories={subcategories} carousel={carousel}/>
 
     <Favorites products={products} order={order} hero={hero}/>
 
@@ -69,7 +69,7 @@ export default function Home({hero, info, questions, categories, products, order
         <div>
           <h2 id="esencia-title">{hero.historia_titulo}</h2>
           <p>{hero.historia_texto}</p>
-          <a href="/colecciones" className="btn btn-gold">Elige tu detalle<Icon name="arrow" size={18}/></a>
+          <a href="/catalogo" className="btn btn-gold">Elige tu detalle<Icon name="arrow" size={18}/></a>
         </div>
       </div>
     </section>

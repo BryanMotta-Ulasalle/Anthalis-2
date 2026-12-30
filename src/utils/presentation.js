@@ -12,6 +12,9 @@ export function customerHomeContent(content) {
   if(title(hero.favoritos_titulo,hero.favoritos_acento)==='los favoritos de nuestros clientes'){
     hero.favoritos_titulo='Ramos';hero.favoritos_acento='destacados'
   }
+  if(String(hero.boton??'').trim().toLocaleLowerCase('es')==='explorar arreglos'){
+    hero.boton='Explorar catálogo'
+  }
   return hero
 }
 

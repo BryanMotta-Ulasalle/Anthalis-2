@@ -1,6 +1,37 @@
+import {businessWhatsApp} from '../../config/site.js'
+import {whatsappLink} from '../../utils/content.js'
+import {normalizeProductType} from '../catalog/catalogModel.js'
 import {createDesign,designErrors,choiceLabel,flowerLabel} from './designerModel.js'
 import {validQuoteBudget,formatQuoteBudget} from './quoteBudget.js'
 import {productAttributes,formatFlowerQuantity} from './productAttributes.js'
+
+export function arrangementCustomizationMessage(product, productUrl = '') {
+  const code = String(product?.codigo ?? '').trim()
+  const cleanUrl = String(productUrl || product?.url || '').trim()
+  return [
+    '¡Hola, Anthalis! Quisiera modificar este arreglo.',
+    '',
+    `Producto: ${product?.nombre ?? ''}`,
+    `Código: ${code || 'Ref.: ' + (product?.id ?? '')}`,
+    ...(cleanUrl ? [cleanUrl] : []),
+  ].join('\n')
+}
+
+export function productCustomization(product, { phone = businessWhatsApp, productUrl = '' } = {}) {
+  const type = normalizeProductType(product?.tipo_producto)
+  if (type === 'ramo') {
+    return { mode: 'customizer', type, label: 'Personalizar este ramo', href: null }
+  }
+  const label = type === 'centro_de_mesa'
+    ? 'Personalizar este centro de mesa'
+    : 'Personalizar este arreglo'
+  return {
+    mode: 'whatsapp',
+    type,
+    label,
+    href: whatsappLink(phone, arrangementCustomizationMessage(product, productUrl)),
+  }
+}
 
 export const decorationNames={phrase:'Cinta personalizada',crown:'Corona decorativa',butterflies:'Mariposas decorativas'}
 export const giftNames={chocolates:'Chocolates',teddy:'Peluche'}

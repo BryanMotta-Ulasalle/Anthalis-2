@@ -27,9 +27,18 @@ export function priceCents(value) {
   const [whole, decimal = ''] = text.split(/[.,]/)
   return Number(whole) * 100 + Number(decimal.padEnd(2, '0'))
 }
-const productDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:'', flores_y_colores:'', orden_destacados:'', premium:'', buchon:'', color_envoltorio:'',...customizationFields}
-const categoryDefaults = {descripcion:''}
-const sectionDefaults = section => section === 'productos' ? productDefaults : section === 'categorias' ? categoryDefaults : {}
+const productDefaults = {mas_vendido:'NO', novedad:'NO', en_oferta:'NO', precio_oferta:'', orden_favoritos:'', fecha_ingreso:'', flores_y_colores:'', orden_destacados:'', premium:'', buchon:'', color_envoltorio:'', subcategorias:'', tipo_producto:'ramo', ...customizationFields}
+const categoryDefaults = {descripcion:'', categoria_padre:'colecciones', imagen:''}
+const mainCategoryDefaults = {imagen:''}
+const carouselDefaults = {producto_id:'', subcategoria_id:'', titulo:'', descripcion:'', imagen:'', enlace:''}
+const sectionDefaults = section => section === 'productos' ? productDefaults : section === 'categorias' ? categoryDefaults : section === 'categorias_principales' ? mainCategoryDefaults : section === 'carrusel' ? carouselDefaults : {}
+const productTypes = new Set(['ramo', 'centro_de_mesa', 'box', 'canasta', 'otra_base'])
+function normalizeProductTypeInput(value) {
+  const raw = String(value ?? '').trim().toLowerCase()
+  if (!raw || raw === 'bouquet') return 'ramo'
+  if (!productTypes.has(raw)) throw Error('Tipo de producto inválido')
+  return raw
+}
 // Estas pestañas de texto no dependen de la versión del catálogo de productos.
 const legacyTextSection = section => ['informacion','preguntas'].includes(section)
 const yesNo = value => ['SI', 'NO'].includes(value)
@@ -49,19 +58,46 @@ export function validateSection(section, rows) {
     if (row.catalogo !== '2027') throw Error('La hoja corresponde a otro catálogo')
     if (section === 'productos') {
       validateCustomizationFields(row)
+      row.tipo_producto = normalizeProductTypeInput(row.tipo_producto)
+      if (row.subcategorias) {
+        const subIds = row.subcategorias.split(/[|,]/).map(item => item.trim()).filter(Boolean)
+        if (!subIds.length || subIds.some(subId => !idValid(subId))) throw Error('Subcategoría inválida')
+        row.subcategorias = subIds.join('|')
+      }
       for (const key of ['mas_vendido','novedad','en_oferta']) row[key] = row[key].toUpperCase() === 'SI' ? 'SI' : 'NO'
       for (const key of ['premium','buchon']) {
         row[key] = row[key].toUpperCase()
         if (row[key] && !yesNo(row[key])) throw Error('Usa SI o NO en las etiquetas')
       }
     }
+    if (section === 'categorias') {
+      if (!row.categoria_padre) row.categoria_padre = 'colecciones'
+      if (!idValid(row.categoria_padre)) throw Error('Categoría padre inválida')
+      if (row.imagen && !idValid(row.imagen) && !cloudinaryImageUrl(row.imagen)) throw Error('Usa una clave de imagen o un enlace HTTPS público de Cloudinary')
+    }
+    if (section === 'categorias_principales') {
+      const activeVal = String(raw.activo || raw.visible || '').trim().toUpperCase()
+      if (!yesNo(activeVal)) throw Error('Usa SI o NO')
+      row.activo = activeVal
+      if (row.imagen && !idValid(row.imagen) && !cloudinaryImageUrl(row.imagen)) throw Error('Usa una clave de imagen o un enlace HTTPS público de Cloudinary')
+    }
+    if (section === 'carrusel') {
+      const activeVal = String(raw.activo || raw.visible || '').trim().toUpperCase()
+      if (!yesNo(activeVal)) throw Error('Usa SI o NO')
+      row.activo = activeVal
+      if (row.producto_id && !idValid(row.producto_id)) throw Error('Producto inválido en carrusel')
+      if (row.subcategoria_id && !idValid(row.subcategoria_id)) throw Error('Subcategoría inválida en carrusel')
+      if (!row.producto_id && !row.subcategoria_id && !row.titulo) throw Error('Falta título o destino en carrusel')
+      if (row.imagen && !idValid(row.imagen) && !cloudinaryImageUrl(row.imagen)) throw Error('Usa una clave de imagen o un enlace HTTPS público de Cloudinary')
+      if (row.enlace && (!/^\/(?!\/)/.test(row.enlace) || row.enlace.length > 250)) throw Error('Enlace interno inválido en carrusel')
+    }
     const key = row.id ?? row.clave
     if (!(row.id !== undefined ? idValid(key) : /^[a-z]+(?:_[a-z]+)*$/.test(key)) || ids.has(key)) throw Error('Identificador inválido o duplicado')
     ids.add(key)
     for (const [field, value] of Object.entries(row)) {
-      const limit = field === 'imagen' ? 2048 : field === 'nombre' ? 100 : field === 'pregunta' ? 140 : ['descripcion', 'ayuda'].includes(field) ? 300 : 650
+      const limit = field === 'imagen' ? 2048 : ['nombre', 'titulo'].includes(field) ? 100 : field === 'pregunta' ? 140 : ['descripcion', 'ayuda'].includes(field) ? 300 : 650
       if (value.length > limit) throw Error('Texto demasiado largo')
-      if (['visible', 'destacado', 'consultar_precio'].includes(field) && !yesNo(value)) throw Error('Usa SI o NO')
+      if (['visible', 'activo', 'destacado', 'consultar_precio'].includes(field) && !yesNo(value)) throw Error('Usa SI o NO')
     }
     if (section !== 'productos' && 'orden' in row && !/^\d{1,4}$/.test(row.orden)) throw Error('Orden inválido')
     if ('nombre' in row && !row.nombre) throw Error('Falta nombre')
@@ -92,11 +128,24 @@ export function validateSection(section, rows) {
 }
 export function parseSection(section, text) {
   const [headers, ...records] = parseCsv(text)
-  const expected = Object.keys(backup[section][0]).filter(key=>(key!=='catalogo'||!legacyTextSection(section))&&(section!=='productos'||(key!=='orden'&&!Object.hasOwn(productDefaults,key))))
   if (!headers) throw Error('Cabeceras incorrectas')
   const names = headers.map(header => header.trim())
-  const optional = section === 'productos' ? [...Object.keys(productDefaults),'orden'] : section === 'categorias' ? Object.keys(categoryDefaults) : legacyTextSection(section)?['catalogo']:[]
-  if (new Set(names).size !== names.length || expected.some(name => !names.includes(name)) || names.some(name => !expected.includes(name) && !optional.includes(name))) throw Error('Cabeceras incorrectas')
+  if (section === 'categorias_principales') {
+    const baseExpected = ['id', 'nombre', 'orden', 'catalogo']
+    const optional = ['imagen', 'activo', 'visible']
+    const hasActiveHeader = names.includes('activo') || names.includes('visible')
+    if (new Set(names).size !== names.length || !hasActiveHeader || baseExpected.some(name => !names.includes(name)) || names.some(name => !baseExpected.includes(name) && !optional.includes(name))) throw Error('Cabeceras incorrectas')
+  } else if (section === 'carrusel') {
+    const baseExpected = ['id', 'orden', 'catalogo']
+    const optional = [...Object.keys(carouselDefaults), 'activo', 'visible']
+    const hasActiveHeader = names.includes('activo') || names.includes('visible')
+    if (new Set(names).size !== names.length || !hasActiveHeader || baseExpected.some(name => !names.includes(name)) || names.some(name => !baseExpected.includes(name) && !optional.includes(name))) throw Error('Cabeceras incorrectas')
+  } else {
+    const defaults = sectionDefaults(section)
+    const expected = Object.keys(backup[section][0]).filter(key=>(key!=='catalogo'||!legacyTextSection(section))&&(section!=='productos'||(key!=='orden'&&!Object.hasOwn(defaults,key)))&&(section!=='categorias'||!Object.hasOwn(defaults,key)))
+    const optional = section === 'productos' ? [...Object.keys(defaults),'orden'] : section === 'categorias' ? Object.keys(defaults) : legacyTextSection(section)?['catalogo']:[]
+    if (new Set(names).size !== names.length || expected.some(name => !names.includes(name)) || names.some(name => !expected.includes(name) && !optional.includes(name))) throw Error('Cabeceras incorrectas')
+  }
   return validateSection(section, records.map(cells => {
     if (cells.length !== headers.length) throw Error('Fila incompleta')
     return Object.fromEntries(names.map((header, index) => [header, cells[index]]))

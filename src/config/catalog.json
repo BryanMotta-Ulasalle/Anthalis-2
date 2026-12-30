@@ -76,7 +76,7 @@
     },
     {
       "clave": "boton",
-      "valor": "Explorar arreglos",
+      "valor": "Explorar catálogo",
       "ayuda": "Texto editable. Conservar la clave.",
       "catalogo": "2027"
     },
@@ -1676,6 +1676,114 @@
       "descripcion": "Cliente sosteniendo un ramo de girasoles y rosas rosadas",
       "visible": "SI",
       "orden": "12",
+      "catalogo": "2027"
+    }
+  ],
+  "categorias_principales": [
+    {
+      "id": "colecciones",
+      "nombre": "Colecciones",
+      "imagen": "",
+      "orden": "1",
+      "activo": "SI",
+      "catalogo": "2027"
+    },
+    {
+      "id": "regalos-y-ocasiones",
+      "nombre": "Regalos y ocasiones",
+      "imagen": "",
+      "orden": "2",
+      "activo": "SI",
+      "catalogo": "2027"
+    },
+    {
+      "id": "eventos",
+      "nombre": "Eventos",
+      "imagen": "",
+      "orden": "3",
+      "activo": "SI",
+      "catalogo": "2027"
+    },
+    {
+      "id": "tipos-de-arreglo",
+      "nombre": "Tipos de arreglo",
+      "imagen": "",
+      "orden": "4",
+      "activo": "SI",
+      "catalogo": "2027"
+    }
+  ],
+  "carrusel": [
+    {
+      "id": "bodas",
+      "producto_id": "",
+      "subcategoria_id": "bodas",
+      "titulo": "Bodas",
+      "descripcion": "Arreglos y decoración floral para celebrar tu gran día.",
+      "imagen": "",
+      "enlace": "",
+      "orden": "1",
+      "activo": "SI",
+      "catalogo": "2027"
+    },
+    {
+      "id": "ramo-destacado",
+      "producto_id": "princesa-pm1",
+      "subcategoria_id": "",
+      "titulo": "",
+      "descripcion": "",
+      "imagen": "",
+      "enlace": "",
+      "orden": "2",
+      "activo": "SI",
+      "catalogo": "2027"
+    },
+    {
+      "id": "centros-de-mesa",
+      "producto_id": "",
+      "subcategoria_id": "centros-de-mesa",
+      "titulo": "Centros de mesa",
+      "descripcion": "Diseños florales pensados para vestir cada mesa con armonía.",
+      "imagen": "",
+      "enlace": "",
+      "orden": "3",
+      "activo": "SI",
+      "catalogo": "2027"
+    },
+    {
+      "id": "ceremonias-religiosas",
+      "producto_id": "",
+      "subcategoria_id": "ceremonias-religiosas",
+      "titulo": "Ceremonias religiosas",
+      "descripcion": "Composiciones solemnes y delicadas para momentos sagrados.",
+      "imagen": "",
+      "enlace": "",
+      "orden": "4",
+      "activo": "SI",
+      "catalogo": "2027"
+    },
+    {
+      "id": "arreglo-destacado",
+      "producto_id": "reyna-rg1",
+      "subcategoria_id": "",
+      "titulo": "",
+      "descripcion": "",
+      "imagen": "",
+      "enlace": "",
+      "orden": "5",
+      "activo": "SI",
+      "catalogo": "2027"
+    },
+    {
+      "id": "baby-shower",
+      "producto_id": "",
+      "subcategoria_id": "baby-shower",
+      "titulo": "Baby shower",
+      "descripcion": "Detalles tiernos y luminosos para dar la bienvenida.",
+      "imagen": "",
+      "enlace": "",
+      "orden": "6",
+      "activo": "SI",
       "catalogo": "2027"
     }
   ]

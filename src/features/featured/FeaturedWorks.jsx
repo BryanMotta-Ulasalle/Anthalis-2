@@ -1,26 +1,14 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import Icon from '../../components/Icon.jsx'
 import ProductImage from '../../components/ProductImage.jsx'
-import { imageFor } from '../../config/data.js'
-import { searchUrl } from '../../utils/navigation.js'
-import { bySelection } from '../catalog/summary.js'
+import { prepareFeaturedSlides } from './featuredModel.js'
 import './featured-works.css'
 
 const positionLabel = number => String(number).padStart(2, '0')
 const wrapIndex = (index, count) => (index % count + count) % count
 
-export default function FeaturedWorks({ hero, products }) {
-  const illustrated = products
-    .filter(product => product.disponible !== 'NO' && imageFor(product.imagen) !== '/media/pendiente.svg')
-    .sort(bySelection)
-  const featured = illustrated.filter(product => product.destacado === 'SI')
-  const slides = (featured.length ? featured : illustrated).slice(0, 6)
-  const lead = slides.findIndex(product => product.id === 'abrazos-de-flor-01')
-  const leadPosition = slides.length > 2 ? 1 : 0
-  if (lead >= 0 && lead !== leadPosition) {
-    const [product] = slides.splice(lead, 1)
-    slides.splice(leadPosition, 0, product)
-  }
+export default function FeaturedWorks({ hero, products, categories = [], subcategories = [], carousel = [] }) {
+  const slides = prepareFeaturedSlides(carousel, { products, categories, subcategories })
 
   return <section className="featured-works" aria-labelledby="portada-title">
     <div className="wrap featured-works-layout" data-has-photos={slides.length > 0}>
@@ -29,19 +17,19 @@ export default function FeaturedWorks({ hero, products }) {
         <h1 id="portada-title">{hero.titulo} <em>{hero.acento}</em></h1>
         <p className="featured-works-description">{hero.descripcion}</p>
       </div>
-      {slides.length > 0 && <WorksCarousel key={slides.map(product => product.id).join(',')} products={slides}/>}
+      {slides.length > 0 && <WorksCarousel key={slides.map(slide => slide.id + ':' + slide.image).join(',')} slides={slides}/>}
       <div className="featured-works-actions">
-        <a href="/colecciones" className="btn featured-works-primary">{hero.boton}<Icon name="arrow" size={18}/></a>
+        <a href="/catalogo" className="btn featured-works-primary">{hero.boton}<Icon name="arrow" size={18}/></a>
         <a href="#como-pedir" className="btn featured-works-secondary">Cómo pedir</a>
       </div>
     </div>
   </section>
 }
 
-function WorksCarousel({ products }) {
-  const count = products.length
+function WorksCarousel({ slides }) {
+  const count = slides.length
   const sideCopies = count > 1 ? 2 : 0
-  const gallery = [...products.slice(count - sideCopies), ...products, ...products.slice(0, sideCopies)]
+  const gallery = [...slides.slice(count - sideCopies), ...slides, ...slides.slice(0, sideCopies)]
   const track = useRef(null)
   const drag = useRef(null)
   const suppressClick = useRef(false)
@@ -252,37 +240,37 @@ function WorksCarousel({ products }) {
   return <div className="featured-works-carousel" role="region" aria-label="Arreglos destacados del catálogo">
     <div className="featured-works-stage">
       <div className="featured-works-track" id="trabajos-destacados" ref={track} onScroll={onScroll}
-        tabIndex={products.length > 1 ? 0 : undefined} aria-label="Fotos de los arreglos" onKeyDown={onKeyDown}
+        tabIndex={slides.length > 1 ? 0 : undefined} aria-label="Fotos de nuestros trabajos" onKeyDown={onKeyDown}
         onPointerDown={startDrag} onPointerMove={dragTrack} onPointerUp={finishDrag} onWheel={stopMotion}
         onPointerCancel={finishDrag} onLostPointerCapture={finishDrag} onClickCapture={preventSwipeClick}>
-        {gallery.map((product, index) => {
+        {gallery.map((slide, index) => {
           const duplicate = index < sideCopies || index >= sideCopies + count
           const centered = active === index
-          return <figure key={product.id + '-' + index} className="featured-works-slide" data-active={centered} aria-hidden={duplicate || undefined}>
+          return <figure key={slide.id + '-' + index} className="featured-works-slide" data-active={centered} aria-hidden={duplicate || undefined}>
             <button type="button" className="featured-works-image" aria-current={centered && !duplicate ? 'true' : undefined}
-              aria-label={'Centrar foto de ' + product.nombre} tabIndex={duplicate ? -1 : undefined}
+              aria-label={'Centrar foto de ' + slide.title} tabIndex={duplicate ? -1 : undefined}
               onMouseDown={duplicate ? event => event.preventDefault() : undefined} onClick={() => moveTo(index)}>
-              <ProductImage image={product.imagen} alt="" width="900" height="900" decoding="async" draggable={false}
+              <ProductImage image={slide.image} alt="" width="900" height="900" decoding="async" draggable={false}
                 loading={Math.abs(index - sideCopies) <= 1 ? 'eager' : 'lazy'} fetchPriority={index === sideCopies ? 'high' : undefined}/>
             </button>
             <figcaption className="featured-works-caption">
-              <h2>{product.nombre}</h2>
-              {product.descripcion && <p>{product.descripcion}</p>}
-              <a href={searchUrl(product.nombre)} className="featured-works-link" tabIndex={centered && !duplicate ? undefined : -1}>
-                Ver en el catálogo <Icon name="arrow" size={16}/>
+              <h2>{slide.title}</h2>
+              {slide.description && <p>{slide.description}</p>}
+              <a href={slide.href} className="featured-works-link" tabIndex={centered && !duplicate ? undefined : -1}>
+                {slide.linkLabel} <Icon name="arrow" size={16}/>
               </a>
             </figcaption>
           </figure>
         })}
       </div>
     </div>
-    {products.length > 1 && <div className="featured-works-controls">
+    {slides.length > 1 && <div className="featured-works-controls">
       <div className="featured-works-position" aria-hidden="true">
         {positionLabel(activeProduct + 1)}
         <span className="featured-works-progress" style={{'--progress': (activeProduct + 1) / count * 100 + '%'}}/>
         <span>{positionLabel(count)}</span>
       </div>
-      <span className="sr-only" role="status">Foto {activeProduct + 1} de {count}. {products[activeProduct].nombre}</span>
+      <span className="sr-only" role="status">Foto {activeProduct + 1} de {count}. {slides[activeProduct].title}</span>
       <div className="featured-works-arrows">
         <button type="button" onClick={() => moveTo(current.current - 1)}
           aria-label="Foto anterior de trabajos" aria-controls="trabajos-destacados"><Icon name="arrow" size={20}/></button>
