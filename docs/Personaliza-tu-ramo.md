@@ -78,6 +78,43 @@ Si faltan datos, se muestra No especificado y se conserva el original. Para una
 precarga completa, el negocio debe completar esos datos en la ficha. No rellenar
 atributos desconocidos con estimaciones. Esta implementación no modifica Sheets.
 
+## Revisión visual de la hoja: 29/12/2026
+
+Se revisaron las fotografías de los 34 productos presentes en Google Sheets y
+se completaron 106 celdas adicionales en las columnas de personalización. Se
+conservaron las 24 columnas anteriores y todos los valores ya registrados.
+
+- Color del envoltorio: registrado en los 34 productos. Se conservan colores
+  observados como verde, gris y celeste, además de combinaciones de colores.
+- Estilo: registrado en 32 productos. PI1 y RG5 quedan pendientes de confirmar.
+- Color del lazo: registrado en 32 productos. PG1 de 50 rosas y RG1 quedan
+  pendientes porque el lazo no se distingue en sus fotografías.
+- PG1 de 40 rosas: corona y mariposas doradas. PG1 de 50 rosas: mariposas
+  doradas, cinta blanca y frase visible en la referencia.
+- PM4: peluche integrado, blanco con detalles rosados. D3: chocolate integrado;
+  se conserva el modelo Milky de 20 g procedente de la descripción.
+
+Los estilos y colores son referencias visuales revisables por el negocio. La
+cabecera estilo_ramo tiene una nota con esta aclaración. No se estimaron nuevas
+cantidades a partir de fotografías: se mantienen las cantidades documentadas
+en 33 productos, que pueden ser parciales. PM1 sigue sin cantidades registradas.
+Tras revisar los vacíos con el usuario, se completaron 164 indicadores de
+inclusión con NO, tomando como referencia conjunta las fotos y descripciones
+revisadas. Los cinco indicadores de cinta con frase, corona, mariposas,
+chocolates y peluche quedan explícitos en los 34 productos, conservando los SI
+anteriores. Esta clasificación del diseño de referencia es revisable por el
+negocio y no constituye una confirmación comercial independiente.
+
+Los campos dependientes quedan vacíos cuando no aplican: una corona con NO no
+necesita color; unos chocolates con NO no necesitan presentación ni modelo.
+No escribir NO, guiones ni No aplica en esos campos de detalle. Un dato
+desconocido de un complemento con SI sigue pendiente de completar. La cinta
+con frase es independiente del lazo normal del ramo.
+
+La exportación final se validó con el lector real de la aplicación y todos los
+productos generan una personalización válida. Google Sheets sigue siendo la
+fuente editable; esta revisión no sustituye la confirmación comercial.
+
 ## Código y verificación
 
 - productAttributes.js: resolución de la ficha base de todos los productos.
